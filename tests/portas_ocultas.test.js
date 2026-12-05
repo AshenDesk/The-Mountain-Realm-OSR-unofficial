@@ -1,0 +1,10 @@
+let f=0; const ok=(c,m)=>{ if(!c){f++;console.log('FALHA:',m);} };
+criarPersonagem('T','humano','guerreiro',{FOR:12,DES:12,CON:12,INT:10,SAB:10,CAR:10});
+S.reg='shadowlorn'; S.loc=0; const tr=trilhas(); const alvo=tr.findIndex((t,i)=>i!==0);
+const nome=tr[alvo].nome; ok(nomeLugar(alvo)===nome,'sem porta: nome visível');
+tr[alvo].porta='madeira'; ok(lugarTrancado(alvo)&&nomeLugar(alvo)!==nome&&!/./.test(nomeLugar(alvo).replace(/um lugar trancado/,'')),'com porta: nome oculto: '+nomeLugar(alvo));
+let sl=''; const sy=say; say=(t)=>{sl+=String(t).replace(/<[^>]*>/g,'')+'\n';}; const av=avancar; avancar=(n,cb)=>cb&&cb(); const mn=menu; menu=()=>{}; const cn=cena; 
+entrar(alvo); ok(!sl.includes(nome)&&!sl.includes(tr[alvo].txt),'entrar não revela nome nem texto: '+sl.slice(0,120));
+S.f.abertos=S.f.abertos||{}; S.f.abertos[chaveLugar(S.reg,alvo)+':porta']=true; ok(!lugarTrancado(alvo)&&nomeLugar(alvo)===nome,'destrancado: revela'); sl=''; descreverLugar(alvo); ok(sl.includes(nome)&&sl.includes(tr[alvo].txt),'descreverLugar mostra nome e texto');
+say=sy; avancar=av; menu=mn;
+console.log(f?'FALHAS '+f:'OK');
