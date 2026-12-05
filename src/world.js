@@ -177,12 +177,7 @@ const PORTAIS = [
 
 const ORDEM_REGIOES = ['shadowlorn', 'frostfall', 'grayshadow', 'stoneharrow', 'rustborn', 'tribal', 'beastbane', 'deepcalls'];
 
-/* Nomes de sala para The Deep Calls: todas as faixas conhecidas */
-const NOMES_SALAS = (() => {
-  const out = [];
-  for (const id of ORDEM_REGIOES) for (const t of REGIOES[id].tracks) if (!t.imp) out.push(t.nome);
-  return out;
-})();
+/* Salas do Chamado Profundo: nomes originais em scenes.js (DC_NOMES). */
 
 /* Portas nas áreas de tesouro e nas masmorras das regiões (a de Beastbane já tem o seu baú). A trilha 'loot' alterna madeira e ferro. */
 (function () {

@@ -6,6 +6,7 @@ Mountain Realm RPG é uma **obra de fã**, gratuita e sem fins lucrativos. A lic
 - *Mountain Realm*, a série de discos, os títulos dos discos e das faixas, a música e o universo que o jogo cita são obra de **Simon Heath**, lançada pela gravadora **Cryo Crypt**. Todos os direitos pertencem a seus titulares.
 - O jogo usa os **títulos dos discos e das faixas** como nomes de regiões e lugares, e algumas descrições curtas inspiradas por eles, apenas como homenagem. **Nenhuma música, arte, capa ou texto do livro é incluído** neste repositório.
 - Os discos podem ser ouvidos e comprados em <https://cryocrypt.bandcamp.com>. Este projeto não tem vínculo, patrocínio ou aprovação do artista nem da gravadora.
+- As salas e criaturas do **Chamado Profundo** têm nomes originais, escritos para este projeto.
 - As faixas de *Rustborn* marcadas como improvisadas no jogo são invenção do projeto, já que só parte dos títulos é conhecida.
 
 ## Tales Under the Oak
@@ -17,7 +18,7 @@ Mountain Realm RPG é uma **obra de fã**, gratuita e sem fins lucrativos. A lic
 
 ## Fontes tipográficas (Google Fonts)
 Carregadas da internet em tempo de execução, não distribuídas no repositório. Todas sob a **SIL Open Font License 1.1**:
-- *Pirata One*
+- *Pirata One* (também usada, convertida em curvas, no banner do README)
 - *IM Fell English*
 - *Share Tech Mono*
 

@@ -15,6 +15,9 @@ Primeira versão estável.
 - **Teia só com tocha:** queimar a teia (de si, de aliados e do teto) exige tocha na mão; lamparina, óleo e Luz Fria não queimam teia.
 - **Conserto da arma:** além da forja, os refúgios consertam a arma enferrujada (5 po com os anões, 10 po nos demais).
 - **Console e guia:** nova opção `lamparinas` (quantidade) em `MR.criar` e `MR.iluminacao`, e campo "Lamparinas" no montador do guia.
+- **README completo:** banner (tema Shadowdark: letras góticas em vermelho sangue sobre preto desbotado, com tocha crepitando) e divisor animados (SVG), botões de jogar, Regras e Console, Regras reproduzidas (recolhíveis) e guia do Console explicado. Página `docs/README.en.md` prepara o inglês.
+- **Regras em Markdown:** `npm run regras` gera `docs/REGRAS.md` e o bloco de Regras do README a partir do jogo. O `build.js` também grava o `index.html` da raiz (GitHub Pages).
+- Regras: o capítulo "O mundo" descreve os tipos de sala do Chamado Profundo e informa que as salas e criaturas têm nomes originais; o código morto `NOMES_SALAS` foi removido.
 - Versão, README, CREDITS e package.json atualizados para 1.0.0.
 
 ## 0.5.1-beta — 2026-11-09 (atualizado em 2026-11-10)
