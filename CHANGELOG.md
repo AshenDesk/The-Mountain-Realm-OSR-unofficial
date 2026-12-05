@@ -18,6 +18,7 @@ Primeira versão estável.
 - **README completo:** banner (tema Shadowdark: letras góticas em vermelho sangue sobre preto desbotado, com tocha crepitando) e divisor animados (SVG), botões de jogar, Regras e Console, Regras reproduzidas (recolhíveis) e guia do Console explicado. Página `docs/README.en.md` prepara o inglês.
 - **Regras em Markdown:** `npm run regras` gera `docs/REGRAS.md` e o bloco de Regras do README a partir do jogo. O `build.js` também grava o `index.html` da raiz (GitHub Pages).
 - Regras: o capítulo "O mundo" descreve os tipos de sala do Chamado Profundo e informa que as salas e criaturas têm nomes originais; o código morto `NOMES_SALAS` foi removido.
+- O guia do console agora é o arquivo `console.html`.
 - Versão, README, CREDITS e package.json atualizados para 1.0.0.
 
 ## 0.5.1-beta — 2026-11-09 (atualizado em 2026-11-10)

@@ -8,7 +8,7 @@
 
 [![Jogar agora](https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-no%20navegador-d9a441?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/)
 [![Regras](https://img.shields.io/badge/%F0%9F%93%96%20REGRAS-guia%20completo-6fb3d9?style=for-the-badge&labelColor=0b0f1d)](docs/REGRAS.md)
-[![Console](https://img.shields.io/badge/%F0%9F%9B%A0%20CONSOLE-builds%20de%20teste-a78bfa?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/Console%20do%20Mountain%20Realm.html)
+[![Console](https://img.shields.io/badge/%F0%9F%9B%A0%20CONSOLE-builds%20de%20teste-a78bfa?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html)
 
 `v1.0.0` · uma única quest · português do Brasil · licença do código **MIT**<br>
 🇧🇷 Português · 🇬🇧 [English (em breve)](docs/README.en.md)
@@ -40,7 +40,7 @@ RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspira
 2. Crie um personagem (ancestralidade, classe e atributos) e escolha um tema visual.
 3. Explore, acenda a luz certa na hora certa e cuide dos aliados.
 
-Também funciona offline: baixe `index.html` (ou `dist/index.html`) e abra no navegador. O progresso fica salvo no próprio navegador (`localStorage`). **A morte é permanente.**
+Também funciona offline: baixe o `index.html` e abra no navegador. O progresso fica salvo no próprio navegador (`localStorage`). **A morte é permanente.**
 
 A aba **Regras**, dentro do jogo, é um guia completo com índice por capítulos; ele também está reproduzido [logo abaixo](#regras).
 
@@ -604,8 +604,8 @@ As regras citam Dungeons & Dragons e Shadowdark RPG apenas como inspiração. De
 <img src="assets/divisor.svg" alt="" width="100%">
 
 ## Console do Mountain Realm
-O arquivo [`Console do Mountain Realm.html`](Console%20do%20Mountain%20Realm.html) é uma **página-guia de ferramentas** para testar e explorar o jogo. Ela traz uma biblioteca (`MR`) que você cola no console do navegador, um **montador de comandos** e a lista de todos os atalhos.
-Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/Console%20do%20Mountain%20Realm.html>
+O arquivo [`console.html`](console.html) (o guia "Console do Mountain Realm") é uma **página-guia de ferramentas** para testar e explorar o jogo. Ela traz uma biblioteca (`MR`) que você cola no console do navegador, um **montador de comandos** e a lista de todos os atalhos.
+Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html>
 
 > ⚠️ **Aviso de spoilers:** o guia cita chefes, finais e mecânicas do Chamado Profundo. Quem quer jogar às cegas deve evitá-lo.
 
@@ -650,7 +650,7 @@ Se `lamparinas` não for informada e houver óleo, a build leva 1 lamparina.
 Sem dependências além do Node.js (só para montar o arquivo final).
 
 ```bash
-node build.js        # junta src/*.js e src/head.html em dist/index.html e index.html
+node build.js        # junta src/*.js e src/head.html no index.html
 npm test             # testes automatizados
 npm run regras       # regenera docs/REGRAS.md e o bloco de Regras deste README
 ```
@@ -658,8 +658,8 @@ npm run regras       # regenera docs/REGRAS.md e o bloco de Regras deste README
 | Pasta ou arquivo | Conteúdo |
 |---|---|
 | `src/` | código-fonte: `world` (regiões), `data` (monstros, itens, magias), `engine` (motor, luz, tempo), `combat`, `scenes`, `npcs`, `ui`, `head.html` (CSS) |
-| `index.html` e `dist/` | arquivo único gerado (o GitHub Pages serve o `index.html` da raiz) |
-| `Console do Mountain Realm.html` | guia de console e montador de builds (página independente) |
+| `index.html` | o jogo: arquivo único gerado por `build.js` (o GitHub Pages serve este arquivo) |
+| `console.html` | guia de console e montador de builds (página independente) |
 | `tools/` | `mr_console.js` (biblioteca `MR`) e `regras_md.js` (gera as Regras em Markdown) |
 | `docs/` | `REGRAS.md` e a página do idioma inglês |
 | `assets/` | banner e divisor animados (SVG) deste README |
