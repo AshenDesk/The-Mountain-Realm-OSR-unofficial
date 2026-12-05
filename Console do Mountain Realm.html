@@ -1,0 +1,775 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Console do Mountain Realm</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Pirata+One&display=swap">
+<style>
+/* Guia de bancada: papel frio e tinta, acento azul-gelo para o que é comando, laranja de brasa para avisos. */
+:root {
+  --bg: #f3f5f6; --panel: #ffffff; --panel2: #e8edef; --line: #c3ccd1; --fg: #14202a; --dim: #4a5b67;
+  --gelo: #00507a; --brasa: #9a3b00; --sangue: #8b0000; --ok: #0b5a0b; --code-bg: #101b24; --code-fg: #d8e6ee; --code-key: #7fd6ff; --code-dim: #8aa0ad;
+  --display: 'Pirata One', 'Georgia', serif; --body: 'IBM Plex Sans', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1419; --panel: #141d24; --panel2: #1c2830; --line: #2d3d48; --fg: #e4edf2; --dim: #9db0bc;
+  --gelo: #5ad2ff; --brasa: #ff9a3d; --sangue: #ff7a7a; --ok: #8ae68a; --code-bg: #0a1116; --code-fg: #d8e6ee; --code-key: #7fd6ff; --code-dim: #7d939f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d1419; --panel: #141d24; --panel2: #1c2830; --line: #2d3d48; --fg: #e4edf2; --dim: #9db0bc;
+  --gelo: #5ad2ff; --brasa: #ff9a3d; --sangue: #ff7a7a; --ok: #8ae68a; --code-bg: #0a1116; --code-fg: #d8e6ee; --code-key: #7fd6ff; --code-dim: #7d939f; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55; margin: 0;
+  padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+main { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; }
+main > *, .grade > *, .receitas > * { min-width: 0; }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.2rem); line-height: 1; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 1.7rem; margin: 0 0 10px; color: var(--gelo); text-wrap: balance; }
+h3 { font-size: 1rem; margin: 0; }
+p { margin: 0 0 10px; max-width: 68ch; }
+small, .dim { color: var(--dim); }
+label small { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: .78rem; }
+.lede { font-size: 1.05rem; color: var(--dim); max-width: 62ch; }
+code, kbd { font-family: var(--mono); font-size: .88em; background: var(--panel2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
+ol.passos { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; max-width: 70ch; }
+.aviso { border-left: 4px solid var(--brasa); background: var(--panel); padding: 8px 12px; max-width: 70ch; }
+.cb { background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--line); border-radius: 4px; position: relative; min-width: 0; }
+.cb pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-family: var(--mono); font-size: .82rem; line-height: 1.5; white-space: pre; }
+.cb.longo pre { max-height: 340px; overflow-y: auto; }
+.cb .barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 8px 6px 14px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: .72rem; color: var(--code-dim); letter-spacing: .04em; }
+button { font: inherit; cursor: pointer; }
+.copiar { background: var(--gelo); color: var(--bg); border: 0; border-radius: 3px; padding: 5px 12px; font-family: var(--mono); font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.copiar:hover { filter: brightness(1.1); } .copiar.feito { background: var(--ok); }
+:focus-visible { outline: 3px solid var(--gelo); outline-offset: 2px; }
+.abas { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 2px solid var(--line); }
+.aba { background: none; border: 0; border-bottom: 4px solid transparent; margin-bottom: -2px; padding: 8px 14px; color: var(--dim); font-weight: 600; }
+.aba[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--gelo); }
+.painel { display: grid; gap: 16px; padding-top: 16px; min-width: 0; }
+.painel[hidden] { display: none; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.build { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.build header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.build h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; }
+.tag { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); }
+dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; font-size: .9rem; }
+dt { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); padding-top: 2px; }
+dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.dica { margin: 2px 0 8px; font-size: .85rem; color: var(--dim, #888); }
+ul.dicas { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: .92rem; }
+.mont { background: var(--panel); border: 1px solid var(--line); padding: 14px; display: grid; gap: 12px; }
+.campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+label { display: grid; gap: 3px; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
+label.check { display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0; font-family: var(--body); font-size: .95rem; color: var(--fg); }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--gelo); }
+.nota { grid-column: 1 / -1; font-size: .85rem; margin: 0; text-transform: none; letter-spacing: 0; font-family: var(--body); }
+select, input[type=number] { font: inherit; font-family: var(--body); font-size: .95rem; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 3px; padding: 6px 8px; min-width: 0; width: 100%; }
+.tabela { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; min-width: 540px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); background: var(--panel2); }
+td:first-child { font-family: var(--mono); font-size: .82rem; color: var(--gelo); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.receitas { display: grid; gap: 14px; }
+.receita { display: grid; gap: 6px; }
+.receita h3 { color: var(--brasa); }
+</style>
+
+<main>
+  <header>
+    <h1>Console do Mountain Realm</h1>
+    <p class="lede">Uma biblioteca para colar no console do navegador. Cria um personagem pronto por classe, viaja para qualquer região (Deep Calls, Tribal Alliance e as demais) e abre os atalhos de luz, enigmas, aliados, combate e finais.</p>
+  </header>
+
+  <section aria-labelledby="como">
+    <h2 id="como">Como usar</h2>
+    <ol class="passos">
+      <li>Abra o jogo e aperte <kbd>F12</kbd> para abrir as ferramentas do navegador, na aba <b>Console</b>.</li>
+      <li>No seletor de contexto do console (onde aparece <code>top</code>), escolha o <b>frame do jogo</b>. Sem isso, o console não enxerga <code>S</code>, <code>criarPersonagem</code> e as outras funções.</li>
+      <li>Copie o script abaixo, cole no console e aperte Enter. Ele imprime a confirmação e passa a existir o objeto <code>MR</code>.</li>
+      <li>Rode <code>MR.guia()</code> para ver a lista de comandos, ou monte um comando na seção de builds e cole.</li>
+    </ol>
+    <p class="aviso">O script cria um personagem novo e <b>substitui o seu jogo atual</b>. O save só é regravado quando você roda <code>MR.salvar()</code> ou joga normalmente depois. Para voltar ao estado de antes, recarregue a página antes de salvar.</p>
+  </section>
+
+  <section aria-labelledby="script">
+    <h2 id="script">O script</h2>
+    <div class="cb longo">
+      <div class="barra"><span>mr_console.js · cole inteiro</span><button class="copiar" data-copia="lib" id="copia-lib">Copiar script</button></div>
+      <pre id="lib-pre" tabindex="0"></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="builds">
+    <h2 id="builds">Builds por classe</h2>
+    <p>Oito builds, duas por classe. Cada uma traz ancestralidade, atributos, armas, armadura e magias já escolhidos. O nível sobe ganhando XP de verdade e os pontos de nível seguem o plano da build.</p>
+
+    <div class="mont">
+      <h3>Montador de comando</h3>
+      <div class="campos">
+        <label for="m-build">Build<select id="m-build"></select></label>
+        <label for="m-anc">Ancestralidade<select id="m-anc"></select></label>
+        <label for="m-nivel">Nível (1 a 10)<input type="number" id="m-nivel" min="1" max="10" value="4"></label>
+        <label for="m-prof">Andar do Deep Calls<select id="m-prof"><option value="">Não descer</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4 (Três Selos)</option><option value="5">5 (Rei Sem Nome)</option></select></label>
+        <label for="m-tochas">Tochas<input type="number" id="m-tochas" min="0" max="50" value="8"></label>
+        <label for="m-ouro">Ouro<input type="number" id="m-ouro" min="0" max="9999" value="100"></label>
+        <label for="m-racoes">Rações<input type="number" id="m-racoes" min="0" max="99" value="10"></label>
+        <label for="m-pv">Vida máxima<input type="number" id="m-pv" min="0" max="999" value="0" aria-describedby="m-pv-d"><small id="m-pv-d">0 = padrão da build</small></label>
+        <label for="m-oleo">Óleo de lamparina<input type="number" id="m-oleo" min="0" max="50" value="0"></label>
+        <label for="m-ped">Pederneiras<input type="number" id="m-ped" min="0" max="20" value="1" aria-describedby="m-ped-d"><small id="m-ped-d">0 = nenhuma (não acende nada)</small></label>
+        <label for="m-pocoes">Poções de cura<input type="number" id="m-pocoes" min="0" max="99" placeholder="padrão" aria-describedby="m-poc-d"><small id="m-poc-d">Vazio = padrão da build (0 a 2)</small></label>
+        <label for="m-gazuas">Gazuas<input type="number" id="m-gazuas" min="0" max="99" placeholder="padrão" aria-describedby="m-gaz-d"><small id="m-gaz-d">Vazio = padrão (Andarilho: 2; outros: 0)</small></label>
+        <label for="m-chaves">Chaves dos Selos<select id="m-chaves"><option value="0">Nenhuma</option><option value="1">1 (bronze)</option><option value="2">2 (bronze, ferrugem)</option><option value="3">3 (todas)</option></select></label>
+      </div>
+      <label for="m-lamps">Lamparinas (quantidade)<input type="number" id="m-lamps" min="0" max="9" placeholder="auto"></label>
+      <p class="dica">Cada chama acesa usa uma lamparina e o óleo é o combustível. Vazio: leva 1 lamparina se houver óleo. <code>0</code> não leva nenhuma.</p>
+      <label class="check" for="m-al-on"><input type="checkbox" id="m-al-on"> Personalizar aliados (até 3)</label>
+      <div id="m-aliados" hidden>
+        <p class="dim nota">Cada vaga escolhe um aliado. Nível, vida e ataque em branco usam o padrão dele; o nível acrescenta +4 PV por nível e +1 de ataque a cada 2 níveis acima do 1º, a menos que você dê a vida ou o ataque. Todas as vagas em "Nenhum" = viajar sozinho.</p>
+        <div class="campos al-lin" data-i="0"></div><div class="campos al-lin" data-i="1"></div><div class="campos al-lin" data-i="2"></div>
+      </div>
+            <label class="check" for="m-pers"><input type="checkbox" id="m-pers"> Personalizar armas e armaduras</label>
+      <div class="campos" id="m-equipo" hidden>
+        <label for="m-arma">Arma principal<select id="m-arma"></select></label>
+        <label for="m-arma2">Mão secundária (arma)<select id="m-arma2"></select></label>
+        <label for="m-escudo">Escudo<select id="m-escudo"></select></label>
+        <label for="m-armadura">Armadura<select id="m-armadura"></select></label>
+        <p class="dim nota">Arcos e armas de duas mãos soltam o escudo e a mão secundária. Uma arma na mão secundária também solta o escudo. O comando equipa por cima, sem exigir Força: peças pesadas demais cobram penalidade de ataque ou de furtividade, como no jogo.</p>
+      </div>
+      <div class="cb"><div class="barra"><span>comando</span><button class="copiar" data-copia="cmd" id="copia-cmd">Copiar</button></div><pre id="cmd-pre" tabindex="0"></pre></div>
+    </div>
+
+    <div class="abas" role="tablist" aria-label="Classes" id="abas"></div>
+    <div id="paineis"></div>
+  </section>
+
+  <section aria-labelledby="ref">
+    <h2 id="ref">Comandos</h2>
+    <div class="tabela" tabindex="0"><table>
+      <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+      <tbody>
+      <tr><td>MR.builds()</td><td>Lista as builds em tabela.</td></tr>
+      <tr><td>MR.criar(..., { gazuas: n, pocoes: n })</td><td>Define quantas gazuas e poções de cura o personagem leva (substitui o padrão da build).</td></tr>
+      <tr><td>MR.criar(..., { aliados: [ ... ] })</td><td>Até 3 aliados, cada um um id ou <code>{ id, nivel, hp, atk, ac, dmg, nome }</code>. <code>aliados: []</code> viaja sozinho.</td></tr>
+      <tr><td>MR.aliados([...])</td><td>Troca a companhia do personagem atual (mesmo formato; o nível dá +4 PV por nível e +1 de ataque a cada 2 níveis acima do 1º).</td></tr>
+      <tr><td>MR.criar(classe, build, opções)</td><td>Cria o personagem. Opções: <code>nivel</code>, <code>prof</code> (desce ao andar, 1 a 5), <code>anc</code>, <code>pv</code> (vida máxima), <code>tochas</code>, <code>oleo</code> (frascos), <code>lamparinas</code> (quantidade; <code>0</code> não leva nenhuma), <code>pederneira</code> (quantidade; <code>0</code> ou <code>false</code> tira todas), <code>racoes</code>, <code>ouro</code>, <code>chaves</code> (0 a 3), <code>arma</code>, <code>arma2</code>, <code>escudo</code>, <code>armadura</code> (id do item ou <code>'nenhum'</code>), <code>aliados</code> (lista de ids), <code>nome</code>.</td></tr>
+      <tr><td>MR.pv(n)</td><td>Define vida máxima e atual.</td></tr>
+      <tr><td>MR.status()</td><td>Tabela com nível, PV, CA, recursos, luz, local, andar, aliados e atributos.</td></tr>
+      <tr><td>MR.passar(n)</td><td>Passa n turnos (a luz queima, a fome e o frio contam).</td></tr>
+      <tr><td>MR.iluminacao({tochas, oleo, lamparinas, pederneira})</td><td>Ajusta só a iluminação: <code>MR.iluminacao({tochas:10, oleo:5, lamparinas:3, pederneira:4})</code>. <code>lamparinas</code> e <code>pederneira</code> é a quantidade (0 tira todas).</td></tr>
+      <tr><td>MR.nivel(n)</td><td>Sobe até o nível n, gastando os pontos pelo plano da build.</td></tr>
+      <tr><td>MR.hp() · MR.imortal(on)</td><td>Cura e restaura magias e habilidades. <code>imortal</code> põe 999 PV; <code>MR.imortal(false)</code> desfaz.</td></tr>
+      <tr><td>MR.ouro(n) · xp(n) · tochas(n) · oleo(n) · racoes(n)</td><td>Soma recursos. <code>oleo</code> também dá a lamparina.</td></tr>
+      <tr><td>MR.itens(ids…) · magia(ids…) · aliado(id) · equipar(id)</td><td>Itens (<code>pocao_cura</code>, <code>tomo_runas</code>, <code>pergaminho_sono</code>, <code>frasco_mana</code>, <code>antidoto</code>…), magias (<code>dardo, luz, sono, charme, escudo, runas, curar, bencao</code>), aliados (<code>irmao, viajante, soldado</code>) e equipamento.</td></tr>
+      <tr><td>MR.chaves()</td><td>Dá as três chaves (bronze, ferrugem, gelo) que abrem os Três Selos no andar 4.</td></tr>
+      <tr><td>MR.atributo(k, v) · ancestralidade(id)</td><td>Define um atributo (<code>FOR DES CON INT SAB CAR</code>) ou troca a ancestralidade (<code>humano elfo anao sapo goblin</code>).</td></tr>
+      <tr><td>MR.luz.tocha() · lamp() · fria(n) · apagar()</td><td>Acende a fonte direto, sem rolar o teste, ou apaga tudo para testar o escuro.</td></tr>
+      <tr><td>MR.hora(i) · MR.noite(id)</td><td>Período do dia (0 alvorada a 7 madrugada) e noite (<code>luar, auroras, estrelado, nublado, chuva, nevoa, neve</code>). Valem para regiões ao ar livre.</td></tr>
+      <tr><td>MR.dc.ir(n)</td><td>Entra no andar n do Deep Calls (1 a 5).</td></tr>
+      <tr><td>MR.dc.mapa()</td><td>Tabela do andar: salas, tipos, ligações, passagens secretas e trancadas, salas escuras e visitadas.</td></tr>
+      <tr><td>MR.dc.revelar() · destrancar() · segredos() · abrirTudo()</td><td>Revela os nomes das salas, resolve as trancas de enigma, acha as passagens secretas, ou tudo junto.</td></tr>
+      <tr><td>MR.dc.sala(i) · saida() · descer() · novo()</td><td>Teleporta para a sala i, para a escada de descida, desce um andar ou regenera o andar atual.</td></tr>
+      <tr><td>MR.dc.pistas() · bestiario()</td><td>Mostra as pistas gravadas na sala atual, ou completa as três páginas de cada criatura.</td></tr>
+      <tr><td>MR.rei.dormir()</td><td>Com você no trono (<code>MR.dc.chefe()</code>), faz o Rei Sem Nome dormir por 4 turnos. <i>Roubar a Coroa</i> cai de CD 19 (desperto) para CD 15 (dormindo). O Sono comum não afeta o Rei, que é um morto.</td></tr>
+      <tr><td>MR.rei.roubar()</td><td>Pula direto ao furto: você fica com a Coroa e o Rei, adormecido, passa a caçar você em poucos turnos.</td></tr>
+      <tr><td>MR.rei.status() · onde()</td><td>Mostra a fase da caçada (dorme, caça, combate, morto, fim), a posição e os PV do Rei, e a distância até você em salas.</td></tr>
+      <tr><td>MR.rei.acordar() · pos(andar, sala)</td><td>Acorda o Rei na hora ou o coloca em outro lugar (por exemplo, na sala ao lado).</td></tr>
+      <tr><td>MR.dc.moradores() · chefe()</td><td>Lista os moradores de cada andar já gerado (cada um mora em um só andar), ou vai direto à sala final do andar 5.</td></tr>
+      <tr><td>MR.combate.iniciar(id, n) · ver() · fraco() · matar()</td><td>Começa um combate de teste, lista os inimigos, deixa todos com 1 PV ou derrota todos e encerra a luta. <code>MR.monstros()</code> lista os ids.</td></tr>
+      <tr><td>MR.regioes() · faixas(região) · ir(região, faixa)</td><td>Lista as 8 regiões, as faixas de uma região, ou teleporta para qualquer lugar do jogo: <code>MR.ir('shadowlorn', 13)</code> vai a Returning the Crown, <code>MR.ir('rustborn', 8)</code> ao Golem de Ferrugem. <code>MR.ir('deepcalls', n)</code> entra no andar n.</td></tr>
+      <tr><td>MR.tribal.ir(i) · rei() · chefe() · salao() · mesa()</td><td>Viagem rápida para Tribal Alliance: começo, o Rei Sapo (e o Curandeiro), o Chefe das Tribos, o Salão dos Apertos de Mão e a mesa da Aliança. <code>MR.faixas('tribal')</code> lista as 10 faixas.</td></tr>
+      <tr><td>MR.tribal.alianca(true|false) · confianca(rei, cur) · curandeiro() · reiniciar()</td><td>Marca a Aliança Tribal como assinada, dá (ou tira) a confiança do Rei Sapo e do Curandeiro, leva direto ao Rei com tudo pronto para convidar o Curandeiro, ou zera tudo para testar os testes de CAR e SAB do começo. <code>MR.curandeiro()</code> o recruta direto.</td></tr>
+      <tr><td>MR.sono.dama(n) · costelas(n) · ambos() · recarga() · lista()</td><td>Combate contra quem lança Sono: Dama Sombria e Costelas Élficas (1d6 por rodada, com espera de 4 rodadas). <code>recarga()</code> zera a espera; <code>elfo()</code> e <code>humano()</code> trocam a ancestralidade (elfos são imunes). <code>MR.destino(true|false)</code> liga ou gasta o Destino humano.</td></tr>
+      <tr><td>MR.tecela(escuro, n) · teia() · teto() · derrubar() · luzTeto()</td><td>Tecelã das Sombras. No escuro ela começa oculta no teto e emboscada (SAB 13 para notar). <code>teia()</code> prende você na hora, <code>teto()</code> manda as aranhas para o alto (corpo a corpo não alcança), <code>derrubar()</code> faz cair (um round caída) e <code>luzTeto()</code> ilumina o teto, sem esconderijo. Opções em combate: escapar (FOR 12), cortar, queimar a teia, queimar a teia do teto (derruba, dano de queda).</td></tr>
+      <tr><td>MR.cubo(escuro) · MR.engolfar()</td><td>Luta contra o Cubo de Gelatina. No escuro, pede um teste de SAB CD 15 para notá-lo e, se falhar, você já começa engolfado. <code>engolfar()</code> engolfa na hora. Dentro: Escapar (FOR 13), aliado puxa (FOR 13, 1d4 de ácido), sufoca depois do fôlego (mod. de CON), ácido 1d8 por turno, toque paralisa (CON 12, 1d4 rodadas).</td></tr>
+      <tr><td>MR.deus() · luar() · lancas(n) · arqueiros(id, n)</td><td>Vai ao Fragmento de Deus (Fallen Gods), põe luar no céu (Monges-fungo mais perigosos), enche a bolsa de lanças (arremesso em combate e furtivo) ou abre uma luta com inimigos que sorteiam arco (🏹).</td></tr>
+      <tr><td>MR.regiaoVisitada(regiões…)</td><td>Marca regiões como visitadas (sem argumentos, todas). O texto de vitória conta quantas regiões foram cruzadas.</td></tr>
+      <tr><td>MR.final.preparar({alianca, aliado, principeMorto, regioes})</td><td>Teste do final: dá a Coroa, marca as 8 regiões como visitadas e leva direto ao trono de Returning the Crown. <code>alianca</code> e <code>aliado</code> aumentam as testemunhas (7 a 12); <code>principeMorto</code> testa a cerimônia sem o espectro; <code>regioes</code> é a lista de regiões visitadas (muda o “n regiões” da vitória).</td></tr>
+      <tr><td>MR.final.principe() · coroa() · semCoroa() · vitoria()</td><td><code>principe()</code> vai à sala Spirit of the Elven Prince (com a Coroa na bolsa ele já foi para o trono); <code>coroa()</code> e <code>semCoroa()</code> dão e tiram a Coroa; <code>vitoria()</code> mostra a tela de vitória direto.</td></tr>
+      <tr><td>MR.expulsar.tabela() · teste(id, nível) · horda(nível) · chefes(nível) · auto()</td><td>Expulsar Mortos (Sacerdote, 2d6 + nível contra 7 + DV). <code>tabela()</code> mostra DV, CD e a chance por nível dos 14 mortos-vivos; <code>teste('ghoul', 5)</code> começa uma luta contra um deles (cria um Sacerdote se o seu personagem não for um); <code>horda()</code> lança todos os comuns juntos e <code>chefes()</code> os chefes mortos (Rei Sem Nome, Rei Que Vive, Guerreiro Caído, que só recuam e perdem 2 rodadas); <code>auto()</code> força sucesso e falha em cada um e imprime a tabela de resultados (substitui o combate atual).</td></tr>
+      <tr><td>MR.veneno(on)</td><td>Envenena o personagem (<code>MR.veneno()</code>) ou cura (<code>MR.veneno(false)</code>). Envenenado: 3 PV de dano por turno na exploração e 1 PV a cada 6 rodadas em combate, até tomar um Antídoto (único remédio) ou vencer CON 13. Não dá para dormir envenenado.</td></tr>
+      <tr><td>MR.descansar() · limparFuga()</td><td>Descansa ignorando o intervalo de 6 turnos; zera o rastro de fuga, as tentativas de acender e os limites de cura.</td></tr>
+      <tr><td>MR.salvar() · resetar() · tema(id)</td><td>Grava o jogo, apaga o save e recarrega, ou troca o tema (<code>''</code>, <code>'sd-pos'</code>, <code>'sd-neg'</code>).</td></tr>
+      </tbody></table></div>
+    <h3 style="margin-top:22px">Expulsar Mortos: um comando por morto-vivo</h3>
+    <p>Precisam do script colado no console. Cada um começa uma luta contra aquele morto-vivo e cria um Sacerdote se o seu personagem não for um. Depois use <i>Magia / habilidade › Expulsar Mortos</i>. Chefes mortos só recuam.</p>
+    <div id="expulsar-lista" class="receitas"></div>
+  </section>
+
+  <section aria-labelledby="diretos">
+    <h2 id="diretos">Comandos diretos, sem biblioteca</h2>
+    <p>Cada linha funciona sozinha no console do frame do jogo. Não precisa colar o script. O <code>ui()</code> no fim redesenha a tela. Equipamento posto direto em <code>S.pc.eq</code> aparece na Mochila sozinho.</p>
+    <div id="diretos-lista" class="receitas"></div>
+  </section>
+
+  <section aria-labelledby="rec">
+    <h2 id="rec">Receitas de teste</h2>
+    <div class="receitas" id="receitas"></div>
+  </section>
+</main>
+
+<script type="text/plain" id="lib-src">/* Mountain Realm: biblioteca de console para jogar e testar o Mountain Realm (regiões, Deep Calls, combate, aliados e finais).
+   Cole no console do DevTools (com o contexto do frame do jogo selecionado) e use MR.guia(). */
+(() => {
+  const log = (m) => console.log('%c[MR] ' + m, 'color:#5ad2ff;font-weight:bold');
+  const aviso = (m) => console.warn('[MR] ' + m);
+  const tela = () => { try { ui(); } catch (e) { /* sem tela */ } };
+  const vivo = () => typeof S !== 'undefined' && S && S.pc;
+  const R = {};
+
+  /* ---------------- builds ---------------- */
+  /* atr: atributos-base (a ancestralidade soma por cima). plano: ordem dos atributos ao subir de nível; pv: sobe PV a cada N escolhas. */
+  const B = {
+    guerreiro: {
+      muralha: {
+        nome: 'Muralha', anc: 'anao', atr: { FOR: 15, DES: 10, CON: 15, INT: 8, SAB: 10, CAR: 8 }, plano: ['CON', 'FOR', 'CON'], pv: 2,
+        arma: 'espada_longa', escudo: 'escudo', armadura: 'cota_malha', itens: ['pocao_cura', 'pocao_cura', 'antidoto'], comp: ['soldado'],
+        desc: 'Anão de armadura e escudo. Segura a linha, aguenta o escuro e ganha tochas extras (anões queimam 50% mais devagar).'
+      },
+      carniceiro: {
+        nome: 'Carniceiro', anc: 'humano', atr: { FOR: 16, DES: 11, CON: 14, INT: 8, SAB: 8, CAR: 8 }, plano: ['FOR', 'CON', 'DES'], pv: 3,
+        arma: 'machado_grande', armadura: 'couro', itens: ['pocao_cura', 'pocao_cura'], comp: [],
+        desc: 'Machado de duas mãos e Segundo Fôlego. Cada abate recarrega a cura; ótimo para salas com um só monstro grande.'
+      }
+    },
+    andarilho: {
+      sombra: {
+        nome: 'Sombra', anc: 'elfo', atr: { FOR: 8, DES: 16, CON: 11, INT: 12, SAB: 12, CAR: 9 }, plano: ['DES', 'SAB', 'CON'], pv: 3,
+        arma: 'arco_elfico', armadura: 'couro', itens: ['pocao_cura', 'pergaminho_sono', 'tomo_runas'], comp: [],
+        desc: 'Arco élfico, furtividade e armadilhas. Elfo do Gelo enxerga na penumbra e evita lutas que não precisa travar.'
+      },
+      ladrao: {
+        nome: 'Ladrão de Tumbas', anc: 'goblin', atr: { FOR: 9, DES: 15, CON: 11, INT: 12, SAB: 12, CAR: 10 }, plano: ['DES', 'CON', 'SAB'], pv: 3,
+        arma: 'espada_curta', arma2: 'adaga', armadura: 'couro', itens: ['pocao_cura', 'tomo_runas', 'tomo_runas'], comp: [],
+        desc: 'Duas lâminas, +2 em armadilhas. Goblin-kin ignora a penumbra e acha o que está escondido.'
+      }
+    },
+    mago: {
+      gelo: {
+        nome: 'Canhão de Gelo', anc: 'humano', atr: { FOR: 8, DES: 14, CON: 12, INT: 16, SAB: 11, CAR: 9 }, plano: ['INT', 'CON', 'DES'], pv: 2,
+        arma: 'cajado_geada', armadura: 'vestes_arcanas', magias: ['dardo', 'luz', 'escudo', 'sono'], itens: ['frasco_mana', 'frasco_mana', 'pocao_cura'], comp: ['soldado'],
+        desc: 'Dardo Gélido e Escudo; Luz Fria para não depender de tochas. Um aliado segura a frente.'
+      },
+      escriba: {
+        nome: 'Escriba de Runas', anc: 'elfo', atr: { FOR: 8, DES: 14, CON: 11, INT: 16, SAB: 12, CAR: 10 }, plano: ['INT', 'SAB', 'CON'], pv: 2,
+        arma: 'cajado_runico', armadura: 'vestes_arcanas', magias: ['runas', 'luz', 'sono', 'charme', 'dardo'], itens: ['pergaminho_sono', 'tomo_runas', 'frasco_mana'], comp: [],
+        desc: 'Runas, Sono e Charme para resolver sem lutar. Ideal para estudar o Deep Calls e seus enigmas.'
+      }
+    },
+    sacerdote: {
+      curandeiro: {
+        nome: 'Curandeiro', anc: 'sapo', atr: { FOR: 10, DES: 10, CON: 13, INT: 9, SAB: 16, CAR: 12 }, plano: ['SAB', 'CON', 'DES'], pv: 2,
+        arma: 'maca', escudo: 'escudo', armadura: 'couro', magias: ['curar', 'bencao', 'luz'], itens: ['pocao_cura', 'antidoto', 'antidoto'], comp: ['soldado', 'viajante'],
+        desc: 'Curar e Bênção para o grupo, Expulsar Mortos contra os que não descansam. Povo-Sapo resiste a veneno e esporos.'
+      },
+      cruzado: {
+        nome: 'Cruzado das Cinzas', anc: 'humano', atr: { FOR: 14, DES: 10, CON: 14, INT: 8, SAB: 14, CAR: 10 }, plano: ['SAB', 'FOR', 'CON'], pv: 3,
+        arma: 'maca', escudo: 'escudo_marfim', armadura: 'cota_malha', magias: ['curar', 'bencao', 'luz', 'escudo'], itens: ['pocao_cura', 'pocao_cura'], comp: [],
+        desc: 'Cota de malha, escudo de marfim e magias de proteção. Mais vida e golpes firmes, menos cura para os outros.'
+      }
+    }
+  };
+  R.B = B;
+
+  R.builds = () => {
+    const linhas = [];
+    for (const c in B) for (const k in B[c]) { const b = B[c][k]; linhas.push({ classe: c, build: k, nome: b.nome, anc: b.anc, arma: b.arma + (b.arma2 ? ' + ' + b.arma2 : ''), armadura: b.armadura, magias: (b.magias || []).join(','), aliados: b.comp.join(',') || '-' }); }
+    console.table(linhas); return linhas.length + ' builds';
+  };
+
+  /* Cria o personagem pronto. R.criar('guerreiro','muralha',{nivel:4, prof:2, tochas:8, ouro:300, nome:'Teste'}) */
+  R.criar = (cls, build, o = {}) => {
+    const b = (B[cls] || {})[build];
+    if (!b) return aviso('Build inexistente. Use MR.builds().');
+    const anc = o.anc || b.anc;
+    criarPersonagem(o.nome || b.nome, anc, cls, b.atr);
+    const pc = S.pc;
+    for (const m of (b.magias || [])) if (!pc.spells.includes(m)) aprenderMagia(m);
+    /* Personalização: o.arma, o.arma2, o.escudo, o.armadura trocam o equipo da build ('nenhum' ou null tira a peça). */
+    const kit = {};
+    for (const k of ['arma', 'arma2', 'escudo', 'armadura']) {
+      let v = o[k] !== undefined ? o[k] : b[k];
+      if (v === 'nenhum' || v === 'nenhuma' || v === null) v = null;
+      if (v && (!ITENS[v] || ITENS[v].tipo !== (k === 'armadura' ? 'armadura' : k === 'escudo' ? 'escudo' : 'arma'))) { aviso(k + ': item inválido (' + v + '), mantida a peça da build.'); v = b[k] || null; }
+      kit[k] = v;
+    }
+    if (kit.arma) { /* armas de duas mãos e arcos soltam a outra mão ao equipar */ }
+    for (const id of Object.values(kit).filter(Boolean)) if (!temItem(id)) darItem(id, true);
+    if (kit.armadura) equipar(kit.armadura, true); else if (o.armadura !== undefined) desequipar('armadura');
+    if (kit.escudo) equipar(kit.escudo, true); else if (o.escudo !== undefined) desequipar('escudo');
+    if (kit.arma) equipar(kit.arma, true); else if (o.arma !== undefined) desequipar('arma');
+    if (kit.arma2) equipar(kit.arma2, true, 'sec'); else if (o.arma2 !== undefined) desequipar('arma2');
+    { const eq = pc.eq; const perdeu = ['arma', 'arma2', 'escudo', 'armadura'].filter(k => kit[k] && eq[k] !== kit[k]);
+      if (perdeu.length) aviso('Conflito de mãos ou exigência: ' + perdeu.map(k => k + '=' + kit[k]).join(', ') + ' não ficou equipado (arcos e armas de duas mãos soltam o escudo e a mão secundária).'); }
+    for (const id of b.itens) darItem(id, true);
+    pc.tochas = o.tochas !== undefined ? o.tochas : 8; pc.oleo = o.oleo || 0; pc.racoes = o.racoes !== undefined ? o.racoes : 10;
+    if (o.lamparinas !== undefined) { const nl = Math.max(0, Math.min(9, Math.floor(+o.lamparinas) || 0)); pc.inv = pc.inv.filter(x => x !== 'lamparina'); for (let i = 0; i < nl; i++) darItem('lamparina', true); }
+    else if (o.lamparina || o.oleo) { if (!temItem('lamparina')) darItem('lamparina', true); }
+    { const np = o.pederneira === false ? 0 : (o.pederneira === true || o.pederneira === undefined) ? 1 : Math.max(0, Math.floor(+o.pederneira) || 0); pc.inv = pc.inv.filter(x => x !== 'pederneira'); for (let i = 0; i < np; i++) darItem('pederneira', true); }
+    pc.po = o.ouro !== undefined ? o.ouro : 100;
+    if (o.chaves) {
+      const ks = Array.isArray(o.chaves) ? o.chaves : ['chave_bronze', 'chave_ferrugem', 'chave_gelo'].slice(0, Math.max(0, Math.min(3, +o.chaves || 0)));
+      for (const k of ks) if (ITENS[k] && !temItem(k)) darItem(k, true);
+    }
+    R._plano = b;
+    R.nivel(o.nivel || 1);
+    R.aliados(o.aliados || b.comp, true);
+    if (o.pocoes !== undefined) { pc.inv = pc.inv.filter(x => x !== 'pocao_cura'); for (let i = 0; i < Math.max(0, Math.min(99, Math.floor(+o.pocoes) || 0)); i++) darItem('pocao_cura', true); }
+    if (o.gazuas !== undefined) { pc.inv = pc.inv.filter(x => x !== 'gazua'); for (let i = 0; i < Math.max(0, Math.min(99, Math.floor(+o.gazuas) || 0)); i++) darItem('gazua', true); }
+    if (o.pv) { pc.maxhp = Math.max(1, Math.floor(o.pv)); }
+    if (cls === 'sacerdote') { pc.minSlots = pc.spells.length; pc.maxSlots = espacosTotal(pc); }   // sacerdote: ao menos um espaço por magia aprendida
+    pc.hp = pc.maxhp; pc.slots = pc.maxSlots; pc.usado = {};
+    S.log = [];
+    if (o.prof) R.dc.ir(o.prof); else { entrar(0, true); }
+    log(b.nome + ' (' + anc + ' ' + cls + ') nível ' + pc.nivel + ', PV ' + pc.maxhp + ', CA ' + ac() + '.' + (o.prof ? ' Deep Calls, nível ' + o.prof + '.' : ''));
+    return pc;
+  };
+
+  /* Sobe de nível e gasta os pontos pendentes seguindo o plano da build (alterna PV e atributos). */
+  R.nivel = (n) => {
+    const pc = S.pc, plano = (R._plano && R._plano.plano) || ['FOR', 'CON', 'DES'], pvCada = (R._plano && R._plano.pv) || 2;
+    n = Math.max(1, Math.min(NIVEL_MAX, n));
+    if (pc.nivel < n) ganharXP(XP_NIVEL[n] - pc.xp);
+    let i = 0, tent = 0;
+    while ((pc.pend || 0) > 0 && tent++ < 200) {
+      if (pvCada && (i % pvCada === pvCada - 1)) escolherPV();
+      else { const k = plano[i % plano.length]; if (!escolherAtributo(k)) escolherPV(); }
+      i++;
+    }
+    pc.hp = pc.maxhp; pc.slots = pc.maxSlots = espacosTotal(pc);
+    tela(); return 'nível ' + pc.nivel;
+  };
+
+  /* ---------------- recursos ---------------- */
+  R.pv = (n) => { n = Math.max(1, Math.floor(n)); S.pc.maxhp = S.pc.hp = n; tela(); return 'PV máx ' + n; };
+  R.status = () => { const pc = S.pc; console.table({ nome: pc.nome, cls: pc.cls, anc: pc.anc, nivel: pc.nivel, xp: pc.xp, hp: pc.hp + '/' + pc.maxhp, ca: ac(), po: pc.po, tochas: pc.tochas, oleo: pc.oleo, racoes: pc.racoes, luz: JSON.stringify({ tocha: pc.tochaTurnos, lamp: pc.lampTurnos, fria: pc.luzMag }), reg: S.reg, sala: S.loc, andar: S.dc && S.dc.prof, turno: S.tempo.turno, per: S.tempo.per, aliados: pc.comp.map(c => c.nome).join(',') }); console.table(pc.atr); return 'ok'; };
+  R.passar = (n = 1) => { avancar(n, () => { tela(); }); return n + ' turno(s) passaram'; };
+  R.hp = () => { S.pc.hp = S.pc.maxhp; S.pc.slots = S.pc.maxSlots; S.pc.usado = {}; tela(); return 'PV ' + S.pc.hp; };
+  R.imortal = (on = true) => { const pc = S.pc; if (on) { pc._hp0 = pc._hp0 || pc.maxhp; pc.maxhp = pc.hp = 999; } else { pc.maxhp = pc._hp0 || pc.maxhp; pc.hp = pc.maxhp; delete pc._hp0; } tela(); return 'PV máx ' + pc.maxhp; };
+  R.ouro = (n = 500) => { S.pc.po += n; tela(); return S.pc.po + ' po'; };
+  R.xp = (n = 100) => { ganharXP(n); tela(); return 'XP ' + S.pc.xp; };
+  R.tochas = (n = 10) => { S.pc.tochas += n; tela(); return S.pc.tochas + ' tochas'; };
+  R.oleo = (n = 5) => { if (!temItem('lamparina')) darItem('lamparina', true); S.pc.oleo = (S.pc.oleo || 0) + n; tela(); return 'lamparina + ' + S.pc.oleo + ' óleo'; };
+  R.racoes = (n = 10) => { S.pc.racoes += n; tela(); return S.pc.racoes + ' rações'; };
+  R.itens = (...ids) => { for (const id of ids.flat()) { if (!ITENS[id]) { aviso('item desconhecido: ' + id); continue; } darItem(id, true); } tela(); return S.pc.inv.length + ' itens'; };
+  R.equipar = (id, mao) => { if (!temItem(id)) darItem(id, true); const m = equipar(id, true, mao); tela(); return m; };
+  R.magia = (...ids) => { for (const id of ids.flat()) { if (!MAGIAS[id]) { aviso('magia desconhecida: ' + id); continue; } aprenderMagia(id); } if (S.pc.cls === 'sacerdote') { S.pc.minSlots = S.pc.spells.length; S.pc.maxSlots = espacosTotal(S.pc); } S.pc.slots = S.pc.maxSlots; tela(); return S.pc.spells.join(', '); };
+  /* Aliados (até 3). Cada item é um id ('soldado') ou um objeto { id, nome, nivel, hp, atk, ac, dmg }.
+     Vazio ou nulo = campo padrão do aliado. nivel (1 a 10) acrescenta +4 PV por nível e +1 de ataque a cada 2 níveis acima do 1º, a menos que hp/atk sejam dados.
+     R.aliados([...]) troca a companhia; o segundo argumento true só acrescenta o que falta (usado por R.criar). */
+  R.aliados = (lista = [], soAcrescenta = false) => {
+    if (!vivo()) return aviso('Crie um personagem primeiro.');
+    const pc = S.pc, ids = Object.keys(COMPANHEIROS);
+    if (!soAcrescenta) pc.comp = [];
+    for (const it of (Array.isArray(lista) ? lista : [lista]).slice(0, 3)) {
+      const o = typeof it === 'string' ? { id: it } : (it || {});
+      if (!COMPANHEIROS[o.id]) { aviso('aliado inválido: ' + o.id + '. Use: ' + ids.join(', ')); continue; }
+      if (soAcrescenta && !o.nome && !o.nivel && o.hp === undefined && o.atk === undefined && o.ac === undefined && !o.dmg && pc.comp.some(x => x.id === o.id)) continue;
+      const base = COMPANHEIROS[o.id], n = Math.max(1, Math.min(10, Math.floor(+o.nivel) || 1));
+      if (!contratar(o.id, 0)) { aviso('Já são 3 aliados.'); break; }
+      const a = pc.comp[pc.comp.length - 1];
+      a.nivel = n;
+      a.max = o.hp !== undefined ? Math.max(1, Math.floor(+o.hp)) : base.hp + 4 * (n - 1);
+      a.atk = o.atk !== undefined ? Math.floor(+o.atk) : base.atk + Math.floor((n - 1) / 2);
+      if (o.ac !== undefined) a.ac = Math.floor(+o.ac);
+      if (o.dmg) a.dmg = String(o.dmg);
+      if (o.nome) a.nome = String(o.nome);
+      a.hp = a.max;
+    }
+    tela(); return pc.comp.map(x => x.nome + ' (nv ' + (x.nivel || 1) + ', PV ' + x.max + ', atq +' + x.atk + ', CA ' + x.ac + ', ' + x.dmg + ')').join(' | ') || 'sem aliados';
+  };
+  R.aliado = (id = 'soldado') => { contratar(id, 0); tela(); return S.pc.comp.map(c => c.nome).join(', '); };
+  R.chaves = () => { ['chave_bronze', 'chave_ferrugem', 'chave_gelo'].forEach(k => { if (!temItem(k)) darItem(k, true); }); tela(); return 'três chaves'; };
+  R.atributo = (k, v) => { S.pc.atr[k] = v; tela(); return JSON.stringify(S.pc.atr); };
+  R.ancestralidade = (anc) => { if (!ANCESTRALIDADES[anc]) return aviso('use: ' + Object.keys(ANCESTRALIDADES).join(', ')); S.pc.anc = anc; tela(); return anc; };
+
+  /* ---------------- luz, hora do dia e clima ---------------- */
+  R.iluminacao = (o = {}) => { const pc = S.pc; if (o.tochas !== undefined) pc.tochas = o.tochas; if (o.lamparinas !== undefined) { const nl = Math.max(0, Math.min(9, Math.floor(+o.lamparinas) || 0)); pc.inv = pc.inv.filter(x => x !== 'lamparina'); for (let i = 0; i < nl; i++) darItem('lamparina', true); } if (o.oleo !== undefined) { pc.oleo = o.oleo; if (o.oleo > 0 && o.lamparinas === undefined && !temItem('lamparina')) darItem('lamparina', true); } if (o.lamparina === true && !temItem('lamparina')) darItem('lamparina', true); if (o.lamparina === false) pc.inv = pc.inv.filter(x => x !== 'lamparina'); if (o.pederneira !== undefined) { const np = o.pederneira === false ? 0 : o.pederneira === true ? 1 : Math.max(0, Math.floor(+o.pederneira) || 0); pc.inv = pc.inv.filter(x => x !== 'pederneira'); for (let i = 0; i < np; i++) darItem('pederneira', true); } tela(); return 'tochas ' + pc.tochas + ', óleo ' + (pc.oleo || 0) + ', lamparinas ' + contaItem('lamparina') + ', pederneiras ' + contaItem('pederneira'); };
+  R.luz = {
+    tocha: () => { const pc = S.pc; pc.lampTurnos = 0; pc.luzMag = 0; pc.tochaTurnos = duracaoTocha(); tela(); return 'tocha acesa'; },
+    lamp: () => { const pc = S.pc; if (!temItem('lamparina')) darItem('lamparina', true); pc.oleo = Math.max(pc.oleo || 0, 1); pc.tochaTurnos = 0; pc.luzMag = 0; pc.lampTurnos = 12; tela(); return 'lamparina acesa'; },
+    fria: (n = 12) => { const pc = S.pc; pc.tochaTurnos = 0; pc.lampTurnos = 0; pc.luzMag = n; tela(); return 'Luz Fria ' + n; },
+    apagar: () => { const pc = S.pc; pc.tochaTurnos = pc.lampTurnos = pc.luzMag = 0; tela(); return 'escuro, se o ambiente for escuro'; }
+  };
+  const NOITES_ID = ['luar', 'auroras', 'estrelado', 'nublado', 'chuva', 'nevoa', 'neve'];
+  R.hora = (i) => { const nomes = PERIODOS.map(p => p.nome || p); if (i === undefined) return nomes.map((n, k) => k + ' ' + n).join(' | '); S.tempo.per = i; tela(); return 'período ' + i; };
+  R.noite = (id) => { if (!NOITES_ID.includes(id)) return aviso('use: ' + NOITES_ID.join(', ')); S.f.noite = { dia: S.tempo.dia, reg: S.reg, id }; tela(); return 'noite: ' + id; };
+  R.descansar = () => { S.tempo.ultDesc = -99; S.f.cura = {}; S.f.fuga = null; descansarNoLocal(true); tela(); return 'descansou'; };
+  R.limparFuga = () => { S.f.fuga = null; S.f.tentLuz = null; S.tempo.ultDesc = -99; S.f.cura = {}; return 'rastro, tentativas e limites de descanso zerados'; };
+
+  /* ---------------- combate ---------------- */
+  R.combate = {
+    matar: () => { if (typeof C === 'undefined' || !C) return aviso('Fora de combate.'); for (let i = 0; i < 4 && vivos().length; i++) vivos().forEach(f => danoFoe(f, 9999, true)); fimTurnoPC(); return 'inimigos derrotados'; },
+    fraco: () => { if (!C) return aviso('Fora de combate.'); vivos().forEach(f => { f.hp = 1; }); tela(); return 'inimigos com 1 PV'; },
+    ver: () => { if (!C) return aviso('Fora de combate.'); console.table(vivos().map(f => ({ nome: f.nome, hp: f.hp, ca: f.ac, atk: f.atk, dmg: f.dmg, tags: (f.tags || []).join(',') }))); return vivos().length + ' inimigos'; },
+    iniciar: (id = 'goblin', n = 1) => { iniciarCombate(montarInimigos([id], n), { loot: false, onWin: menu, onFlee: menu }); return 'combate com ' + id; }
+  };
+  R.monstros = () => Object.keys(MONSTROS).join(', ');
+
+  /* ---------------- Deep Calls ---------------- */
+  const salasAtuais = () => S.dc.salas;
+  R.dc = {
+    ir: (prof = 1) => {
+      prof = Math.max(1, Math.min(5, prof));
+      S.dc = S.dc || { prof: 1, salas: [] };
+      garantirNivel(prof); S.reg = 'deepcalls'; entrar(0, true); return 'Deep Calls, nível ' + prof;
+    },
+    mapa: () => {
+      const s = salasAtuais();
+      console.table(s.map((t, i) => ({
+        i, nome: t.nome, tipo: t.k, liga: (t.liga || []).join(','), segredos: (t.segredos || []).join(','), trancas: (t.trancas || []).map(x => x.j + ':' + (x.p && x.p.tipo || 'enigma')).join(','),
+        escura: t.escura ? 'sim' : '', visitada: S.visit[chaveLugar('deepcalls', i)] ? 'sim' : '', aqui: i === S.loc ? '◄' : ''
+      })));
+      return 'nível ' + S.dc.prof + ': ' + s.length + ' salas (a última, ' + (s.length - 1) + ', é a escada)';
+    },
+    revelar: () => { S.rev = S.rev || {}; salasAtuais().forEach((t, i) => { S.rev[chaveLugar('deepcalls', i)] = true; }); tela(); return 'nomes de todas as salas revelados'; },
+    destrancar: () => { const r = S.dc.res = S.dc.res || {}; let n = 0; salasAtuais().forEach((t, a) => (t.trancas || []).forEach(x => { const k = 't:' + S.dc.prof + ':' + Math.min(a, x.j) + '-' + Math.max(a, x.j); if (!r[k]) { r[k] = true; n++; } })); tela(); return n + ' passagens destrancadas'; },
+    segredos: () => { const r = S.dc.res = S.dc.res || {}; let n = 0; salasAtuais().forEach((t, a) => (t.segredos || []).forEach(j => { const k = 's:' + S.dc.prof + ':' + Math.min(a, j) + '-' + Math.max(a, j); if (!r[k]) { r[k] = true; n++; } })); tela(); return n + ' passagens secretas achadas'; },
+    abrirTudo: () => { R.dc.revelar(); R.dc.destrancar(); R.dc.segredos(); return 'andar aberto'; },
+    sala: (i) => { const s = salasAtuais(); if (!s[i]) return aviso('sala inexistente'); entrar(i); return 'sala ' + i + ': ' + s[i].nome; },
+    saida: () => { const s = salasAtuais(); entrar(s.length - 1); return 'escada de descida'; },
+    descer: () => { garantirNivel(S.dc.prof + 1); entrar(0, true); return 'nível ' + S.dc.prof; },
+    novo: () => { delete S.dc.niveis[S.dc.prof]; garantirNivel(S.dc.prof); entrar(0, true); return 'andar regenerado'; },
+    moradores: () => { const out = []; Object.keys(S.dc.niveis || {}).forEach(p => (S.dc.niveis[p].salas || S.dc.niveis[p]).forEach((t, i) => { if (t && t.k === 'npc') out.push({ andar: p, sala: i, nome: t.nome, morador: t.npc }); })); console.table(out); return out.length + ' moradores nos andares gerados'; },
+    chefe: () => { garantirNivel(5); S.reg = 'deepcalls'; entrar(0, true); const s = salasAtuais(); entrar(s.length - 1); return 'andar 5, sala final'; },
+    rei: {
+      status: () => { const r = S.f.rei; if (!r) return 'sem caçada: o Rei ainda guarda a Coroa'; console.log(JSON.stringify(r)); return 'fase ' + r.fase + ' · andar ' + r.prof + ' sala ' + r.sala + ' · PV ' + r.hp + '/' + r.max; },
+      dormir: () => { if (!reiNoTrono()) return aviso('vá primeiro ao Trono Sem Nome (MR.dc.chefe())'); S.f.reiSono = { turno: S.tempo.turno }; tela(); return 'o Rei dorme por 4 turnos: Roubar a Coroa cai de CD 19 para CD 15'; },
+      roubar: () => { garantirNivel(5); S.reg = 'deepcalls'; S.loc = S.dc.salas.length - 1; S.visit[chaveLugar('deepcalls', S.loc)] = true; coroaFurtada(inst('rei_sem_nome', 0, 1), 'pre'); menu(); return 'coroa roubada; o Rei acorda em ' + (S.f.rei.acorda - S.tempo.turno) + ' turnos'; },
+      acordar: () => { if (!S.f.rei) return aviso('a Coroa ainda não foi roubada'); S.f.rei.fase = 'caca'; S.f.rei.espera = 0; return 'o Rei caça'; },
+      pos: (p, s) => { if (!S.f.rei) return aviso('a Coroa ainda não foi roubada'); S.f.rei.prof = p; S.f.rei.sala = s; return 'Rei no andar ' + p + ', sala ' + s; },
+      onde: () => { const r = S.f.rei; if (!r) return aviso('sem caçada'); const d = r.prof === S.dc.prof ? distDC(S.dc.salas, S.loc)[r.sala] : null; return 'Rei: andar ' + r.prof + ' sala ' + r.sala + (d === null ? ' (outro andar)' : ' · distância ' + d); }
+    },
+    pistas: () => { const t = S.dc.salas[S.loc]; console.log(JSON.stringify(t.pistas || [], null, 1)); return (t.pistas || []).length + ' pistas nesta sala'; },
+    bestiario: () => { S.dc.bes = S.dc.bes || {}; Object.keys(MONSTROS).forEach(id => { S.dc.bes[id] = [true, true, true]; }); tela(); return 'bestiário completo'; }
+  };
+
+  /* ---------------- viagem rápida: Tribal Alliance ---------------- */
+  const faixaDe = (reg, nome) => REGIOES[reg].tracks.findIndex(t => t.nome === nome);
+  R.tribal = {
+    /* MR.tribal.ir() vai ao começo; .ir(i) a qualquer faixa (0 a 9, veja MR.faixas('tribal')) */
+    ir: (i = 0) => R.ir('tribal', i),
+    rei: () => R.ir('tribal', faixaDe('tribal', 'An Invite for the Toad King')),
+    chefe: () => R.ir('tribal', faixaDe('tribal', 'An Invite for the Northern Tribes')),
+    salao: () => R.ir('tribal', faixaDe('tribal', 'The Handshaking Hall')),
+    mesa: () => R.ir('tribal', faixaDe('tribal', 'An Alliance Signed in Blood')),
+    /* alianca(true|false): marca a Aliança Tribal como assinada (ou não). Muda a CD das confianças. */
+    alianca: (v = true) => { S.f.alianca = !!v; tela(); return 'Aliança Tribal ' + (v ? 'assinada' : 'não assinada') + ' (confiança: CD ' + (v ? 12 : 15) + ', ' + (2 + (v ? 1 : 0)) + ' tentativas)'; },
+    /* confianca(rei, curandeiro): dá a confiança do Rei Sapo e do Curandeiro; zera as tentativas */
+    confianca: (rei = true, cur = true) => { S.f.confRei = !!rei; S.f.confCur = !!cur; S.f.tentRei = 0; S.f.tentCur = 0; delete S.f.curaOk; tela(); return 'Rei Sapo: ' + (rei ? 'confia' : 'não') + ' · Curandeiro: ' + (cur ? 'confia' : 'não'); },
+    /* curandeiro(): confiança dada e já no Rei Sapo, com a opção grátis de convidar o Curandeiro */
+    curandeiro: () => { R.tribal.confianca(true, true); S.pc.comp = S.pc.comp.filter(c => c.id !== 'curandeiro_sapo'); return R.tribal.rei(); },
+    /* reiniciar(): zera confiança, tentativas e convite (para testar do zero) */
+    reiniciar: () => { ['confRei', 'confCur', 'tentRei', 'tentCur', 'curaOk'].forEach(k => delete S.f[k]); S.pc.comp = S.pc.comp.filter(c => c.id !== 'curandeiro_sapo'); tela(); return 'confiança e convite do Curandeiro zerados'; }
+  };
+  R.curandeiro = () => R.aliados([{ id: 'curandeiro_sapo' }], true);
+
+  /* ---------------- inimigos que usam Sono ---------------- */
+  R.sono = {
+    lista: () => 'usam Sono: ' + Object.keys(MONSTROS).filter(id => MONSTROS[id].sono).join(', '),
+    dama: (n = 1) => R.combate.iniciar('dama_sombria', n),
+    costelas: (n = 1) => R.combate.iniciar('esqueleto_elfico', n),
+    ambos: () => { iniciarCombate(montarInimigos(['dama_sombria', 'esqueleto_elfico'], 1), { loot: false, onWin: menu, onFlee: menu }); return 'Dama Sombria + Costelas Élficas'; },
+    recarga: () => { if (!C) return aviso('Fora de combate.'); C.ultSono = -99; return 'espera do Sono zerada'; },
+    elfo: () => R.ancestralidade('elfo'),
+    humano: () => R.ancestralidade('humano')
+  };
+
+  /* ---------------- mais receitas de teste ---------------- */
+  R.deus = () => R.ir('stoneharrow', faixaDe('stoneharrow', 'Fallen Gods'));
+  R.luar = () => { R.hora(0); return R.noite('luar') + ' (Monges-fungo ficam mais perigosos sob o luar)'; };
+  R.lancas = (n = 3) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); for (let i = 0; i < n; i++) darItem('lanca', true); tela(); return 'lanças na bolsa: ' + contaItem('lanca'); };
+  R.arqueiros = (id = 'soldado_imperio', n = 2) => { if (!MONSTROS[id]) return aviso('monstro inexistente: ' + id); iniciarCombate(montarInimigos([id], n), { loot: true, onWin: menu, onFlee: menu }); return id + ' x' + n + ' (quem sorteou arco aparece marcado com 🏹)'; };
+  R.destino = (v = true) => { S.pc.usado = S.pc.usado || {}; S.pc.usado.destino = !v; tela(); return 'Destino ' + (v ? 'disponível' : 'gasto') + ' (humano; recarrega ao descansar ou sofrer dano)'; };
+
+  /* Cubo de Gelatina: MR.cubo() abre a luta no escuro (teste de notar CD 15; se falhar, já começa engolfado). MR.cubo(false) na luz. MR.engolfar() engolfa agora. */
+  R.cubo = (escuro = true) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (escuro) { try { S.dc.salas[S.loc].escura = true; } catch (e) { /* fora do Deep Calls */ } R.luz.apagar(); } iniciarCombate(montarInimigos(['gelatina_fria'], 1), { loot: true, onWin: menu, onFlee: menu }); return 'Cubo de Gelatina ' + (escuro ? 'no escuro' : 'na luz'); };
+  R.engolfar = () => { if (!C) return aviso('Fora de combate.'); const g = vivos().find(f => f.m.gel); if (!g) return aviso('Sem cubo na luta.'); engolfar(g, true); tela(); return 'engolfado'; };
+
+  /* Tecelã das Sombras: MR.tecela(escuro=true, n=1) abre a luta (no escuro ela começa oculta no teto e pode emboscar). MR.teia() prende você agora; MR.teto() leva todas ao teto; MR.derrubar() faz cair; MR.luzTeto() ilumina o teto. */
+  R.tecela = (escuro = true, n = 1) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (escuro) { try { S.dc.salas[S.loc].escura = true; } catch (e) { /* fora do Deep Calls */ } R.luz.apagar(); } iniciarCombate(montarInimigos(['tecela_sombras'], n), { loot: true, onWin: menu, onFlee: menu }); return 'Tecelã das Sombras x' + n + (escuro ? ' no escuro' : ' na luz'); };
+  R.teia = () => { if (!C) return aviso('Fora de combate.'); C.teiaPc = { pv: 5, max: 5 }; menuCombate(); return 'você está preso na teia'; };
+  R.teto = () => { if (!C) return aviso('Fora de combate.'); vivos().filter(f => f.m.aranha).forEach(f => { f.alt = 'teto'; f.oculta = tetoEscuro(); }); menuCombate(); return 'aranhas no teto'; };
+  R.derrubar = () => { if (!C) return aviso('Fora de combate.'); const f = vivos().find(x => x.m.aranha); if (!f) return aviso('Sem aranha na luta.'); f.alt = 'chao'; f.caida = 1; f.oculta = false; fx('queda', { xr: slotFoe(f) }); menuCombate(); return 'aranha derrubada'; };
+  R.luzTeto = () => { if (!C) return aviso('Fora de combate.'); C.tetoLuz = true; menuCombate(); return 'teto iluminado'; };
+
+  R.rei = R.dc.rei;
+
+  /* ---------------- mundo: viajar, final, testes ---------------- */
+  R.regioes = () => { console.table(ORDEM_REGIOES.map(id => ({ id, nome: REGIOES[id].nome, faixas: REGIOES[id].tracks.length, aqui: id === S.reg ? '◄' : '' }))); return 'MR.ir(regiao, faixa)  ·  MR.faixas(regiao) lista as faixas'; };
+  R.faixas = (reg = S.reg) => { if (!REGIOES[reg]) return aviso('use: ' + ORDEM_REGIOES.join(', ')); console.table(REGIOES[reg].tracks.map((t, i) => ({ i, nome: t.nome, tipo: t.k }))); return REGIOES[reg].nome; };
+  R.ir = (reg, i = 0) => {
+    if (!REGIOES[reg]) return aviso('regiao desconhecida. use: ' + ORDEM_REGIOES.join(', '));
+    if (reg === 'deepcalls') return R.dc.ir(i || 1);
+    if (!REGIOES[reg].tracks[i]) return aviso('faixa inexistente (0 a ' + (REGIOES[reg].tracks.length - 1) + ')');
+    C = null; S.reg = reg; entrar(i, true); return REGIOES[reg].nome + ' · ' + REGIOES[reg].tracks[i].nome;
+  };
+  R.regiaoVisitada = (...regs) => { (regs.length ? regs : ORDEM_REGIOES).flat().forEach(r => { S.visit['r:' + r] = true; }); tela(); return Object.keys(S.visit).filter(k => k.startsWith('r:')).length + ' regiões marcadas como visitadas'; };
+  R.final = {
+    /* Leva a Coroa e vai direto ao trono. opts: { alianca, aliado, principeMorto, regioes } */
+    preparar: (o = {}) => {
+      if (!S || !S.pc) return aviso('Crie um personagem primeiro (MR.criar).');
+      if (!temItem('coroa')) darItem('coroa', true);
+      S.f.coroaTomada = true; S.f.coroaDevolvida = false; S.fim = null;
+      S.f.alianca = !!o.alianca; S.f.principeMorto = !!o.principeMorto; S.f.principeNoTrono = true;
+      if (o.aliado) contratar('soldado', 0);
+      R.regiaoVisitada(o.regioes || ORDEM_REGIOES);
+      const i = REGIOES.shadowlorn.tracks.findIndex(t => t.k === 'finale');
+      C = null; S.reg = 'shadowlorn'; entrar(i, true);
+      return 'No trono (Returning the Crown), com a Coroa. Escolha "Aproximar-se do trono com a Coroa".';
+    },
+    principe: () => { if (!S || !S.pc) return aviso('Crie um personagem primeiro.'); const i = REGIOES.shadowlorn.tracks.findIndex(t => t.npc === 'principe'); C = null; S.reg = 'shadowlorn'; entrar(i, true); return 'Spirit of the Elven Prince (com a Coroa na bolsa ele não está mais aqui)'; },
+    coroa: () => { if (!temItem('coroa')) darItem('coroa', true); S.f.coroaTomada = true; tela(); return 'Coroa na bolsa'; },
+    semCoroa: () => { tirarItem('coroa'); S.f.coroaTomada = false; S.f.principeNoTrono = false; tela(); return 'Coroa removida'; },
+    vitoria: () => { if (!S || !S.pc) return aviso('Crie um personagem primeiro.'); S.fim = { tipo: 'vitoria' }; fimJogo(); return 'tela de vitória (teste visual)'; }
+  };
+
+  /* ---------------- pedágios ---------------- */
+  /* MR.pedagio('goblin', 3) abre um combate e vai direto à cobrança do pedágio (sem o teste de reação). 'dama_sombria' cobra o beijo. */
+  R.pedagio = (id = 'goblin', n = 1) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (!MONSTROS[id]) return aviso('monstro inexistente: ' + id); iniciarCombate(montarInimigos([id], n), { loot: false, onWin: menu, onFlee: menu }); pedagioTier(vivos()) >= 4 ? say('Este grupo não negocia (tier 4).', 'bad') : pedagio(vivos()); tela(); return id + ' x' + n + ', tier ' + pedagioTier(vivos()); };
+  /* ---------------- portas, fechaduras e baús ---------------- */
+  R.gazua = (n = 3) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); for (let i = 0; i < n; i++) darItem('gazua', true); tela(); return 'gazuas na bolsa: ' + contaItem('gazua'); };
+  R.porta = (mat = 'madeira') => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (!FECHOS[mat]) return aviso("material: 'madeira' ou 'ferro'"); cenaFechada({ tipo: 'porta', mat }, () => { say('(teste) A porta abriu.', 'good'); menu(); }, menu); tela(); return 'porta de ' + mat; };
+  R.bau = (tipo = 'normal', o = {}) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (!['normal', 'armadilha', 'mimico'].includes(tipo)) return aviso("tipo: 'normal', 'armadilha' ou 'mimico'"); const k = chaveLugar(S.reg, S.loc) + ':bau'; if (S.f.bauVisto) delete S.f.bauVisto[k]; if (S.f.abertos) delete S.f.abertos[k + ':tr']; cenaBau({ tier: o.tier || 2, bau: { tipo, trap: o.trap || 'baú', tranca: o.tranca } }, () => { menu(); }); tela(); return 'baú ' + tipo + (o.tranca ? ' trancado (' + o.tranca + ')' : ''); };
+  /* ---------------- bênção em aliados ---------------- */
+  R.bencao = {
+    preparar: () => { if (!vivo() || S.pc.cls !== 'sacerdote') R.criar('sacerdote', 'curandeiro', { nivel: 3 }); if (!S.pc.comp.some(x => x.hp > 0)) contratar('soldado', 0); R.magia('bencao'); S.pc.slots = S.pc.maxSlots = Math.max(S.pc.maxSlots || 0, 6); tela(); return 'Sacerdote com Bênção e aliado prontos. Entre num combate e lance Bênção no aliado.'; },
+    turnos: () => { if (!vivo()) return 'sem personagem'; const r = (C && C.rodada) || '-'; return 'rodada ' + r + ' | você: ' + (S.pc.b.bencao || 0) + ' | ' + (S.pc.comp.map(c => c.nome + ': ' + (c.bencao || 0)).join(' | ') || 'sem aliados'); },
+    passar: () => { if (!C) return 'sem combate'; proximaRodada(); tela(); return R.bencao.turnos(); }
+  };
+  /* ---------------- veneno ---------------- */
+  R.veneno = (on = true) => { if (!vivo()) return aviso('Crie um personagem primeiro.'); if (on) { S.pc.veneno = null; envenenar('console'); } else curarVeneno('veneno removido (só o Antídoto faz isso no jogo)'); tela(); return on ? 'envenenado: 3 PV por turno na exploração, 1 PV a cada 6 rodadas em combate' : 'curado'; };
+
+  /* ---------------- Expulsar Mortos ---------------- */
+  const mortosIds = () => Object.keys(MONSTROS).filter(id => MONSTROS[id].tags.includes('morto'));
+  const chanceExp = (nivel, hd) => { let n = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b + nivel >= 7 + hd) n++; return Math.round(n / 36 * 100) + '%'; };
+  const sacerdote = (nivel) => { if (!vivo() || S.pc.cls !== 'sacerdote') R.criar('sacerdote', 'curandeiro', { nivel: nivel || 5 }); else if (nivel) R.nivel(nivel); S.pc.usado.expulsar = false; return S.pc; };
+  const luta = (ids) => { C = null; iniciarCombate(ids.map((id, i) => inst(id, i, ids.length)), { loot: false, onWin: menu, onFlee: menu }); };
+  R.expulsar = {
+    /* Tabela: cada morto-vivo, DV, CD (7+DV) e a chance de sucesso por nível. */
+    tabela: () => { console.table(mortosIds().map(id => { const m = MONSTROS[id]; return { id, nome: m.nome, DV: m.hd, CD: 7 + m.hd, chefe: m.boss ? 'sim (só recua)' : '', 'nv1': chanceExp(1, m.hd), 'nv3': chanceExp(3, m.hd), 'nv5': chanceExp(5, m.hd), 'nv8': chanceExp(8, m.hd), 'nv10': chanceExp(10, m.hd) }; })); return mortosIds().length + ' mortos-vivos'; },
+    /* Uma luta contra um morto-vivo, com um Sacerdote (o seu, ou um novo). Depois escolha Habilidades > Expulsar Mortos. */
+    teste: (id = 'esqueleto', nivel) => { if (!mortosIds().includes(id)) return aviso('use: ' + mortosIds().join(', ')); sacerdote(nivel); luta([id]); return 'combate contra ' + MONSTROS[id].nome + ' (CD ' + (7 + MONSTROS[id].hd) + ')'; },
+    /* Todos os mortos-vivos comuns de uma vez (ou, com chefes:true, só os chefes mortos). */
+    horda: (nivel, chefes = false) => { const ids = mortosIds().filter(id => !!MONSTROS[id].boss === !!chefes); sacerdote(nivel); luta(ids); return ids.length + ' inimigos: ' + ids.join(', '); },
+    chefes: (nivel) => R.expulsar.horda(nivel, true),
+    /* Teste automático, um a um: força o sucesso e depois a falha em cada morto-vivo e confere o resultado. Substitui o combate atual. */
+    auto: () => {
+      const pc = sacerdote(10), hp0 = pc.hp, max0 = pc.maxhp, rnd = Math.random, fim0 = fimTurnoPC, nv = pc.nivel, tab = [];
+      pc.hp = pc.maxhp = 9999;
+      for (const id of mortosIds()) {
+        const res = { id, DV: MONSTROS[id].hd, chefe: MONSTROS[id].boss ? 'sim' : '' };
+        for (const modo of ['sucesso', 'falha']) {
+          pc.usado.expulsar = false; pc.nivel = modo === 'sucesso' ? 10 : 1; luta([id]); const f = C.foes[0];
+          Math.random = () => (modo === 'sucesso' ? 0.99 : 0); fimTurnoPC = () => {};   // sem a fase dos inimigos, para ler o resultado limpo
+          try { expulsarMortos(); } catch (e) { res[modo] = 'ERRO ' + e.message; } finally { Math.random = rnd; fimTurnoPC = fim0; }
+          res[modo] = res[modo] || (f.morto ? 'desfeito' : f.dorme > 0 ? 'recuou (' + f.dorme + ' rodadas)' : 'resistiu');
+          const esperado = modo === 'falha' ? 'resistiu' : (MONSTROS[id].boss ? 'recuou (2 rodadas)' : 'desfeito');
+          if (res[modo] !== esperado) res[modo] += ' ✗ (esperado ' + esperado + ')';
+        }
+        tab.push(res);
+      }
+      C = null; pc.nivel = nv; pc.hp = hp0; pc.maxhp = max0; menu(); console.table(tab);
+      const erros = tab.filter(r => /✗|ERRO/.test(r.sucesso + r.falha)).length;
+      return erros ? erros + ' resultado(s) fora do esperado, veja a tabela' : 'OK: ' + tab.length + ' mortos-vivos conferidos (sucesso e falha)';
+    }
+  };
+
+  /* ---------------- estado ---------------- */
+  R.salvar = () => { gravar(); return 'salvo'; };
+  R.resetar = () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignora */ } location.reload(); };
+  R.tema = (id) => { aplicarTema(id); return 'tema ' + (id || 'Mountain Realm'); };
+
+  R.guia = () => {
+    console.log([
+      'MR.builds()                         lista as 8 builds',
+      "MR.criar('guerreiro','muralha',{nivel:4, prof:2, tochas:8, ouro:300})   cria e já desce ao Deep Calls",
+      "  opções extras: pv, racoes, oleo (frascos), lamparinas:3 (quantidade de lamparinas; 0 tira todas; lamparina:true = 1), pederneira:3 (quantidade; 0 tira todas), chaves (0 a 3), arma, arma2, escudo, armadura ('nenhum' tira a peça), aliados:['soldado']",
+      "MR.iluminacao({tochas:10, oleo:5, lamparinas:3, pederneira:4})",
+      'MR.nivel(n)  MR.pv(n)  MR.status()  MR.passar(n)  MR.hp()  MR.imortal()  MR.xp(n)  MR.ouro(n)  MR.tochas(n)  MR.oleo(n)  MR.racoes(n)',
+      "MR.itens('pocao_cura','tomo_runas')  MR.magia('sono')  MR.aliado('curandeiro_sapo')  MR.aliados([{id:'soldado',nivel:4,hp:30,atk:5}, 'curandeiro_sapo'])  MR.equipar(id)  MR.chaves()",
+      "MR.luz.tocha() | .lamp() | .fria(n) | .apagar()      MR.hora(i)   MR.noite('luar')",
+      'MR.dc.ir(n)  .mapa()  .revelar()  .destrancar()  .segredos()  .abrirTudo()  .sala(i)  .saida()  .descer()  .novo()  .pistas()  .moradores()  .chefe()  .bestiario()  .rei.status() .rei.dormir() .rei.roubar() .rei.acordar() .rei.pos(p,s) .rei.onde()',
+      "MR.combate.ver() | .matar() | .fraco() | .iniciar('goblin', 2)      MR.monstros()",
+      "MR.regioes()  MR.faixas('shadowlorn')  MR.ir('shadowlorn', 13)  MR.regiaoVisitada('frostfall', ...)",
+      'FINAL: MR.final.preparar({alianca:true, aliado:true})  .principe()  .coroa()  .semCoroa()  .vitoria()',
+      "TRIBAL ALLIANCE: MR.tribal.ir(i) .rei() .chefe() .salao() .mesa() .alianca(true|false) .confianca(true,true) .curandeiro() .reiniciar()   MR.curandeiro()  (aliado direto)",
+      "SONO (inimigos): MR.sono.lista() .dama(n) .costelas(n) .ambos() .recarga() .elfo() .humano()      MR.destino(true|false)",
+      "TECELÃ DAS SOMBRAS: MR.tecela(escuro=true, n=1)  MR.teia()  MR.teto()  MR.derrubar()  MR.luzTeto()",
+      "CUBO DE GELATINA: MR.cubo(escuro=true)  MR.engolfar()  (dentro: Escapar FOR 13, aliado puxa; MR.combate.matar() liberta)",
+      "MAIS: MR.deus() (Fragmento de Deus)  MR.luar()  MR.lancas(n)  MR.arqueiros('soldado_imperio', 2)",
+      'MR.pedagio(id, n)   (vai direto à cobrança: goblin tier 1, dama_sombria cobra o beijo)',
+      'MR.gazua(n)  MR.porta(\'madeira\'|\'ferro\')  MR.bau(\'normal\'|\'armadilha\'|\'mimico\', {tranca:\'ferro\', tier:3})',
+      'MR.bencao.preparar() | .turnos() | .passar()      (Bênção em aliados)',
+      'MR.veneno()  (envenena)   MR.veneno(false)  (cura)',
+      "EXPULSAR MORTOS (sacerdote): MR.expulsar.tabela()  .teste('esqueleto', 5)  .horda(5)  .chefes(8)  .auto()",
+      'MR.descansar()  MR.limparFuga()  MR.salvar()  MR.resetar()  MR.tema("sd-neg")'
+    ].join('\n')); return 'ok';
+  };
+
+  window.MR = R;
+  log('Biblioteca carregada. Digite MR.guia() para a lista de comandos e MR.builds() para as builds.');
+})();
+</script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var lib = document.getElementById('lib-src').textContent.replace(/^\n/, '');
+  $('#lib-pre').textContent = lib;
+
+  var ANC = [['', 'Da build'], ['humano', 'Humano'], ['elfo', 'Elfo do Gelo'], ['anao', 'Anão do Norte'], ['sapo', 'Povo-Sapo'], ['goblin', 'Goblin-kin']];
+  var CLASSES = [
+    { id: 'guerreiro', nome: 'Guerreiro', resumo: 'Aço e coragem. Segundo Fôlego (1d8 + nível) volta a cada abate seu e a cada descanso.', builds: [
+      { id: 'muralha', nome: 'Muralha', anc: 'Anão do Norte', pv: '10 PV · CA 14', atr: 'FOR 15 · DES 10 · CON 16', kit: 'Espada longa, escudo de madeira, cota de malha', magia: 'nenhuma', aliados: 'Soldado do Estandarte',
+        dicas: ['As tochas do anão duram 9 turnos em vez de 6: dá para explorar mais salas escuras sem parar.', 'Fique na frente com o soldado e use Defender-se quando o inimigo for forte: com +2 de CA há chance de aparar na lâmina ou bloquear no escudo e contra-atacar.', 'Cota de malha atrapalha esgueirar-se. Em salas escuras com monstro, a luta é quase sempre o caminho.'] },
+      { id: 'carniceiro', nome: 'Carniceiro', anc: 'Humano', pv: '9 PV · CA 12', atr: 'FOR 16 · DES 11 · CON 14', kit: 'Machado grande (duas mãos), armadura de couro', magia: 'nenhuma', aliados: 'nenhum',
+        dicas: ['Dano alto em poucos golpes. Cada abate devolve o Segundo Fôlego, então salas com um monstro só são as melhores.', 'Sem escudo, a CA é baixa: não ande no escuro total, onde os inimigos ganham +2 para acertar.', 'O humano repete uma rolagem de d20 por descanso. Guarde para uma salvaguarda ou um enigma.'] }
+    ] },
+    { id: 'andarilho', nome: 'Andarilho', resumo: 'Passo leve e olho atento. Ataque furtivo (+1d6 por 2 níveis) e +2 em armadilhas e furtividade.', builds: [
+      { id: 'sombra', nome: 'Sombra', anc: 'Elfo do Gelo', pv: '6 PV · CA 14', atr: 'DES 17 · SAB 12 · CON 10', kit: 'Arco élfico de osso, armadura de couro', magia: 'nenhuma', aliados: 'nenhum',
+        dicas: ['O elfo ignora a penumbra, mas no escuro total sofre como os outros: leve luz de reserva.', 'Pedra de runas mostra o que há nas salas ligadas: use antes de entrar em salas escuras.', 'Arco só se usa com as duas mãos livres, então tocha na mão e arco não combinam. Deixe a tocha no chão ou passe-a a um aliado.'] },
+      { id: 'ladrao', nome: 'Ladrão de Tumbas', anc: 'Goblin-kin', pv: '6 PV · CA 14', atr: 'DES 16 · CON 11 · SAB 12', kit: 'Espada curta e adaga, armadura de couro', magia: 'nenhuma', aliados: 'nenhum',
+        dicas: ['Duas lâminas dão dois golpes por turno, com penalidade. Boa combinação com a punhalada pelas costas ao esquivar.', '+2 em armadilhas e Goblin-kin ignora a penumbra: ideal para salas de armadilha e tesouro.', 'Duas armas ocupam as duas mãos: sem escudo e sem tocha na mão. Deixe a luz no chão ou com um aliado.'] }
+    ] },
+    { id: 'mago', nome: 'Mago', resumo: 'Livros e sussurros. Cada magia aprendida libera mais um espaço. Armadura só com Força para ela.', builds: [
+      { id: 'gelo', nome: 'Canhão de Gelo', anc: 'Humano', pv: '4 PV · CA 12', atr: 'INT 16 · DES 14 · CON 12', kit: 'Cajado de geada, vestes arcanas', magia: 'Dardo Gélido, Luz Fria, Escudo, Sono (5 espaços)', aliados: 'Soldado do Estandarte',
+        dicas: ['Luz Fria dispensa tocha e deixa a mão livre. Ela se dissipa quando você descansa.', 'O soldado segura a linha. Fique atrás e use o Dardo, que acerta sem falhar.', 'Cada frasco de mana devolve 1 espaço em lutas longas. Com 4 PV, qualquer acerto é perigoso.'] },
+      { id: 'escriba', nome: 'Escriba de Runas', anc: 'Elfo do Gelo', pv: '4 PV · CA 12', atr: 'INT 16 · DES 15 · SAB 12', kit: 'Cajado rúnico, vestes arcanas', magia: 'Runas, Luz Fria, Sono, Charme, Dardo (7 espaços)', aliados: 'nenhum',
+        dicas: ['Ler Runas revela nomes, armadilhas e moradores das salas ligadas. É a melhor ferramenta contra o escuro do Deep Calls.', 'Sono e Charme resolvem salas sem lutar, mas no Deep Calls não há recuar nem negociar em salas de combate.', 'Pistas gravadas só podem ser lidas com luz. Use a Luz Fria antes de entrar em uma sala de enigma.'] }
+    ] },
+    { id: 'sacerdote', nome: 'Sacerdote', resumo: 'Fé em deuses sem nome. Magias divinas e Expulsar Mortos uma vez por descanso.', builds: [
+      { id: 'curandeiro', nome: 'Curandeiro', anc: 'Povo-Sapo', pv: '7 PV · CA 13', atr: 'SAB 17 · CON 13 · FOR 9', kit: 'Maça, escudo de madeira, armadura de couro', magia: 'Curar, Bênção, Luz Fria (1 espaço)', aliados: 'Soldado, Viajante Velho',
+        dicas: ['Dois aliados ocupam a frente enquanto você cura. Poucos espaços: reserve a Cura para depois da luta.', 'Povo-Sapo resiste a veneno e esporos (+4): ótimo contra as salas de gás.', 'Expulsar Mortos funciona contra os mortos-vivos do andar profundo. Use na primeira rodada.'] },
+      { id: 'cruzado', nome: 'Cruzado das Cinzas', anc: 'Humano', pv: '7 PV · CA 15', atr: 'SAB 14 · FOR 14 · CON 14', kit: 'Maça, escudo de marfim, cota de malha', magia: 'Curar, Bênção, Luz Fria, Escudo (2 espaços)', aliados: 'nenhum',
+        dicas: ['É o personagem mais difícil de acertar: CA 15 no começo, e Defender-se chega a 17.', 'Sem aliados, a Cura é só sua. Descanse sempre que achar um ponto de descanso.', 'Maça e escudo ocupam as mãos, e a Luz Fria não ocupa nenhuma: prefira ela à tocha.'] }
+    ] }
+  ];
+
+  /* ---- montador ---- */
+  var ITENS = {"arma": [["adaga", "Adaga", "1d4", "", ""], ["espada_curta", "Espada Curta", "1d6", "", ""], ["espada_longa", "Espada Longa", "1d8", "", ""], ["machado", "Machado de Mão", "1d6", "", ""], ["maca", "Maça", "1d6", "", ""], ["lanca", "Lança", "1d6", "", ""], ["machado_grande", "Machado Grande", "1d10", "duas mãos", ""], ["cajado", "Cajado", "1d4", "", ""], ["arco_curto", "Arco Curto", "1d6", "duas mãos", "distância"], ["arco_elfico", "Arco Élfico de Osso", "1d8", "duas mãos", "distância"], ["machado_minotauro", "Machado do Minotauro", "2d6", "duas mãos", ""], ["beastbane", "Beastbane", "1d10", "", ""], ["mata_deuses", "Espada que Mata Deuses", "1d12", "", ""], ["cetro_rei", "Scepter", "1d4", "", ""], ["pa", "Pá do Coveiro", "1d6", "", ""], ["manoplas_aco", "Punhos de Aço", "1d6", "", ""], ["cajado_runico", "Cajado de Runas", "1d4", "", ""], ["cajado_geada", "Cajado de Geada", "1d6", "", ""]], "armadura": [["couro", "Armadura de Couro", "CA +2, red 1", "", ""], ["cota_malha", "Cota de Malha", "CA +3, red 2", "", ""], ["placa_completa", "Full Plate", "CA +4, red 4", "", ""], ["armadura_gelida", "Malha do Guerreiro Caído", "CA +3, red 3", "", ""], ["roupas_pano", "Roupas de Pano", "CA +1", "", ""], ["vestes_arcanas", "Vestes do Arquimago", "CA +1", "", ""]], "escudo": [["escudo", "Escudo de Madeira", "CA +1", "", ""], ["escudo_primavera", "Shield of Spring", "CA +2", "", ""], ["escudo_marfim", "Escudo de Marfim", "CA +2", "", ""]]};
+  function preencher(sel, lista, padrao) {
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'Da build'; sel.appendChild(o);
+    o = document.createElement('option'); o.value = 'nenhum'; o.textContent = 'Nenhum'; sel.appendChild(o);
+    lista.forEach(function (it) { var p = document.createElement('option'); p.value = it[0]; p.textContent = it[1] + ' · ' + it[2] + (it[3] ? ' · ' + it[3] : '') + (it[4] ? ' · ' + it[4] : ''); sel.appendChild(p); });
+  }
+  preencher($('#m-arma'), ITENS.arma); preencher($('#m-arma2'), ITENS.arma); preencher($('#m-escudo'), ITENS.escudo); preencher($('#m-armadura'), ITENS.armadura);
+  var ALIADOS = [['soldado', 'Soldado do Estandarte', 9, 2, 14], ['irmao', 'Irmão de Armas', 10, 2, 14], ['viajante', 'Viajante Velho', 12, 1, 12], ['guerreiro_tribo', 'Guerreiro Tribal', 11, 3, 13], ['velho_amigo', 'Velho Amigo', 12, 3, 13], ['sapo', 'Caçador Sapo', 8, 2, 13], ['curandeiro_sapo', 'Curandeiro do Rei Sapo', 9, 0, 11]];
+  document.querySelectorAll('.al-lin').forEach(function (d) {
+    var n = +d.dataset.i + 1;
+    d.innerHTML = '<label>Aliado ' + n + '<select class="al-id"><option value="">Nenhum</option>' + ALIADOS.map(function (a) { return '<option value="' + a[0] + '">' + a[1] + ' · PV ' + a[2] + ' · atq +' + a[3] + ' · CA ' + a[4] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Nível<input type="number" class="al-nv" min="1" max="10" placeholder="1"></label><label>Vida<input type="number" class="al-hp" min="1" max="999" placeholder="padrão"></label><label>Ataque (bônus)<input type="number" class="al-atk" min="-5" max="20" placeholder="padrão"></label>';
+    d.querySelectorAll('select,input').forEach(function (e) { e.addEventListener('input', montar); e.addEventListener('change', montar); });
+  });
+  var selB = $('#m-build'), selA = $('#m-anc');
+  CLASSES.forEach(function (c) { var g = document.createElement('optgroup'); g.label = c.nome; c.builds.forEach(function (b) { var o = document.createElement('option'); o.value = c.id + '|' + b.id; o.textContent = b.nome; g.appendChild(o); }); selB.appendChild(g); });
+  ANC.forEach(function (a) { var o = document.createElement('option'); o.value = a[0]; o.textContent = a[1]; selA.appendChild(o); });
+  function montar() {
+    var p = selB.value.split('|'), o = [];
+    var n = +$('#m-nivel').value || 1; o.push('nivel: ' + Math.max(1, Math.min(10, n)));
+    if ($('#m-prof').value) o.push('prof: ' + $('#m-prof').value);
+    if (selA.value) o.push("anc: '" + selA.value + "'");
+    o.push('tochas: ' + (+$('#m-tochas').value || 0)); o.push('racoes: ' + Math.max(0, +$('#m-racoes').value || 0)); o.push('ouro: ' + (+$('#m-ouro').value || 0));
+    if (+$('#m-chaves').value) o.push('chaves: ' + $('#m-chaves').value);
+    if (+$('#m-pv').value > 0) o.push('pv: ' + Math.floor(+$('#m-pv').value));
+    if (+$('#m-oleo').value > 0) o.push('oleo: ' + Math.floor(+$('#m-oleo').value));
+    if ($('#m-lamps').value !== '') o.push('lamparinas: ' + Math.max(0, Math.min(9, Math.floor(+$('#m-lamps').value) || 0)));
+    if (Math.floor(+$('#m-ped').value) !== 1) o.push('pederneira: ' + Math.max(0, Math.floor(+$('#m-ped').value) || 0));
+    if ($('#m-pocoes').value !== '') o.push('pocoes: ' + Math.max(0, Math.floor(+$('#m-pocoes').value) || 0));
+    if ($('#m-gazuas').value !== '') o.push('gazuas: ' + Math.max(0, Math.floor(+$('#m-gazuas').value) || 0));
+    $('#m-aliados').hidden = !$('#m-al-on').checked;
+    if ($('#m-al-on').checked) {
+      var al = [];
+      document.querySelectorAll('.al-lin').forEach(function (d) {
+        var id = d.querySelector('.al-id').value; if (!id) return;
+        var nv = d.querySelector('.al-nv').value, hp = d.querySelector('.al-hp').value, at = d.querySelector('.al-atk').value, f = ["id: '" + id + "'"];
+        if (nv !== '') f.push('nivel: ' + Math.max(1, Math.min(10, Math.floor(+nv) || 1))); if (hp !== '') f.push('hp: ' + Math.max(1, Math.floor(+hp) || 1)); if (at !== '') f.push('atk: ' + Math.floor(+at || 0));
+        al.push(f.length > 1 ? '{ ' + f.join(', ') + ' }' : "'" + id + "'");
+      });
+      o.push('aliados: [' + al.join(', ') + ']');
+    }
+    $('#m-equipo').hidden = !$('#m-pers').checked;
+    if ($('#m-pers').checked) [['arma', 'm-arma'], ['arma2', 'm-arma2'], ['escudo', 'm-escudo'], ['armadura', 'm-armadura']].forEach(function (c) { var v = $('#' + c[1]).value; if (v) o.push(c[0] + ": '" + v + "'"); });
+    $('#cmd-pre').textContent = "MR.criar('" + p[0] + "', '" + p[1] + "', { " + o.join(', ') + ' })';
+  }
+  ['#m-build', '#m-anc', '#m-nivel', '#m-prof', '#m-tochas', '#m-ouro', '#m-racoes', '#m-pv', '#m-oleo', '#m-lamps', '#m-ped', '#m-chaves', '#m-gazuas', '#m-pocoes', '#m-al-on', '#m-pers', '#m-arma', '#m-arma2', '#m-escudo', '#m-armadura'].forEach(function (s) { $(s).addEventListener('input', montar); $(s).addEventListener('change', montar); });
+  montar();
+
+  /* ---- abas e cartões ---- */
+  var abas = $('#abas'), paineis = $('#paineis');
+  CLASSES.forEach(function (c, i) {
+    var b = document.createElement('button'); b.className = 'aba'; b.id = 'aba-' + c.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'p-' + c.id); b.textContent = c.nome;
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); abas.appendChild(b);
+    var p = document.createElement('div'); p.className = 'painel'; p.id = 'p-' + c.id; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'aba-' + c.id); if (i) p.hidden = true;
+    var h = '<p class="dim">' + c.resumo + '</p><div class="grade">';
+    c.builds.forEach(function (bd) {
+      var cmd = "MR.criar('" + c.id + "', '" + bd.id + "', { nivel: 4, prof: 2 })";
+      h += '<article class="build"><header><h3>' + bd.nome + '</h3><span class="tag">' + bd.pv + '</span></header><dl>' +
+        '<dt>Raça</dt><dd>' + bd.anc + '</dd><dt>Atributos</dt><dd>' + bd.atr + '</dd><dt>Equipo</dt><dd>' + bd.kit + '</dd><dt>Magias</dt><dd>' + bd.magia + '</dd><dt>Aliados</dt><dd>' + bd.aliados + '</dd></dl>' +
+        '<ul class="dicas">' + bd.dicas.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+        '<div class="cb"><div class="barra"><span>nível 4, andar 2</span><button class="copiar" data-copia-txt="' + cmd.replace(/"/g, '&quot;') + '">Copiar</button></div><pre tabindex="0">' + cmd + '</pre></div></article>';
+    });
+    p.innerHTML = h + '</div>'; paineis.appendChild(p);
+  });
+  abas.addEventListener('click', function (e) {
+    var t = e.target.closest('.aba'); if (!t) return;
+    abas.querySelectorAll('.aba').forEach(function (a) { var on = a === t; a.setAttribute('aria-selected', on ? 'true' : 'false'); document.getElementById(a.getAttribute('aria-controls')).hidden = !on; });
+  });
+
+  /* ---- receitas ---- */
+  var DIR = [
+    ['Vida', [['Vida máxima e atual', 'S.pc.maxhp = S.pc.hp = 20; ui()'], ['Curar tudo', 'S.pc.hp = S.pc.maxhp; ui()']]],
+    ['Recursos', [['Ouro, rações, tochas e óleo', 'S.pc.po += 500; S.pc.racoes = 20; S.pc.tochas = 10; S.pc.oleo = 5; ui()'], ['Lamparina e pederneiras (repita para ter mais)', "darItem('lamparina'); darItem('pederneira'); ui()"], ['Três lamparinas de uma vez', "for (let i = 0; i < 3; i++) darItem('lamparina', true); ui()"], ['Cinco pederneiras de uma vez', "for (let i = 0; i < 5; i++) darItem('pederneira', true); ui()"], ['Tirar todas as pederneiras', "S.pc.inv = S.pc.inv.filter(x => x !== 'pederneira'); ui()"]]],
+    ['Nível e atributos', [['Ganhar XP (sobe de nível)', 'ganharXP(300); ui()'], ['Mudar um atributo', 'S.pc.atr.FOR = 18; ui()'], ['Trocar a ancestralidade', "S.pc.anc = 'elfo'; ui()  // humano, elfo, anao, sapo, goblin"]]],
+    ['Itens e equipamento', [['Dar e equipar uma arma', "darItem('beastbane'); equipar('beastbane', true); ui()"], ['Pôr direto no corpo (vai para a Mochila sozinho)', "S.pc.eq.arma = 'mata_deuses'; S.pc.eq.armadura = 'placa_completa'; S.pc.eq.escudo = 'escudo_marfim'; ui()"], ['Chaves dos Três Selos', "['chave_bronze','chave_ferrugem','chave_gelo'].forEach(k => darItem(k)); ui()"], ['Aprender uma magia', "aprenderMagia('sono'); ui()"], ['Contratar um aliado', "contratar('soldado', 0); ui()"]]],
+    ['Luz, hora e clima', [['Tocha acesa', 'S.pc.tochaTurnos = 20; ui()'], ['Lamparina acesa', 'S.pc.tochaTurnos = 0; S.pc.lampTurnos = 20; ui()'], ['Luz Fria', 'S.pc.tochaTurnos = S.pc.lampTurnos = 0; S.pc.luzMag = 12; ui()'], ['Apagar tudo (testar o escuro)', 'S.pc.tochaTurnos = S.pc.lampTurnos = S.pc.luzMag = 0; ui()'], ['Meia-noite nublada (0 a 7 = alvorada a madrugada)', "S.tempo.per = 6; S.f.noite = { dia: S.tempo.dia, reg: S.reg, id: 'nublado' }; ui()"], ['Noite de luar', "S.f.noite = { dia: S.tempo.dia, reg: S.reg, id: 'luar' }; ui()"]]],
+    ['Deep Calls', [['Entrar no andar 2 (1 a 5)', "garantirNivel(2); S.reg = 'deepcalls'; entrar(0, true)"], ['Ir para a última sala do andar', 'entrar(S.dc.salas.length - 1)'], ['Rei Sem Nome dorme (no trono, facilita o furto)', "S.f.reiSono = { turno: S.tempo.turno }; ui()"], ['Rei Sem Nome acorda e caça', "S.f.rei.fase = 'caca'; S.f.rei.espera = 0; ui()"], ['Onde está o Rei?', 'console.log(JSON.stringify(S.f.rei))'], ['Revelar os nomes de todas as salas', "S.rev = S.rev || {}; S.dc.salas.forEach((t, i) => { S.rev[chaveLugar('deepcalls', i)] = true; }); ui()"], ['Ver o mapa do andar em tabela', 'console.table(S.dc.salas.map((t, i) => ({ i, nome: t.nome, tipo: t.k, liga: t.liga.join(), npc: t.npc || "" })))']]],
+    ['Mundo e final', [['Testar o clima: noite de luar em Shadowlorn (sem chuva)', "S.reg = 'shadowlorn'; entrar(7, true); S.tempo.per = 6; S.f.noite = { dia: S.tempo.dia, reg: S.reg, id: 'luar' }; ui()  // troque por 'chuva' para a chuva voltar"], ['Ir a Returning the Crown (Shadowlorn, faixa 14)', "S.reg = 'shadowlorn'; entrar(13, true)"], ['Ir à sala do Príncipe (Spirit of the Elven Prince)', "S.reg = 'shadowlorn'; entrar(8, true)"], ['Dar a Coroa ao personagem', "darItem('coroa', true); S.f.coroaTomada = true; ui()"], ['Marcar as 8 regiões como visitadas', "ORDEM_REGIOES.forEach(r => S.visit['r:' + r] = true); ui()"], ['Aliança assinada (mais testemunhas) e Príncipe morto', 'S.f.alianca = true; S.f.principeMorto = true'], ['Ir a qualquer lugar: região e número da faixa', "C = null; S.reg = 'frostfall'; entrar(1, true)  // regiões: shadowlorn frostfall grayshadow stoneharrow rustborn tribal beastbane"], ['Ver a tela de vitória', "S.fim = { tipo: 'vitoria' }; fimJogo()"]]],
+    ['Veneno e esporos', [['Envenenar o personagem', "envenenar('console'); ui()"], ['Curar o veneno', "curarVeneno('curado'); ui()"], ['Ver o estado do veneno', 'console.log(S.pc.veneno)'], ['Gás de esporos (CON 12) agora', 'disparar(ARMADILHAS.gas, menu)'], ['Dardos envenenados agora', 'disparar(ARMADILHAS.dardos, menu)'], ['Monge-Fungo (esporos) em combate', "iniciarCombate([inst('monge_fungo', 0, 1)], { loot: false, onWin: menu, onFlee: menu })"]]],
+    ['Combate e descanso', [['Derrotar todos os inimigos da luta', 'C.foes.forEach(f => danoFoe(f, 999, true)); fimTurnoPC()'], ['Liberar descanso, curas e fuga', 'S.tempo.ultDesc = -99; S.f.cura = {}; S.f.fuga = null; S.f.tentLuz = null'], ['Salvar', 'gravar()']]]
+  ];
+  var EXP = [['Esqueleto (DV 1, CD 8)', "MR.expulsar.teste('esqueleto', 5)"], ['Costelas Élficas (DV 2, CD 9)', "MR.expulsar.teste('esqueleto_elfico', 5)"], ['Mãos que Arranham (DV 2, CD 9)', "MR.expulsar.teste('ghoul', 5)"], ['Espectro do Príncipe (DV 4, CD 11)', "MR.expulsar.teste('espectro_principe', 5)"], ['O Rei Que Vive (DV 6, CD 13) · chefe: só recua', "MR.expulsar.teste('rei_vivo', 8)"], ['Dama Sombria (DV 3, CD 10)', "MR.expulsar.teste('dama_sombria', 5)"], ['Guerreiro Caído (DV 5, CD 12) · chefe: só recua', "MR.expulsar.teste('guerreiro_caido', 8)"], ['Múmia do Sarcófago (DV 3, CD 10)', "MR.expulsar.teste('sarcofago', 5)"], ['Cavaleiro Calado (DV 4, CD 11)', "MR.expulsar.teste('cavaleiro_calado', 5)"], ['Sombra Faminta (DV 3, CD 10)', "MR.expulsar.teste('sombra_faminta', 5)"], ['Carniçal Rastejante (DV 4, CD 11)', "MR.expulsar.teste('carnical_rastejante', 5)"], ['Cavaleiro Oco (DV 5, CD 12)', "MR.expulsar.teste('cavaleiro_oco', 5)"], ['Amálgama de Ossos (DV 6, CD 13)', "MR.expulsar.teste('amalgama_ossos', 5)"], ['O Rei Sem Nome (DV 9, CD 16) · chefe: só recua', "MR.expulsar.teste('rei_sem_nome', 8)"], ['Todos os comuns de uma vez (nível 8)', 'MR.expulsar.horda(8)'], ['Todos os chefes mortos de uma vez', 'MR.expulsar.chefes(8)'], ['Teste automático de todos (sucesso e falha)', 'MR.expulsar.auto()'], ['Tabela de DV, CD e chance por nível', 'MR.expulsar.tabela()'], ['Liberar a habilidade de novo (sem biblioteca)', 'S.pc.usado.expulsar = false; ui()']];
+  var eh = '';
+  EXP.forEach(function (c, ci) { var id = 'exp' + ci; eh += '<p class="dim">' + c[0] + '</p><div class="cb"><div class="barra"><span>console · precisa da biblioteca</span><button class="copiar" data-copia-pre="' + id + '">Copiar</button></div><pre id="' + id + '" tabindex="0">' + c[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre></div>'; });
+  $('#expulsar-lista').innerHTML = eh;
+  var dh = '';
+  DIR.forEach(function (g, gi) { dh += '<div class="receita"><h3>' + g[0] + '</h3>'; g[1].forEach(function (c, ci) { var id = 'dir' + gi + '_' + ci; dh += '<p class="dim">' + c[0] + '</p><div class="cb"><div class="barra"><span>console</span><button class="copiar" data-copia-pre="' + id + '">Copiar</button></div><pre id="' + id + '" tabindex="0">' + c[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre></div>'; }); dh += '</div>'; });
+  $('#diretos-lista').innerHTML = dh;
+  var REC = [
+    ['Testar o escuro e a luz', "MR.criar('mago','escriba',{nivel:3,prof:1});\nMR.luz.apagar();     // sem luz: salas escuras, nomes escondidos\nMR.luz.fria(12);     // Luz Fria por 12 turnos\nMR.luz.tocha();      // tocha acesa sem rolar o teste", 'Compare as salas escuras com e sem luz. Em salas com luz as pistas gravadas ficam legíveis.'],
+    ['Resolver um andar sem lutar', "MR.criar('mago','escriba',{nivel:4,prof:2});\nMR.dc.mapa();        // veja salas, trancas e segredos\nMR.dc.abrirTudo();   // revela, destranca e acha os segredos\nMR.dc.saida();       // vai direto à escada de descida", 'Serve para testar a descida entre andares e o salto direto à última sala.'],
+    ['Testar enigmas e pistas', "MR.criar('andarilho','sombra',{nivel:3,prof:2});\nMR.luz.tocha();\nMR.dc.mapa();        // coluna trancas mostra o tipo de cada enigma\nMR.dc.sala(1); MR.dc.pistas();", 'Não use destrancar() antes: ele resolve os enigmas por você.'],
+    ['Testar um combate específico', "MR.criar('guerreiro','muralha',{nivel:5,prof:3});\nMR.monstros();       // lista os ids\nMR.combate.iniciar('goblin', 3);\nMR.combate.ver();", 'Depois, MR.combate.fraco() ou MR.combate.matar() para terminar rápido.'],
+    ['Os Três Selos do andar 4', "MR.criar('guerreiro','muralha',{nivel:8,prof:3});\nMR.chaves();\nMR.dc.ir(4);\nMR.dc.saida();", 'A porta final do andar 4 pede as três chaves: bronze, ferrugem e gelo. O andar 5 guarda o Rei Sem Nome: MR.dc.chefe() leva direto à última sala.'],
+    ['A Coroa do Rei Sem Nome', "MR.criar('mago','escriba',{nivel:8,prof:5,tochas:6});\nMR.dc.chefe();       // sala do trono\n// 'Roubar a Coroa' já aparece (CD 19). MR.rei.dormir() baixa para CD 15\nMR.rei.roubar();     // atalho: pula o furto\nMR.rei.onde();       // acompanhe a caçada a cada turno\nMR.rei.status();", 'O furto é DES/furtividade: CD 19 com o Rei desperto, CD 15 dormindo. Depois suba até a escada do andar 1: o Rei caça às cegas, e a luz o denuncia na mesma sala.'],
+    ['Testar o final do jogo', "MR.criar('mago','gelo',{nivel:8,nome:'Canhão de Gelo'});\nMR.final.preparar({alianca:true, aliado:true});   // Coroa na bolsa, no trono\n// escolha: Aproximar-se > Colocar a Coroa > Aceitar a Coroa\nMR.final.principe();   // (opcional) a sala do Príncipe agora está vazia", 'A vitória mostra: “Canhão de Gelo, Humano e Mago Solitário, cruzou 8 regiões, devolveu a Coroa…”. Para outro final: preparar({principeMorto:true}) ou preparar({regioes:[\'shadowlorn\',\'frostfall\']}).'],
+    ['Testar Expulsar Mortos', "MR.expulsar.tabela();           // DV, CD e chance por nível\nMR.expulsar.teste('ghoul', 5);   // luta contra um morto: Magia / habilidade > Expulsar Mortos\nMR.expulsar.horda(8);            // todos os comuns de uma vez\nMR.expulsar.chefes(8);           // chefes: só recuam\nMR.expulsar.auto();              // confere os 14, sucesso e falha", 'A habilidade aparece na Ficha em Habilidades de classe e só entra no menu quando há mortos na luta. Chefes mortos recuam e perdem 2 rodadas.'],
+    ['Testar pedágios', "MR.criar('guerreiro','muralha',{nivel:4, ouro:500, aliados:['soldado']});\nMR.pedagio('goblin', 3);        // tier 1: ouro, mais caro que antes\nMR.pedagio('dama_sombria');     // o beijo: 2d6 PV, SAB 13, 1 chance em 3 de fim de jogo\nMR.itens('calice_ouro');  MR.pedagio('guerreiro_caido');   // tier 2 pode pedir um item de valor\nMR.pedagio('ogro');             // tier 3 ignora ouro: item caro ou aliado em sacrifício", 'O comando pula o teste de reação do Parlamentar e vai direto à cobrança. Tier 4 (DV 6+ e chefes) não negocia. Para ver o fluxo real, use Parlamentar em combate.'],
+    ['Montar aliados e gazuas', "MR.criar('andarilho','sombra',{nivel:4, gazuas:7, aliados:[{id:'soldado', nivel:5}, {id:'sapo', hp:40, atk:6}]});\nMR.aliados(['soldado','irmao','sapo']);   // troca a companhia (máximo 3)\nMR.aliados([{id:'viajante', nome:'Mestre Odo', nivel:3, ac:15, dmg:'1d10'}]);", 'O montador de builds também gera isso: marque “Personalizar aliados” e preencha Gazuas. Aliados válidos: soldado, irmao, viajante, guerreiro_tribo, velho_amigo, sapo.'],
+    ['Portas, gazuas e baús', "MR.criar('andarilho','sombra',{nivel:3,prof:1});   // começa com 2 gazuas\nMR.porta('madeira');   // Forçar (FOR) ou gazua (DES); a gazua quebra se falhar\nMR.porta('ferro');     // CDs mais altas; forçar machuca ao falhar\nMR.bau('normal');  MR.bau('armadilha');  MR.bau('mimico');\nMR.bau('mimico', {tranca:'ferro', tier:3});   // baú trancado + mímico\nMR.gazua(5);          // repõe gazuas\nMR.dc.ir(3); MR.dc.mapa();   // passagens com porta aparecem no menu", 'Falha crítica (1 natural): gazua emperra a fechadura (força com CD +2); força bruta fere (1d4) e entorta o ferrolho (gazua com CD +2); o estrondo pode atrair visita. No escuro, examinar, destrancar e arrombar têm desvantagem. O Baú Faminto só existe como baú mímico (MR.bau(\'mimico\')). Quem percebe o mímico (SAB) ataca primeiro; quem não percebe é emboscado ao abrir. Repita MR.bau várias vezes para ver as três variações de percepção.'],
+    ['Testar Bênção em aliados', "MR.bencao.preparar();   // Sacerdote com Bênção e um aliado\nMR.combate.iniciar('goblin', 3);\n// Magia > Bênção > escolha o aliado (dura 3 rodadas)\nMR.bencao.turnos();     // mostra os turnos restantes de você e dos aliados\nMR.bencao.passar();     // avança uma rodada e mostra o contador de novo", 'Cada rodada tira 1 turno. Ao chegar a 0, o jogo narra: “A bênção sobre Soldado se dissipa.” O bônus é +1 nos ataques do aliado.'],
+    ['Forjar a Espada que Mata Deuses', "MR.criar('guerreiro','muralha',{nivel:8,prof:3,ouro:500});\nMR.itens('pregos_ferrugem','aco_divino','nucleo_ferrugem');\nMR.ir('stoneharrow', 2);   // a forja; confira o ponto exato com MR.regioes()", 'Os três itens são consumidos. Sem o Núcleo Enferrujado do Golem (drop do chefe de Rustborn) a forja avisa o que falta. Teste tirando um item por vez.'],
+    ['Testar veneno', "MR.criar('guerreiro','muralha',{nivel:3,prof:1});\nMR.veneno();          // 3 PV por turno ao explorar\nMR.passar(2);         // veja o dano e a chance de vencer o veneno\nMR.combate.iniciar('goblin', 2);   // em combate: 1 PV a cada 6 rodadas", 'O indicador ☠ aparece na barra de vida. Só o Antídoto cura (Curar e poções restauram PV mas não removem o veneno); dormir fica bloqueado.'],
+    ['Curandeiro do Rei Sapo', "MR.criar('guerreiro','muralha',{nivel:4,aliados:['soldado','curandeiro_sapo']});   // direto como aliado\nMR.combate.iniciar('goblin', 3);   // ele cura, abençoa e protege\n// ou pelo caminho do jogo:\nMR.tribal.reiniciar();  MR.tribal.alianca(false);   // CD 15, 2 tentativas\nMR.tribal.rei();   // falar com o Rei Sapo (CAR) e o Curandeiro (SAB), depois convidar\nMR.tribal.curandeiro();   // atalho: confiança dada, convite grátis"],
+    ['Inimigos que usam Sono', "MR.criar('guerreiro','muralha',{nivel:4,aliados:['soldado']});\nMR.sono.dama();   // Dama Sombria: Beijo e Sono (1d6 por rodada)\nMR.sono.costelas(2);   // Costelas Élficas: canção gélida\nMR.sono.recarga();   // zera a espera de 4 rodadas\nMR.sono.elfo();   // elfos são imunes ao Sono\nMR.destino(false);  MR.destino(true);   // Destino humano gasto / recarregado"],
+    ['Lanças, arcos e luar', "MR.criar('guerreiro','muralha',{nivel:4});\nMR.lancas(3);   // arremessar em combate, furtivo antes da luta, recuperar depois\nMR.arqueiros('soldado_imperio', 2);   // quem sorteia arco aparece com 🏹 e deixa o arco ao cair\nMR.luar();   // Monges-fungo mais perigosos\nMR.deus();   // Fragmento de Deus (Fallen Gods)"],
+    ['Fuga e descanso', "MR.criar('andarilho','ladrao',{nivel:3,prof:1});\nMR.combate.iniciar('goblin', 2);\n// fuja pelo menu e tente acampar logo depois\nMR.limparFuga();     // zera rastro, tentativas de acender e limites de descanso", 'Quem foge e descansa no mesmo lugar é alcançado pelos inimigos.']
+  ];
+  var rh = '';
+  REC.forEach(function (r, i) { rh += '<div class="receita"><h3>' + r[0] + '</h3><p class="dim">' + r[2] + '</p><div class="cb"><div class="barra"><span>console</span><button class="copiar" data-copia-pre="rec' + i + '">Copiar</button></div><pre id="rec' + i + '" tabindex="0">' + r[1].replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</pre></div></div>'; });
+  $('#receitas').innerHTML = rh;
+
+  /* ---- copiar ---- */
+  function selecionar(el) { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function copiar(txt, btn, alvo) {
+    var rotulo = btn.textContent;
+    function ok() { btn.textContent = 'Copiado'; btn.classList.add('feito'); setTimeout(function () { btn.textContent = rotulo; btn.classList.remove('feito'); }, 1400); }
+    function plano() { if (alvo) selecionar(alvo); btn.textContent = 'Selecionado: Ctrl+C'; setTimeout(function () { btn.textContent = rotulo; }, 2400); }
+    try { navigator.clipboard.writeText(txt).then(ok, plano); } catch (e) { plano(); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copiar'); if (!b) return;
+    var alvo = b.closest('.cb').querySelector('pre');
+    var txt = b.getAttribute('data-copia') === 'lib' ? lib : (b.getAttribute('data-copia-txt') || alvo.textContent);
+    copiar(txt, b, alvo);
+  });
+})();
+</script>
+
+</body></html>
