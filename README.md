@@ -605,7 +605,7 @@ As regras citam Dungeons & Dragons e Shadowdark RPG apenas como inspiração. De
 
 ## Console do Mountain Realm
 O arquivo [`console.html`](console.html) (o guia "Console do Mountain Realm") é uma **página-guia de ferramentas** para testar e explorar o jogo. Ela traz uma biblioteca (`MR`) que você cola no console do navegador, um **montador de comandos** e a lista de todos os atalhos.
-Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html>
+Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/console.html>
 
 > ⚠️ **Aviso de spoilers:** o guia cita chefes, finais e mecânicas do Chamado Profundo. Quem quer jogar às cegas deve evitá-lo.
 
