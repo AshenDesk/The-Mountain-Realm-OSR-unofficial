@@ -6,7 +6,7 @@
 
 **Um RPG solo de inspiração OSR, num único arquivo HTML. Cada disco é uma região, cada faixa é um lugar.**
 
-[![Jogar agora](https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-no%20navegador-d9a441?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/)
+[![Jogar agora](https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-no%20navegador-d9a441?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/)
 [![Regras](https://img.shields.io/badge/%F0%9F%93%96%20REGRAS-guia%20completo-6fb3d9?style=for-the-badge&labelColor=0b0f1d)](docs/REGRAS.md)
 [![Console](https://img.shields.io/badge/%F0%9F%9B%A0%20CONSOLE-builds%20de%20teste-a78bfa?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html)
 
@@ -17,7 +17,7 @@
 
 </div>
 
-> **Jogar:** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/>
+> **Jogar:** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/>
 > Publisher: **AshenDesk** · Código do jogo: **Bandeirinha** · Licença do código: **MIT**
 
 RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspirado na série de discos *Mountain Realm*. Cada disco é uma região, cada faixa é um lugar. Você cria um personagem, atravessa oito regiões, desce ao **Chamado Profundo** (uma mega masmorra gerada ao acaso) e leva a **Coroa do Príncipe** de volta ao Reino Caído.
@@ -36,7 +36,7 @@ RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspira
 <img src="assets/divisor.svg" alt="" width="100%">
 
 ## Como jogar
-1. Abra <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/> em qualquer navegador moderno.
+1. Abra <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/> em qualquer navegador moderno.
 2. Crie um personagem (ancestralidade, classe e atributos) e escolha um tema visual.
 3. Explore, acenda a luz certa na hora certa e cuide dos aliados.
 
