@@ -7,7 +7,7 @@
 
 RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspirado na série de discos *Mountain Realm*. Cada disco é uma região, cada faixa é um lugar. Você cria um personagem, atravessa oito regiões, desce ao **Chamado Profundo** (uma mega masmorra gerada ao acaso) e leva a **Coroa do Príncipe** de volta ao Reino Caído.
 
-> **Obra de fã, sem fins lucrativos.** Este jogo **não é um produto oficial** de Dungeons & Dragons nem de Shadowdark RPG, e não tem vínculo com Cryo Crypt, Simon Heath, Tales Under the Oak, Wizards of the Coast ou The Arcane Library. Veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [CREDITS.md](CREDITS.md).
+> **Obra não oficial, sem fins lucrativos.** Este jogo **não é um produto oficial** de Dungeons & Dragons nem de Shadowdark RPG, e não tem vínculo com Cryo Crypt, Simon Heath, Tales Under the Oak, Wizards of the Coast ou The Arcane Library. Veja [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) e [CREDITS.md](CREDITS.md).
 
 ## Como jogar
 Abra `dist/index.html` em qualquer navegador moderno (ou publique a pasta `dist/` no GitHub Pages). O progresso é salvo no próprio navegador (`localStorage`). A morte é permanente.
