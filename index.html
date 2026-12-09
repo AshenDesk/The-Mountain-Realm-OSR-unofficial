@@ -1,3 +1,7 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f12">
 <title>Mountain Realm RPG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -366,6 +370,85 @@ input[type=text] { background: var(--panel); border: 1px solid var(--line); colo
 .ca { color: #cfd6dc; }
 .ca.mag { color: #bfe7ff; font-weight: 700; }
 .pips { letter-spacing: 1px; font-size: .8rem; color: #9fc4ff; margin-left: 2px; }
+
+/* ===== Layout móvel (celulares pequenos, ex.: Galaxy J2 Prime 360x640) ===== */
+.sechd, .topmais { display: none; }
+.item .acoes { min-width: 0; }
+.op small, .item .nm { overflow-wrap: anywhere; }
+@supports (height: 100dvh) { html, body { height: 100dvh; } #app { height: 100dvh; } }
+#app { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  #app { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); padding-block: 6px; }
+  body { font-size: 15px; line-height: 1.35; }
+  /* cabeçalho compacto: só o essencial; o resto abre em "mais" */
+  .top { gap: 4px 12px; padding-bottom: 5px; }
+  .marca { font-size: 1.15rem; display: flex; align-items: center; gap: 6px; flex: 1 0 100%; margin-right: 0; flex-wrap: wrap; }
+  .marca small { display: none; }
+  .marca .fs { margin-left: auto; width: 30px; height: 30px; padding: 6px; }
+  .marca .topmais { margin-left: 0; }
+  .top.ab .marca .tema { flex: 1 0 100%; margin-top: 2px; }
+  .tema { display: none; margin-left: 0; }
+  .top.ab .tema { display: inline-block; }
+  .fxbtn { margin-left: 0; }
+  .stat { font-size: .66rem; letter-spacing: .04em; }
+  .stat b { font-size: .95rem; }
+  .stat.sec { display: none; }
+  .top.ab .stat.sec { display: flex; }
+  .hp { width: 92px; }
+  .topmais { display: inline-block; align-self: center; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); font-family: var(--mono); font-size: .68rem; padding: 4px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: .05em; }
+  .abas { margin-top: 4px; scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
+  .aba { padding: 6px 11px; font-size: 1rem; }
+  .conteudo { padding-top: 6px; }
+  .local { padding-bottom: 3px; gap: 2px 10px; font-size: .72rem; }
+  .local .faixa { font-size: 1.1rem; }
+  .local .tempo { margin-left: 0; }
+  /* palco: seções recolhíveis que dividem a altura */
+  .palco { gap: 4px; overflow: hidden; }
+  .sechd { display: flex; align-items: center; justify-content: space-between; width: 100%; flex: 0 0 auto; text-align: left; background: var(--panel2); border: 1px solid var(--line); padding: 5px 10px; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); min-height: 30px; }
+  .sechd i { font-style: normal; color: var(--frost); margin-left: 8px; }
+  .sechd:not(.fechada) { color: var(--fg); }
+  .combate { grid-template-columns: 1fr; gap: 6px; padding: 6px 8px; flex: 0 0 auto; max-height: 32%; overflow-y: auto; }
+  .combate.fechado, .log.fechado, .opcoes.fechado { display: none; }
+  .crit { font-size: .88rem; margin-bottom: 2px; }
+  .log { flex: 1 1 0; min-height: 44px; padding: 6px 8px; }
+  .log .titulo { font-size: 1.05rem; margin-top: 8px; }
+  .opcoes { grid-template-columns: 1fr; max-height: none; flex: 1.5 1 0; min-height: 100px; gap: 4px; }
+  .op { padding: 7px 8px 7px 30px; }
+  .op .n { left: 7px; top: 8px; }
+  .op small { font-size: .78rem; }
+  /* mochila, ficha e afins: botões abaixo do texto, nunca texto vertical */
+  .item { grid-template-columns: minmax(0, 1fr); padding: 6px 8px; }
+  .item .acoes { justify-content: flex-start; }
+  .mini { padding: 5px 9px; }
+  .atrs { grid-template-columns: repeat(3, 1fr); }
+  .bloco h3 { font-size: 1.15rem; }
+  .regras table { font-size: .8rem; }
+}
+@media (max-width: 380px) { body { font-size: 14px; } .aba { padding: 6px 9px; font-size: .95rem; } .hp { width: 80px; } }
+/* celular deitado ou janela baixa: texto à esquerda, comandos à direita, cabeçalho em uma faixa */
+@media (max-height: 520px) and (orientation: landscape) {
+  #app { padding-block: 4px; }
+  .top { gap: 2px 14px; padding-bottom: 3px; }
+  .marca { flex: 0 0 auto; margin-right: auto; font-size: 1.05rem; flex-wrap: nowrap; }
+  .marca small { display: none; }
+  .stat { font-size: .6rem; }
+  .stat b { font-size: .88rem; }
+  .abas { margin-top: 2px; }
+  .aba { padding: 3px 10px; font-size: .95rem; }
+  .conteudo { padding-top: 4px; }
+  .local { padding-bottom: 2px; font-size: .7rem; }
+  .local .faixa { font-size: 1rem; }
+  .sechd { display: none; }
+  .palco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; overflow: hidden; }
+  .palco > .combate { grid-column: 1; grid-row: 1; max-height: 45vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; }
+  .palco > .log { grid-column: 1; grid-row: 1 / -1; min-height: 0; }
+  .palco > .combate ~ .log { grid-row: 2; }
+  .palco > .opcoes { grid-column: 2; grid-row: 1 / -1; max-height: none; min-height: 0; grid-template-columns: 1fr; display: grid; align-content: start; }
+  .palco > .aviso, .palco > .relogio, .palco > .fim { grid-column: 1 / -1; }
+  .combate.fechado, .log.fechado, .opcoes.fechado { display: grid; }
+  .log.fechado { display: block; }
+}
 </style>
 <div id="app"></div>
 <script>
@@ -725,7 +808,7 @@ const LOJAS = {
 };
 
 const ANCESTRALIDADES = {
-  humano:  { nome: 'Humano', mods: {}, desc: 'Teimoso. Destino: repete uma rolagem de d20 que falhou e fica com o valor mais alto. Volta a cada descanso e sempre que você sofre dano.', trait: 'destino' },
+  humano:  { nome: 'Humano', mods: {}, desc: 'Teimoso. Destino: repete uma rolagem de d20 que falhou (testes, salvaguardas, ataques, ataques furtivos) ou faz um golpe inimigo que acertaria você se repetir, e fica com o resultado mais favorável. Volta a cada descanso e sempre que você sofre dano.', regra: '<b>Destino</b> (uma só habilidade): repete uma rolagem de d20 que falhou e fica com o resultado mais favorável. Vale em <b>testes e salvaguardas</b> (inclusive o teste de morte), em <b>ataques</b> (corpo a corpo, furtivos, disparos e arremessos) e na <b>defesa</b>: se um golpe inimigo fosse acertar você, o inimigo repete o d20 e vale o menor. Volta a cada descanso e sempre que você sofre dano.', trait: 'destino' },
   elfo:    { nome: 'Elfo do Gelo', mods: { DES: 1, CON: -1 }, desc: 'Imune ao frio dos Ermos e ao sono. Cura do Gelo (passiva): recupera 1d6 PV sozinho uma vez por dia, mesmo sem descansar. Enxerga bem nas sombras (+1 em percepção): a penumbra não o atrapalha, mas no escuro total sofre como os outros. Pode assinar a Aliança de Tribal Alliance.', trait: 'gelo' },
   anao:    { nome: 'Anão do Norte', mods: { CON: 1, CAR: -1 }, desc: 'Visão de pedra: as tochas duram 50% a mais. +2 contra veneno. Pode assinar a Aliança de Tribal Alliance.', trait: 'pedra' },
   sapo:    { nome: 'Povo-Sapo', mods: { SAB: 1, FOR: -1 }, desc: 'Resiste a veneno e esporos (+4). Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Se sente em casa em pântanos e águas. Pode assinar a Aliança de Tribal Alliance.', trait: 'sapo' },
@@ -1327,6 +1410,26 @@ function textoMag(m) {
 }
 
 /* ---------- testes e salvaguardas ---------- */
+/* Destino humano: uma habilidade só. Repete uma rolagem de d20 que falhou e fica com o valor mais favorável.
+   Vale em testes, salvaguardas, ataques (inclusive furtivos e arremessos) e na defesa (golpe que acertaria você).
+   Volta a cada descanso e sempre que você sofre dano. */
+const destinoLivre = () => { const pc = S.pc; return !!pc && pc.anc === 'humano' && pc.usado && !pc.usado.destino; };
+const destinoUsar = () => { if (!destinoLivre()) return false; S.pc.usado.destino = true; return true; };
+/* ataque que erra: repete o d20 e fica com o maior (b = bônus total, ac = CA do alvo) */
+function destinoAtaque(r, b, ac, auto) {
+  if (auto || r === 20 || (r > 1 && r + b >= ac) || !destinoUsar()) return r;
+  const r2 = d(20), nr = Math.max(r, r2);
+  dado('✦ <b>Destino humano</b>: o ataque falhou, repete o d20 (' + r + ' e ' + r2 + ' → ' + nr + ')');
+  return nr;
+}
+/* golpe inimigo que acertaria você: o inimigo repete o d20 e vale o menor */
+function destinoDefesa(r, t, ac, atk, bonus) {
+  if (r === 20 || !(r > 1 && t >= ac) || !destinoUsar()) return r;
+  const r2 = d(20), nr = Math.min(r, r2);
+  if (nr === 20 || (nr > 1 && nr + (t - r) >= ac)) S.pc.usado.semVolta = true;   // o golpe acertou mesmo assim: esse dano não devolve o Destino
+  dado('✦ <b>Destino humano</b>: o golpe ia acertar, o inimigo repete o d20 (' + r + ' e ' + r2 + ' → vale ' + nr + ')');
+  return nr;
+}
 function teste(atr, dc, extra = 0, label = '', tag = '', opt = {}) {
   const pc = S.pc;
   let b = mod(pc.atr[atr]) + extra;
@@ -1345,8 +1448,8 @@ function teste(atr, dc, extra = 0, label = '', tag = '', opt = {}) {
   if (pen) dado('<small>' + pen + ' em ' + (tag === 'armadilha' ? 'desarmar' : 'percepção') + '.</small>');
   if ((tag === 'percepcao' || tag === 'armadilha') && escuro()) { const r2 = d(20); dado('No escuro, perceber e desarmar têm desvantagem: d20[' + r + ',' + r2 + '→' + Math.min(r, r2) + ']'); r = Math.min(r, r2); }
   if (['furtivo', 'gazua', 'forcar', 'exame'].includes(tag) && escuro() && !opt.semEscuro) { const r2 = d(20); dado('No escuro, ' + (tag === 'furtivo' ? 'furtividade e fuga' : 'fechaduras, portas e baús') + ' têm desvantagem: d20[' + r + ',' + r2 + '→' + Math.min(r, r2) + ']'); r = Math.min(r, r2); }
-  if (r + b < dc && pc.anc === 'humano' && !pc.usado.destino && !opt.semDestino) {
-    pc.usado.destino = true; usouDestino = true;
+  if (r + b < dc && !opt.semDestino && destinoUsar()) {
+    usouDestino = true;
     const r2 = d(20); dado('Destino humano: repete a rolagem e fica com o maior (' + r + ' e ' + r2 + ' → ' + Math.max(r, r2) + ')'); r = Math.max(r, r2);
   }
   const total = r + b, ok = total >= dc;
@@ -1443,7 +1546,7 @@ function sofrer(n, causa) {
   const pc = S.pc;
   if (S.fim) return;
   n = Math.max(0, n);
-  if (n) { fx('dano'); if (pc.anc === 'humano' && pc.usado && pc.usado.destino) { pc.usado.destino = false; say('<small>O sofrimento acende a teimosia humana: o <b>Destino</b> está disponível de novo.</small>', 'good'); } }
+  if (n) { fx('dano'); if (pc.usado && pc.usado.semVolta) { delete pc.usado.semVolta; } else if (pc.anc === 'humano' && pc.usado && pc.usado.destino) { pc.usado.destino = false; say('<small>O sofrimento acende a teimosia humana: o <b>Destino</b> está disponível de novo.</small>', 'good'); } }
   pc.hp -= n;
   if (n) say('Você sofre <b>' + n + '</b> de dano' + (causa ? ' (' + esc(causa) + ')' : '') + '.', 'bad');
   if (pc.hp <= 0) aoZerar(causa);
@@ -1451,7 +1554,9 @@ function sofrer(n, causa) {
 function aoZerar(causa) {
   const pc = S.pc;
   const dc = 11 + pc.cicatrizes * 2;
-  const r = d(20) + mod(pc.atr.CON);
+  let r0 = d(20), tot0 = r0 + mod(pc.atr.CON);
+  if (tot0 < dc && destinoUsar()) { const r2 = d(20); dado('✦ <b>Destino humano</b>: repete o teste de morte (' + r0 + ' e ' + r2 + ' → ' + Math.max(r0, r2) + ')'); r0 = Math.max(r0, r2); }
+  const r = r0 + mod(pc.atr.CON);
   dado('<b>À beira da morte</b> d20+CON = ' + r + ' vs CD ' + dc + ' → ' + (r >= dc ? '<span class="ok">resiste</span>' : '<span class="no">cai</span>'));
   if (r >= dc) {
     pc.hp = 1; pc.cicatrizes++; pc.maxhp = Math.max(1, pc.maxhp - 1);
@@ -1644,7 +1749,10 @@ function queimarLuz() {
 function testeDesv(atrs, dc, label, desv = true) {
   const pc = S.pc;
   const atr = atrs.reduce((a, b) => (mod(pc.atr[b]) > mod(pc.atr[a]) ? b : a));
-  const b = mod(pc.atr[atr]), r1 = d(20), r2 = desv ? d(20) : r1, r = Math.min(r1, r2), total = r + b, ok = total >= dc;
+  const b = mod(pc.atr[atr]), r1 = d(20), r2 = desv ? d(20) : r1;
+  let r = Math.min(r1, r2);
+  if (r + b < dc && destinoUsar()) { const n1 = d(20), n2 = desv ? d(20) : n1, nr = Math.min(n1, n2); dado('✦ <b>Destino humano</b>: repete a rolagem (' + r + ' e ' + nr + ' → ' + Math.max(r, nr) + ')'); r = Math.max(r, nr); }
+  const total = r + b, ok = total >= dc;
   dado('<b>' + esc(label) + '</b> (' + atr + (desv ? ', desvantagem' : '') + ') d20[' + (desv ? r1 + ',' + r2 + '→' + r : r) + ']' + sgn(b) + ' = ' + total + ' vs CD ' + dc + ' → ' + (ok ? '<span class="ok">sucesso</span>' : '<span class="no">falha</span>'));
   return { ok, nat: r };
 }
@@ -2381,7 +2489,7 @@ const cdEscape = a => { const W = teiaDe(a); return 12 - (W && W.max ? W.max - W
 const laminaEmMao = () => { const w = armaDe('main'); return !!(w && !w.dist && !['impacto', 'cajado'].includes(ARMA_CLS[S.pc.eq.arma])); };
 /* cortar: ataque contra CA 10 e o dano da arma tira PV da teia (5 PV); ela só cede quando os PV acabam */
 function cortarTeia(a, nomeAl) {
-  const pc = S.pc, W = teiaDe(a), b = bonusAtk(false, 'main'), r = d(20), t = r + b, hit = r === 20 || (r > 1 && t >= 10);
+  const pc = S.pc, W = teiaDe(a), b = bonusAtk(false, 'main'), r = destinoAtaque(d(20), b, 10, false), t = r + b, hit = r === 20 || (r > 1 && t >= 10);
   dado('Cortar a teia d20[' + r + ']' + sgn(b) + ' = ' + t + ' vs CA 10 → ' + (hit ? '<span class="ok">corta</span>' : '<span class="no">erra</span>'));
   if (!hit) { say('A lâmina escorrega nos fios.', 'bad'); return; }
   const dm = danoArma([], false, 'main').total; W.pv -= dm;
@@ -2553,9 +2661,11 @@ function atacarFoe(f, forcaAuto, mao, ex) {
   const b = bonusAtk(dist, mao) + (ex && ex.des && !dist ? mod(pc.atr.DES) - mod(pc.atr.FOR) : 0) + (C.surp === 'pc' && C.rodada === 1 ? 2 : 0) + (f.dorme > 0 ? 4 : 0) + (f.caida > 0 ? 2 : 0) + (typeof estudado === 'function' && estudado(f.id) ? 1 : 0);
   const auto = !!(ex && ex.contra);   // contra-ataque depois de aparar, bloquear ou esquivar: acerta sempre e é crítico automático (sem rolagem)
   const cego_ = !auto && (escuro() || !!C.engol || !!C.teiaPc);
-  const r1 = auto ? 0 : d(20), r2 = cego_ ? d(20) : r1, r = Math.min(r1, r2), t = r + b;
+  const r1 = auto ? 0 : d(20), r2 = cego_ ? d(20) : r1;
+  let r = Math.min(r1, r2);
   if (cego_) say('<small>' + (C.engol ? 'Restrito dentro do cubo' : C.teiaPc ? 'Preso na teia' : 'No escuro, você ataca às cegas') + ' (desvantagem): d20[' + r1 + ',' + r2 + '].</small>', 'bad');
-  const crit = auto || r === 20, falha = !auto && r === 1;
+  r = destinoAtaque(r, b, f.ac, auto);
+  const t = r + b, crit = auto || r === 20, falha = !auto && r === 1;
   let hit = auto || forcaAuto || crit || (!falha && t >= f.ac);
   C.pcErros = hit ? 0 : (C.pcErros || 0) + 1;   // sequência de erros: o Curandeiro abençoa quem erra muito
   if (hit && dist && !auto && f.id === 'deus_caido' && faseDeus(f) >= 2 && d(6) <= (f.conj ? 4 : 3)) { hit = false; say('<small>A luz do disparo é <b>engolida pela singularidade</b> do Fragmento: a flecha se curva e some.</small>', 'bad'); }
@@ -2592,7 +2702,7 @@ function arremessarLanca(alvo, furtivo) {
   const pc = S.pc, eqOld = pc.eq.arma, duasOld = pc.eq.duasMaos;
   if (eqOld !== 'lanca') { pc.eq.arma = 'lanca'; pc.eq.duasMaos = false; }   // saca a lança da mochila só para o arremesso
   const b = bonusAtk(false, 'main') + (furtivo ? 4 : 0) + (alvo.dorme > 0 ? 4 : 0);
-  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = Math.min(r1, r2), t = r + b, crit = r === 20;
+  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = destinoAtaque(Math.min(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say(furtivo ? 'Você ergue a lança e a arremessa de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.' : 'Você <b>arremessa a lança</b> em <b>' + esc(alvo.nome) + '</b>.');
   dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + ' d20[' + (cego ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
@@ -2626,7 +2736,7 @@ function disparoAbertura() {
   if (!alvo) return null;
   if (C.o && C.o.abertura === 'lanca') return arremessarLanca(alvo, true);
   const b = bonusAtk(true, 'main') + 4;
-  const r = escuro() ? Math.min(d(20), d(20)) : d(20), t = r + b, crit = r === 20;
+  const r = destinoAtaque(escuro() ? Math.min(d(20), d(20)) : d(20), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say('Você mira de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.');
   dado('Disparo furtivo d20[' + r + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
@@ -2854,6 +2964,7 @@ function turnoInimigos(cont) {
       }
       let r = d(20); if (f.vant || presaAl) { const r2 = d(20); dado(esc(f.nome) + ' ataca com vantagem' + (presaAl && !f.vant ? ' (presa na teia)' : '') + ': d20[' + r + ',' + r2 + ']'); r = Math.max(r, r2); }
       if (coup) { r = 20; say('<small><b>Golpe de misericórdia:</b> preso e paralisado, você não se defende. Acerto automático, crítico.</small>', 'bad'); }
+      if (al.pc && !coup) r = destinoDefesa(r, r + f.atk + bEsc, alvoAC);
       const t = r + f.atk + bEsc;
       const hit = r === 20 || (r > 1 && t >= alvoAC);
       const defende = al.pc && pc.b.defender > 0;
@@ -2869,7 +2980,7 @@ function turnoInimigos(cont) {
         continue;
       }
       if (hit && defende && r !== 20) {   // se a defesa não bastou: salvaguarda de esquiva, sempre com o modificador de DES. Crítico natural ignora a CA e também a esquiva
-        const cd = Math.min(18, 10 + Math.max(1, t - alvoAC)), s = teste('DES', cd, 0, 'Salvaguarda de esquivar do golpe', 'salva', { semDestino: true });   // o Destino humano fica guardado para outras rolagens
+        const cd = Math.min(18, 10 + Math.max(1, t - alvoAC)), s = teste('DES', cd, 0, 'Salvaguarda de esquivar do golpe', 'salva');
         if (s.ok) { say('Sua defesa não bastou, mas você <b>se joga de lado</b> e o golpe passa de raspão.', 'good'); fx('clash', { leve: true, baixo: true, xr: .5, faisca: RFX() < .3 }); continue; }
       }
       if (!hit) { fxErroInimigo(f, al, defende && al.pc ? true : (!al.pc && RFX() < .35)); continue; }   // golpe no ar; a defesa que funcionou às vezes solta faíscas
@@ -5008,6 +5119,9 @@ function fimJogo() {
 }
 /* ===== INTERFACE ===== */
 let ABA = 'jogo';
+/* layout móvel: seções recolhíveis e cabeçalho compacto (lembrados entre sessões) */
+const UIM = (() => { const o = { topo: false, combate: true, log: true, cmd: true }; let g = null; try { g = localStorage.getItem('mr_ui'); } catch (e) {} if (g) { try { Object.assign(o, JSON.parse(g)); } catch (e) {} } else { try { if (matchMedia('(max-width: 640px) and (max-height: 520px)').matches) o.log = false; } catch (e) {} } return o; })();
+const uimSalvar = () => { try { localStorage.setItem('mr_ui', JSON.stringify(UIM)); } catch (e) {} };
 let AVISO = '';
 let CRIA = null;
 const $app = () => document.getElementById('app');
@@ -5017,7 +5131,7 @@ function barraPct(cur, max, cor) {
   return '<div class="barra ' + (cor ? '' : (p < .3 ? 'baixa' : p < .6 ? 'media' : '')) + '"><i style="width:' + Math.round(p * 100) + '%' + (cor ? ';background:' + cor : '') + '"></i></div>';
 }
 /* ---- HUD acompanha os impactos: PV, espaços e efeitos só mudam na tela quando o golpe/magia correspondente chega ---- */
-HUDS = () => { const pc = S.pc; if (!pc) return null; return { foes: C ? C.foes.map(f => ({ hp: f.hp, morto: !!f.morto, fugiu: !!f.fugiu, dorme: f.dorme || 0 })) : null, pc: { hp: pc.hp, slots: pc.slots, esc: pc.b.escudo || 0, ben: pc.b.bencao || 0, cego: pc.b.cego || 0, conf: pc.b.confuso || 0, def: pc.b.defender || 0, veneno: !!pc.veneno, doente: !!pc.doente, ferr: pc.b.ferrugem > 0 ? 1 : 0, fome: pc.fome || 0, ests: estadosPc() }, comp: pc.comp.map(c => ({ hp: c.hp, sl: c.slots || 0, esc: c.escudo || 0, ben: c.bencao || 0, dorme: c.dorme || 0, dc: c.dcausa || '', preso: c.teia ? 1 : 0, ven: c.veneno ? 1 : 0, eng: c.engol ? 1 : 0, suf: c.engol && !(c.engol.resp > 0) ? 1 : 0, doe: c.doente ? 1 : 0, fome: c.fome || 0, cego: c.cego || 0 })) }; };
+HUDS = () => { const pc = S.pc; if (!pc) return null; return { foes: C ? C.foes.map(f => ({ hp: f.hp, morto: !!f.morto, fugiu: !!f.fugiu, dorme: f.dorme || 0 })) : null, pc: { hp: pc.hp, slots: pc.slots, esc: pc.b.escudo || 0, ben: pc.b.bencao || 0, cego: pc.b.cego || 0, conf: pc.b.confuso || 0, def: pc.b.defender || 0, veneno: !!pc.veneno, dest: destinoLivre() ? 1 : 0, doente: !!pc.doente, ferr: pc.b.ferrugem > 0 ? 1 : 0, fome: pc.fome || 0, ests: estadosPc() }, comp: pc.comp.map(c => ({ hp: c.hp, sl: c.slots || 0, esc: c.escudo || 0, ben: c.bencao || 0, dorme: c.dorme || 0, dc: c.dcausa || '', preso: c.teia ? 1 : 0, ven: c.veneno ? 1 : 0, eng: c.engol ? 1 : 0, suf: c.engol && !(c.engol.resp > 0) ? 1 : 0, doe: c.doente ? 1 : 0, fome: c.fome || 0, cego: c.cego || 0 })) }; };
 function hudVis() {
   if (!S || !S.log || !logPendente()) return null;
   const n = performance.now(); let snap = AMB.hpBase || null, i0 = AMB.hpBaseLine ? S.log.indexOf(AMB.hpBaseLine) + 1 : 0; if (i0 < 0) i0 = 0;
@@ -5034,7 +5148,7 @@ const pipsMag = v => { const m = S.pc.maxSlots; if (!m) return ''; return '<span
 /* efeitos de magia ativos (com rodadas restantes) */
 const estadosPc = () => { const l = []; if (!C) return l; if (C.pcPerde > 0) l.push({ k: C.pcCausa || 'par', n: C.pcPerde }); if (C.teiaPc) l.push({ k: 'teiaPc', n: 0 }); if (C.engol) l.push(C.engol.resp > 0 ? { k: 'engol', n: C.engol.resp } : { k: 'sufoca', n: 0 }); return l; };
 const ESTADO_PC = { teiaPc: ['🕸 Preso na teia', 'Restrito: ataques com desvantagem. Escapar (FOR 12, mais fácil a cada PV cortado), cortar com lâmina (CA 10, tira PV da teia) ou queimar (luz na mão, 1d4 de fogo)'], engol: ['🫧 Engolfado', 'Dentro do cubo: restrito, 1d8 de ácido por turno. Fôlego em turnos'], sufoca: ['😮‍💨 Sufocando', 'Sem fôlego: 1d6 por turno além do ácido'], sono: ['💤 Sono', 'Dormindo: perde a rodada'], teia: ['🕸 Preso', 'Preso na teia: perde a rodada'], pedra: ['🪨 Enrijecido', 'Carne endurecida: perde a rodada'], par: ['⚡ Paralisado', 'Paralisado: perde a rodada'] };
-const chipsEf = v => (v.preso ? '<span class="chip mal" title="Preso na teia: perde as rodadas até se soltar">🕸 Preso</span>' : '') + (v.dorme > 0 ? (v.dc === 'par' ? '<span class="chip mal" title="Paralisado: perde as rodadas">⚡ Paralisado ' + v.dorme + '</span>' : '<span class="chip mal" title="Sono: perde as rodadas">💤 Sono ' + v.dorme + '</span>') : '') + (v.eng ? '<span class="chip mal" title="Engolfado: preso no cubo, sofre ácido e sufoca">🫧 Engolfado</span>' : '') + (v.suf ? '<span class="chip mal" title="Sem fôlego: 1d6 de dano por turno, além do ácido">😮‍💨 Sufocando</span>' : '') + (v.doente || v.doe ? '<span class="chip mal" title="Doença: o próximo descanso recupera só 1 PV; o antídoto cura">🤢 Doente</span>' : '') + (v.ferr ? '<span class="chip mal" title="Arma enferrujada: -1 de dano até ser consertada numa forja">🦠 Ferrugem</span>' : '') + (v.fome > 0 ? '<span class="chip mal" title="Sem ração: perde vida a cada refeição">🍖 Faminto</span>' : '') + (v.ven ? '<span class="chip mal" title="Envenenado: perde vida até ser curado (antídoto ou Curandeiro)">☠ Veneno</span>' : '') + (v.ests || []).map(e => '<span class="chip mal" title="' + ESTADO_PC[e.k][1] + '">' + ESTADO_PC[e.k][0] + (e.n ? ' ' + e.n : '') + '</span>').join('') + (v.esc > 0 ? '<span class="chip esc" title="Shield of Spring: +4 CA">✦ Escudo ' + v.esc + '</span>' : '') + (v.ben > 0 ? '<span class="chip ben" title="Bênção: +1 em ataques e salvaguardas">☀ Bênção ' + v.ben + '</span>' : '') + (v.cego > 0 ? '<span class="chip mal" title="Cego: -2 em ataques">◐ Cego ' + v.cego + '</span>' : '') + (v.conf > 0 ? '<span class="chip mal" title="Confuso">✺ Confuso ' + v.conf + '</span>' : '') + (v.def > 0 ? '<span class="chip">⛨ Defendendo</span>' : '');
+const chipsEf = v => (v.dest ? '<span class="chip" title="Destino humano pronto: repete uma rolagem que falhou (testes, salvaguardas, ataques e defesa). Volta ao descansar ou ao sofrer dano.">✦ Destino</span>' : '') + (v.preso ? '<span class="chip mal" title="Preso na teia: perde as rodadas até se soltar">🕸 Preso</span>' : '') + (v.dorme > 0 ? (v.dc === 'par' ? '<span class="chip mal" title="Paralisado: perde as rodadas">⚡ Paralisado ' + v.dorme + '</span>' : '<span class="chip mal" title="Sono: perde as rodadas">💤 Sono ' + v.dorme + '</span>') : '') + (v.eng ? '<span class="chip mal" title="Engolfado: preso no cubo, sofre ácido e sufoca">🫧 Engolfado</span>' : '') + (v.suf ? '<span class="chip mal" title="Sem fôlego: 1d6 de dano por turno, além do ácido">😮‍💨 Sufocando</span>' : '') + (v.doente || v.doe ? '<span class="chip mal" title="Doença: o próximo descanso recupera só 1 PV; o antídoto cura">🤢 Doente</span>' : '') + (v.ferr ? '<span class="chip mal" title="Arma enferrujada: -1 de dano até ser consertada numa forja">🦠 Ferrugem</span>' : '') + (v.fome > 0 ? '<span class="chip mal" title="Sem ração: perde vida a cada refeição">🍖 Faminto</span>' : '') + (v.ven ? '<span class="chip mal" title="Envenenado: perde vida até ser curado (antídoto ou Curandeiro)">☠ Veneno</span>' : '') + (v.ests || []).map(e => '<span class="chip mal" title="' + ESTADO_PC[e.k][1] + '">' + ESTADO_PC[e.k][0] + (e.n ? ' ' + e.n : '') + '</span>').join('') + (v.esc > 0 ? '<span class="chip esc" title="Shield of Spring: +4 CA">✦ Escudo ' + v.esc + '</span>' : '') + (v.ben > 0 ? '<span class="chip ben" title="Bênção: +1 em ataques e salvaguardas">☀ Bênção ' + v.ben + '</span>' : '') + (v.cego > 0 ? '<span class="chip mal" title="Cego: -2 em ataques">◐ Cego ' + v.cego + '</span>' : '') + (v.conf > 0 ? '<span class="chip mal" title="Confuso">✺ Confuso ' + v.conf + '</span>' : '') + (v.def > 0 ? '<span class="chip">⛨ Defendendo</span>' : '');
 function barraHP(hpv) {
   const pc = S.pc, p = Math.max(0, hpv === undefined ? pc.hp : hpv) / pc.maxhp;
   return '<div class="barra ' + (p < .3 ? 'baixa' : p < .6 ? 'media' : '') + '"><i style="width:' + Math.round(p * 100) + '%"></i></div>';
@@ -5895,13 +6009,13 @@ function seletorTema() {
 }
 function topo() {
   const pc = S.pc, V = hudVis(), vp = hudPc(V);
-  return '<header class="top"><div class="marca">Mountain Realm' + botaoFS() + seletorTema() + '<small>RPG de mesa · OSR · v' + VERSAO + '</small></div>' +
+  return '<header class="top' + (UIM.topo ? ' ab' : '') + '"><div class="marca">Mountain Realm' + botaoFS() + '<button class="topmais" type="button" data-topo="1" aria-expanded="' + UIM.topo + '" title="Mostrar ou ocultar o resto do status">' + (UIM.topo ? '▴ menos' : '▾ mais') + '</button>' + seletorTema() + '<small>RPG de mesa · OSR · v' + VERSAO + '</small></div>' +
     '<div class="stat hp">PV<b>' + Math.max(0, vp.hp) + ' / ' + pc.maxhp + '</b>' + (vp.veneno ? '<span class="luz-ind luz-nenhuma" title="Envenenado">☠ veneno</span>' : '') + luzSelo() + chipsEf(vp) + barraHP(vp.hp) + '</div>' +
     '<div class="stat">CA<b>' + caPc(vp) + (vp.esc > 0 ? ' <small>✦</small>' : '') + '</b></div>' + (pc.maxSlots ? '<div class="stat">Magia<b>' + vp.slots + '/' + pc.maxSlots + '</b>' + pipsMag(vp) + '</div>' : '') +
-    '<div class="stat">Nível<b>' + pc.nivel + '</b></div>' +
-    '<div class="stat">XP<b>' + pc.xp + (pc.nivel < NIVEL_MAX ? '/' + XP_NIVEL[pc.nivel + 1] : '') + '</b></div>' +
-    '<div class="stat">Ouro<b class="ouro">' + pc.po + ' po</b></div>' +
-    '<div class="stat">Rações<b>' + pc.racoes + '</b></div>' +
+    '<div class="stat sec">Nível<b>' + pc.nivel + '</b></div>' +
+    '<div class="stat sec">XP<b>' + pc.xp + (pc.nivel < NIVEL_MAX ? '/' + XP_NIVEL[pc.nivel + 1] : '') + '</b></div>' +
+    '<div class="stat sec">Ouro<b class="ouro">' + pc.po + ' po</b></div>' +
+    '<div class="stat sec">Rações<b>' + pc.racoes + '</b></div>' +
     '<div class="stat">Tochas<b class="tocha">' + pc.tochas + (pc.oleo ? ' · óleo ' + pc.oleo : '') + '</b></div>' +
     '<div class="stat">Luz<b class="luz-' + luzClasse() + '">' + luzTxt() + '</b><em class="amb">' + ambiente().txt + '</em></div></header>';
 }
@@ -5922,13 +6036,15 @@ function render() {
   atualizarAmbiente();
 }
 
+/* cabeçalho de seção recolhível (aparece só em telas pequenas) */
+const secHd = (k, t) => '<button class="sechd' + (UIM[k] ? '' : ' fechada') + '" type="button" data-sec="' + k + '" aria-expanded="' + UIM[k] + '">' + t + '<i>' + (UIM[k] ? '▾' : '▸') + '</i></button>';
 function vJogo() {
   const t = cur(), tr = trilhas();
   let h = '<div class="local"><span class="faixa">' + esc(t.nome) + '</span><span>' + (S.reg === 'deepcalls' ? 'sala ' + numeroSala(S.loc) : 'faixa ' + String(S.loc + 1).padStart(2, '0') + '/' + String(tr.length).padStart(2, '0')) + ' · ' + esc(reg().nome) + (S.reg === 'deepcalls' ? ' · nível ' + S.dc.prof : '') + '</span><span class="tempo">dia ' + S.tempo.dia + ' · turno ' + S.tempo.turno + '</span></div>';
   h += '<div class="palco">';
   if (C) {
     const V = hudVis(), vp = hudPc(V);
-    h += '<div class="combate"><div><h4>Inimigos</h4>' + C.foes.map((f, i) => {
+    h += secHd('combate', '⚔ Combate · rodada ' + C.rodada + ' · ' + vivos().length + ' inimigo(s)') + '<div class="combate' + (UIM.combate ? '' : ' fechado') + '"><div><h4>Inimigos</h4>' + C.foes.map((f, i) => {
       const fv = hudFoe(V, f, i), p = Math.max(0, fv.hp) / f.max;
       if (f.oculta && !fv.morto) return '<div class="crit oculta"><span>??? <span class="chip" title="Escondida nas sombras do teto: não pode ser alvejada até ser iluminada ou atacar">👁 Oculta</span></span><span class="num">CA ? · ?/?</span><div class="barra"><i style="width:0%"></i></div></div>';
       return '<div class="crit ' + (fv.morto || fv.fugiu || f.amigo ? 'morto' : '') + '"><span>' + esc(f.nome) + (f.alt === 'teto' && !fv.morto ? ' <span class="chip" title="No teto: golpes corpo a corpo não alcançam">🕷 No teto</span>' : '') + (f.caida > 0 && !fv.morto ? ' <span class="chip mal" title="Caída: ataques contra ela +2">🔻 Caída</span>' : '') + (f.arco ? ' <small title="empunha um arco">🏹</small>' : '') + (fv.dorme > 0 ? '<span class="chip mal" title="Dormindo ou atordoado: perde as rodadas">💤 Sono ' + fv.dorme + '</span>' : '') + '</span><span class="num">CA ' + f.ac + ' · ' + Math.max(0, fv.hp) + '/' + f.max + '</span><div class="barra"><i style="width:' + Math.round(p * 100) + '%;background:var(--rust)"></i></div></div>';
@@ -5939,10 +6055,10 @@ function vJogo() {
     h += '<div class="aviso">Companheiros: ' + S.pc.comp.map(c => esc(c.nome) + ' (CA ' + (c.ac || 10) + ' · ' + c.hp + '/' + c.max + ')' + (tochaAl(c) ? ' ◆ ' + (tipoAl(c) === 'lamp' ? 'lamparina ' : 'tocha ') + tochaAl(c) : '') + (c.fome > 0 ? ' faminto' : '')).join(', ') + '</div>';
   }
   const agora = performance.now(), pend = logPend(); clearTimeout(AMB.logTm); if (pend.length) AMB.logTm = setTimeout(render, Math.max(30, Math.min(...pend.map(l => l.t)) - agora + 10));
-  h += '<div class="log" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
+  h += secHd('log', '📜 Narrativa') + '<div class="log' + (UIM.log ? '' : ' fechado') + '" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
   if (S.fim && !pend.length) h += fimHTML();
   if (C && C.relogio && C.relogio.ini && !pend.length) { const el = (Date.now() - C.relogio.ini) / 1000; h += '<div class="relogio"><span>Dardo Dourado conjurado: aja antes que acabe o tempo</span><div class="rb"><i style="animation-duration:' + (C.relogio.ms / 1000) + 's;animation-delay:-' + el.toFixed(2) + 's"></i></div></div>'; }
-  h += '<div class="opcoes">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
+  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
   return h;
 }
 const regioesCruzadas = () => Math.max(1, Object.keys(S.visit || {}).filter(k => k.startsWith('r:')).length);
@@ -6145,7 +6261,7 @@ function vDiario() {
   return h + '</div>';
 }
 /* ---------- Regras: guia de TTRPG com índice ---------- */
-const VERSAO = '1.0.0';
+const VERSAO = '1.0.1';
 /* ajudantes de montagem: parágrafos curtos, listas e tabelas */
 const rP = t => '<p>' + t + '</p>';
 const rH = t => '<h4>' + t + '</h4>';
@@ -6182,7 +6298,7 @@ const REGRAS_CAPS = [
     rUL(['Atributos: <b>3d6 em ordem</b> (FOR, DES, CON, INT, SAB, CAR), com até 3 rolagens extras.', 'Escolha uma <b>ancestralidade</b> (ajusta atributos e dá traços) e uma <b>classe</b> (dado de vida e habilidades).', 'A morte é permanente; o progresso é salvo no navegador.']) +
     rGap() +
     rH('Ancestralidade') +
-    rT(['Ancestralidade', 'Atributos', 'Traços'], Object.values(ANCESTRALIDADES).map(a => [esc(a.nome), rMods(a.mods), rFrases(a.desc)])) +
+    rT(['Ancestralidade', 'Atributos', 'Traços'], Object.values(ANCESTRALIDADES).map(a => [esc(a.nome), rMods(a.mods), a.regra ? '<ul class="rl rl-t"><li>' + a.regra + '</li></ul>' : rFrases(a.desc)])) +
     rGap() +
     rH('Classes') +
     rT(['Classe', 'Dado de vida', 'Habilidades'], Object.values(CLASSES).map(c => [esc(c.nome), 'd' + c.hd, rFrases(c.desc)])) +
@@ -6225,7 +6341,7 @@ const REGRAS_CAPS = [
     rH('Ações') +
     rT(['Ação', 'O que faz'], [['Atacar', 'd20 + bônus contra a CA do alvo.'], ['Defender-se', '+2 de CA até o fim da próxima fase dos inimigos; pode virar aparar, bloquear ou esquivar com contra-ataque.'], ['Magias, itens e habilidades', 'cura, luz, feitiços, poções e habilidades de classe.'], ['Parlamentar', 'só com criaturas que entendem palavras; pode virar pedágio.'], ['Fugir', 'DES CD 10 + inimigos vivos; veja Fuga.'], ['Luz', 'acender, largar ou pegar luz do chão (veja Exploração).']]) +
     rH('Defender-se em detalhe') +
-    rUL(['Se o golpe cair dentro da margem do bônus, ele só erra por causa da defesa: você <b>apara</b> na lâmina ou <b>bloqueia</b> no escudo e contra-ataca (FOR), ou <b>esquiva</b> e crava uma punhalada (DES, +1d6). Vale o atributo maior.', 'Sem arma corpo a corpo nem escudo, só dá para esquivar.', 'Se a CA não bastar, uma <b>salvaguarda de esquiva</b> (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.', '<b>Crítico natural</b> sempre acerta, ignora a CA e não pode ser esquivado.', 'O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).', '<b>Ataque furtivo</b> (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.']) +
+    rUL(['Se o golpe cair dentro da margem do bônus, ele só erra por causa da defesa: você <b>apara</b> na lâmina ou <b>bloqueia</b> no escudo e contra-ataca (FOR), ou <b>esquiva</b> e crava uma punhalada (DES, +1d6). Vale o atributo maior.', 'Sem arma corpo a corpo nem escudo, só dá para esquivar.', 'Se a CA não bastar, uma <b>salvaguarda de esquiva</b> (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.', '<b>Crítico natural</b> sempre acerta, ignora a CA e não pode ser esquivado.', '<b>Destino humano</b> também vale aqui: se um golpe fosse acertar você (menos crítico), o inimigo repete o d20 e vale o menor; se ele acertar mesmo assim, esse dano não devolve o Destino.', 'O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).', '<b>Ataque furtivo</b> (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.']) +
     rH('Morte') +
     rP('Com 0 PV, role <span class="code">d20 + CON</span> contra CD 11 (+2 por cicatriz).') +
     rT(['Resultado', 'Efeito'], [['Passou', 'fica com 1 PV, ganha uma cicatriz e perde 1 PV máximo'], ['Falhou', 'morre, sem retorno']]) +
@@ -6309,6 +6425,8 @@ const REGRAS_CAPS = [
     rH('Teclado') +
     rP('O jogo todo funciona sem mouse.') +
     rT(['Tecla', 'Ação'], [['↑ ↓ ← →', 'movem o foco para o vizinho mais próximo; nas abas, ← → trocam de aba e ↑ na primeira linha volta às abas'], ['Enter', 'confirma (num único caminho, como "Continuar", segue direto)'], ['1 a 9', 'escolhem a opção de mesmo número'], ['A S I M D R', 'abas: Aventura, Ficha, Mochila, Mapa, Diário, Regras'], ['T', 'troca o tema'], ['Espaço, Enter ou clique', 'no tema Ambiente, pulam a espera das animações']]) +
+    rH('No celular') +
+    rUL(['O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em <b>mais</b> para ver nível, XP, ouro, rações e o seletor de tema.', 'Na aba Aventura, <b>Combate</b>, <b>Narrativa</b> e <b>Comandos</b> são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.', 'Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.', 'O botão de tela cheia fica ao lado do título.']) +
     rH('Temas') +
     rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, verde e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
     rH('Tema Ambiente') +
@@ -6371,7 +6489,7 @@ document.addEventListener('click', e => { if (S && e.target && e.target.closest 
 document.addEventListener('keydown', e => { if (!S || e.ctrlKey || e.metaKey || e.altKey || !logPendente()) return; const tg = e.target, tag = tg && tg.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; if (/^[1-9]$/.test(e.key) || e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); logPular(); } }, true);
 document.addEventListener('click', e => {
   if (e.target.closest('[data-fs]')) return alternarFS();
-  const t = e.target.closest('[data-aba],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
+  const t = e.target.closest('[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
   if (!t) return;
   if (CRIA) {
     if (t.dataset.anc) { CRIA.anc = t.dataset.anc; renderCriacao(); }
@@ -6379,6 +6497,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (!S) return;
+  if (t.dataset.sec) { const k = t.dataset.sec; UIM[k] = !UIM[k]; if (!UIM.log && !UIM.cmd && !UIM.combate) UIM.cmd = true; uimSalvar(); return render(); }
+  if (t.dataset.topo) { UIM.topo = !UIM.topo; uimSalvar(); return render(); }
   if (t.dataset.aba) { ABA = t.dataset.aba; AVISO = ''; return render(); }
   if (t.dataset.op !== undefined) { const o = OPTS[+t.dataset.op]; if (o) { try { o.f(); } catch (err) { console.error(err); say('Algo deu errado: ' + esc(err.message), 'bad'); render(); } if (S && S.pc && !C) gravar(); } return; }
   if (t.dataset.eq) { AVISO = equipar(t.dataset.eq); say(AVISO); return render(); }
@@ -6496,3 +6616,5 @@ iniciar();
 
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { try { if (CRIA) renderCriacao(); else if (S && S.pc) render(); } catch (e) { /* ignora */ } }));
 </script>
+
+</body></html>
