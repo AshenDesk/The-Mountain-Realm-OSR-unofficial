@@ -2,7 +2,7 @@
 
 > **English version coming soon.** The game, the in-game **Rules** tab and the console guide are currently available in Brazilian Portuguese only.
 
-- ▶ **Play (pt-BR):** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/>
+- ▶ **Play (pt-BR):** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/>
 - 📖 **Rules (pt-BR):** [REGRAS.md](REGRAS.md)
 - 🇧🇷 **Main README:** [../README.md](../README.md)
 
