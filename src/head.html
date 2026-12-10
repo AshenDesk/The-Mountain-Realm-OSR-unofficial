@@ -1,3 +1,6 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f12">
 <title>Mountain Realm RPG</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -366,5 +369,84 @@ input[type=text] { background: var(--panel); border: 1px solid var(--line); colo
 .ca { color: #cfd6dc; }
 .ca.mag { color: #bfe7ff; font-weight: 700; }
 .pips { letter-spacing: 1px; font-size: .8rem; color: #9fc4ff; margin-left: 2px; }
+
+/* ===== Layout móvel (celulares pequenos, ex.: Galaxy J2 Prime 360x640) ===== */
+.sechd, .topmais { display: none; }
+.item .acoes { min-width: 0; }
+.op small, .item .nm { overflow-wrap: anywhere; }
+@supports (height: 100dvh) { html, body { height: 100dvh; } #app { height: 100dvh; } }
+#app { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  #app { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); padding-block: 6px; }
+  body { font-size: 15px; line-height: 1.35; }
+  /* cabeçalho compacto: só o essencial; o resto abre em "mais" */
+  .top { gap: 4px 12px; padding-bottom: 5px; }
+  .marca { font-size: 1.15rem; display: flex; align-items: center; gap: 6px; flex: 1 0 100%; margin-right: 0; flex-wrap: wrap; }
+  .marca small { display: none; }
+  .marca .fs { margin-left: auto; width: 30px; height: 30px; padding: 6px; }
+  .marca .topmais { margin-left: 0; }
+  .top.ab .marca .tema { flex: 1 0 100%; margin-top: 2px; }
+  .tema { display: none; margin-left: 0; }
+  .top.ab .tema { display: inline-block; }
+  .fxbtn { margin-left: 0; }
+  .stat { font-size: .66rem; letter-spacing: .04em; }
+  .stat b { font-size: .95rem; }
+  .stat.sec { display: none; }
+  .top.ab .stat.sec { display: flex; }
+  .hp { width: 92px; }
+  .topmais { display: inline-block; align-self: center; background: var(--panel2); border: 1px solid var(--line); color: var(--dim); font-family: var(--mono); font-size: .68rem; padding: 4px 8px; border-radius: 3px; text-transform: uppercase; letter-spacing: .05em; }
+  .abas { margin-top: 4px; scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
+  .aba { padding: 6px 11px; font-size: 1rem; }
+  .conteudo { padding-top: 6px; }
+  .local { padding-bottom: 3px; gap: 2px 10px; font-size: .72rem; }
+  .local .faixa { font-size: 1.1rem; }
+  .local .tempo { margin-left: 0; }
+  /* palco: seções recolhíveis que dividem a altura */
+  .palco { gap: 4px; overflow: hidden; }
+  .sechd { display: flex; align-items: center; justify-content: space-between; width: 100%; flex: 0 0 auto; text-align: left; background: var(--panel2); border: 1px solid var(--line); padding: 5px 10px; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); min-height: 30px; }
+  .sechd i { font-style: normal; color: var(--frost); margin-left: 8px; }
+  .sechd:not(.fechada) { color: var(--fg); }
+  .combate { grid-template-columns: 1fr; gap: 6px; padding: 6px 8px; flex: 0 0 auto; max-height: 32%; overflow-y: auto; }
+  .combate.fechado, .log.fechado, .opcoes.fechado { display: none; }
+  .crit { font-size: .88rem; margin-bottom: 2px; }
+  .log { flex: 1 1 0; min-height: 44px; padding: 6px 8px; }
+  .log .titulo { font-size: 1.05rem; margin-top: 8px; }
+  .opcoes { grid-template-columns: 1fr; max-height: none; flex: 1.5 1 0; min-height: 100px; gap: 4px; }
+  .op { padding: 7px 8px 7px 30px; }
+  .op .n { left: 7px; top: 8px; }
+  .op small { font-size: .78rem; }
+  /* mochila, ficha e afins: botões abaixo do texto, nunca texto vertical */
+  .item { grid-template-columns: minmax(0, 1fr); padding: 6px 8px; }
+  .item .acoes { justify-content: flex-start; }
+  .mini { padding: 5px 9px; }
+  .atrs { grid-template-columns: repeat(3, 1fr); }
+  .bloco h3 { font-size: 1.15rem; }
+  .regras table { font-size: .8rem; }
+}
+@media (max-width: 380px) { body { font-size: 14px; } .aba { padding: 6px 9px; font-size: .95rem; } .hp { width: 80px; } }
+/* celular deitado ou janela baixa: texto à esquerda, comandos à direita, cabeçalho em uma faixa */
+@media (max-height: 520px) and (orientation: landscape) {
+  #app { padding-block: 4px; }
+  .top { gap: 2px 14px; padding-bottom: 3px; }
+  .marca { flex: 0 0 auto; margin-right: auto; font-size: 1.05rem; flex-wrap: nowrap; }
+  .marca small { display: none; }
+  .stat { font-size: .6rem; }
+  .stat b { font-size: .88rem; }
+  .abas { margin-top: 2px; }
+  .aba { padding: 3px 10px; font-size: .95rem; }
+  .conteudo { padding-top: 4px; }
+  .local { padding-bottom: 2px; font-size: .7rem; }
+  .local .faixa { font-size: 1rem; }
+  .sechd { display: none; }
+  .palco { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px 8px; overflow: hidden; }
+  .palco > .combate { grid-column: 1; grid-row: 1; max-height: 45vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; }
+  .palco > .log { grid-column: 1; grid-row: 1 / -1; min-height: 0; }
+  .palco > .combate ~ .log { grid-row: 2; }
+  .palco > .opcoes { grid-column: 2; grid-row: 1 / -1; max-height: none; min-height: 0; grid-template-columns: 1fr; display: grid; align-content: start; }
+  .palco > .aviso, .palco > .relogio, .palco > .fim { grid-column: 1 / -1; }
+  .combate.fechado, .log.fechado, .opcoes.fechado { display: grid; }
+  .log.fechado { display: block; }
+}
 </style>
 <div id="app"></div>

@@ -85,6 +85,19 @@ const mk=()=>{ const g=inst('tecela_sombras',0,1); C={foes:[g],o:{semEmboscada:f
 /* v119: teia só com tocha; escolha de luz em combate */
 { claroAmb(); const g=mk(); g.alt='teto'; C.teiaPc={pv:5,max:5}; pc.tochaTurnos=0; pc.lampTurnos=6; pc.oleo=2; pc.luzChao=false; pc.luzMag=0; ok(!MENU_TEIA().some(x=>/Queimar/.test(x.t||x.label||'')),'lamparina na mão não queima teia'); pc.lampTurnos=0; pc.tochaTurnos=4; ok(MENU_TEIA().some(x=>/Queimar a teia </.test(x.t||x.label||'')),'tocha na mão queima a teia'); ok(MENU_TEIA().some(x=>/Queimar a teia do teto/.test(x.t||x.label||'')),'teto: só com tocha'); pc.tochaTurnos=0; pc.lampTurnos=6; ok(!MENU_TEIA().some(x=>/Queimar a teia do teto/.test(x.t||x.label||'')),'teto: lamparina e óleo não servem'); C.teiaPc=null; pc.lampTurnos=0; }
 { escuroAmb(); mk(); C.teiaPc=null; pc.tochas=2; pc.oleo=2; pc.inv=['lamparina']; pc.lampTurnos=0; pc.tochaTurnos=0; pc.chaoLuzes=[]; pc.pausa={tocha:0,lamp:0}; pc.comp=[]; acenderEmCombate(); const t=OPTS.map(x=>x.t||x.label||'').join('|'); ok(/Acender uma tocha/.test(t)&&/Acender uma lamparina/.test(t),'tem os dois: pergunta qual acender'); pc.inv=[]; acenderEmCombate(); ok(!/Acender uma lamparina/.test(OPTS.map(x=>x.t||x.label||'').join('|')),'sem lamparina: acende a tocha direto'); }
+/* v1.0.1: Destino humano em ataque, defesa e salvaguardas */
+{ claroAmb(); const g=mk(); pc.anc='humano'; pc.usado={}; C.surp=null; C.teiaPc=null; pc.b=pc.b||{}; pc.b.defender=0;
+  const at=bonusAtk(false,'main'); /* ataque que falha e repete */
+  pc.usado.destino=false; seq([.99]); const r=destinoAtaque(1,at,g.ac,false); ok(r===20&&pc.usado.destino===true,'Destino: ataque que erra repete e fica com o maior ('+r+')');
+  seq([.99]); ok(destinoAtaque(1,at,g.ac,false)===1,'Destino já usado: não repete o ataque');
+  pc.usado.destino=false; ok(destinoAtaque(20,at,g.ac,false)===20&&!pc.usado.destino,'ataque que acerta não gasta o Destino');
+  /* defesa: o golpe que acertaria repete e vale o menor */
+  pc.usado.destino=false; seq([.0]); const rd=destinoDefesa(15,15+3,10); ok(rd===1&&pc.usado.destino,'Destino na defesa: o inimigo repete e vale o menor ('+rd+')');
+  pc.usado.destino=false; ok(destinoDefesa(5,5+0,15)===5&&!pc.usado.destino,'golpe que erra não gasta o Destino');
+  pc.usado.destino=false; pc.usado.semVolta=false; seq([.99]); destinoDefesa(15,18,10); ok(pc.usado.semVolta===true,'golpe que acerta mesmo após o Destino não devolve o Destino');
+  /* salvaguarda */
+  pc.usado={}; seq([.0,.99]); const s=teste('DES',15,0,'Salva','salva'); ok(s.ok||s.nat===20,'Destino em salvaguarda ('+s.nat+')');
+  pc.anc='elfo'; pc.usado={}; ok(!destinoLivre(),'só humanos têm Destino'); pc.anc='humano'; pc.usado={}; }
 ambiente=amb0;
 Math.random=mr; say=sy; dado=dd;
 console.log(f?'FALHAS '+f:'OK unit60');

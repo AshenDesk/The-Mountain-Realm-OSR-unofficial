@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-08
+- **Destino humano reformulado:** é uma habilidade só (nas Regras, as três linhas viraram uma). Repete uma rolagem de d20 que falhou e fica com o resultado mais favorável, e agora vale em **testes e salvaguardas** (inclusive o teste de morte), em **ataques** (corpo a corpo, furtivos, disparos de arco, arremesso de lança e cortes de teia) e na **defesa**: se um golpe inimigo fosse acertar você, o inimigo repete o d20 e vale o menor. A salvaguarda de esquivar também usa o Destino.
+- Se o golpe acerta mesmo após o Destino, esse dano não devolve o Destino (ele volta a cada descanso e ao sofrer dano nos demais casos).
+- Marcador "✦ Destino" no cabeçalho enquanto ele está disponível.
+- Regras: descrições de ancestralidades e classes sem as frases de ambientação (Goblin-kin, Portador de Lâmina, Andarilho, Mago Solitário, Sacerdote). A tela de criação continua com o texto completo.
+
 ## 1.0.0 — 2026-12-03
 Primeira versão estável.
 
@@ -19,6 +25,8 @@ Primeira versão estável.
 - **Regras em Markdown:** `npm run regras` gera `docs/REGRAS.md` e o bloco de Regras do README a partir do jogo. O `build.js` também grava o `index.html` da raiz (GitHub Pages).
 - Regras: o capítulo "O mundo" descreve os tipos de sala do Chamado Profundo e informa que as salas e criaturas têm nomes originais; o código morto `NOMES_SALAS` foi removido.
 - O guia do console agora é o arquivo `console.html`.
+- **Layout móvel (ex.: Galaxy J2 Prime):** cabeçalho compacto com botão "mais/menos"; na aba Aventura as seções Combate, Narrativa e Comandos recolhem com um toque (e o estado fica salvo); em celular deitado o texto fica à esquerda e os comandos à direita; mochila e ficha com os botões abaixo do texto (acabou o texto vertical); altura dinâmica (dvh) e áreas seguras.
+- **`index.html` completo:** o arquivo gerado agora tem doctype, `lang`, charset e viewport. Antes o celular o abria como página de desktop (muito pequena) fora do Claude.
 - Versão, README, CREDITS e package.json atualizados para 1.0.0.
 
 ## 0.5.1-beta — 2026-11-09 (atualizado em 2026-11-10)

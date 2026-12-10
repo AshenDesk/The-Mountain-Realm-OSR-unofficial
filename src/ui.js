@@ -1,5 +1,8 @@
 /* ===== INTERFACE ===== */
 let ABA = 'jogo';
+/* layout móvel: seções recolhíveis e cabeçalho compacto (lembrados entre sessões) */
+const UIM = (() => { const o = { topo: false, combate: true, log: true, cmd: true }; let g = null; try { g = localStorage.getItem('mr_ui'); } catch (e) {} if (g) { try { Object.assign(o, JSON.parse(g)); } catch (e) {} } else { try { if (matchMedia('(max-width: 640px) and (max-height: 520px)').matches) o.log = false; } catch (e) {} } return o; })();
+const uimSalvar = () => { try { localStorage.setItem('mr_ui', JSON.stringify(UIM)); } catch (e) {} };
 let AVISO = '';
 let CRIA = null;
 const $app = () => document.getElementById('app');
@@ -9,7 +12,7 @@ function barraPct(cur, max, cor) {
   return '<div class="barra ' + (cor ? '' : (p < .3 ? 'baixa' : p < .6 ? 'media' : '')) + '"><i style="width:' + Math.round(p * 100) + '%' + (cor ? ';background:' + cor : '') + '"></i></div>';
 }
 /* ---- HUD acompanha os impactos: PV, espaços e efeitos só mudam na tela quando o golpe/magia correspondente chega ---- */
-HUDS = () => { const pc = S.pc; if (!pc) return null; return { foes: C ? C.foes.map(f => ({ hp: f.hp, morto: !!f.morto, fugiu: !!f.fugiu, dorme: f.dorme || 0 })) : null, pc: { hp: pc.hp, slots: pc.slots, esc: pc.b.escudo || 0, ben: pc.b.bencao || 0, cego: pc.b.cego || 0, conf: pc.b.confuso || 0, def: pc.b.defender || 0, veneno: !!pc.veneno, doente: !!pc.doente, ferr: pc.b.ferrugem > 0 ? 1 : 0, fome: pc.fome || 0, ests: estadosPc() }, comp: pc.comp.map(c => ({ hp: c.hp, sl: c.slots || 0, esc: c.escudo || 0, ben: c.bencao || 0, dorme: c.dorme || 0, dc: c.dcausa || '', preso: c.teia ? 1 : 0, ven: c.veneno ? 1 : 0, eng: c.engol ? 1 : 0, suf: c.engol && !(c.engol.resp > 0) ? 1 : 0, doe: c.doente ? 1 : 0, fome: c.fome || 0, cego: c.cego || 0 })) }; };
+HUDS = () => { const pc = S.pc; if (!pc) return null; return { foes: C ? C.foes.map(f => ({ hp: f.hp, morto: !!f.morto, fugiu: !!f.fugiu, dorme: f.dorme || 0 })) : null, pc: { hp: pc.hp, slots: pc.slots, esc: pc.b.escudo || 0, ben: pc.b.bencao || 0, cego: pc.b.cego || 0, conf: pc.b.confuso || 0, def: pc.b.defender || 0, veneno: !!pc.veneno, dest: destinoLivre() ? 1 : 0, doente: !!pc.doente, ferr: pc.b.ferrugem > 0 ? 1 : 0, fome: pc.fome || 0, ests: estadosPc() }, comp: pc.comp.map(c => ({ hp: c.hp, sl: c.slots || 0, esc: c.escudo || 0, ben: c.bencao || 0, dorme: c.dorme || 0, dc: c.dcausa || '', preso: c.teia ? 1 : 0, ven: c.veneno ? 1 : 0, eng: c.engol ? 1 : 0, suf: c.engol && !(c.engol.resp > 0) ? 1 : 0, doe: c.doente ? 1 : 0, fome: c.fome || 0, cego: c.cego || 0 })) }; };
 function hudVis() {
   if (!S || !S.log || !logPendente()) return null;
   const n = performance.now(); let snap = AMB.hpBase || null, i0 = AMB.hpBaseLine ? S.log.indexOf(AMB.hpBaseLine) + 1 : 0; if (i0 < 0) i0 = 0;
@@ -26,7 +29,7 @@ const pipsMag = v => { const m = S.pc.maxSlots; if (!m) return ''; return '<span
 /* efeitos de magia ativos (com rodadas restantes) */
 const estadosPc = () => { const l = []; if (!C) return l; if (C.pcPerde > 0) l.push({ k: C.pcCausa || 'par', n: C.pcPerde }); if (C.teiaPc) l.push({ k: 'teiaPc', n: 0 }); if (C.engol) l.push(C.engol.resp > 0 ? { k: 'engol', n: C.engol.resp } : { k: 'sufoca', n: 0 }); return l; };
 const ESTADO_PC = { teiaPc: ['🕸 Preso na teia', 'Restrito: ataques com desvantagem. Escapar (FOR 12, mais fácil a cada PV cortado), cortar com lâmina (CA 10, tira PV da teia) ou queimar (luz na mão, 1d4 de fogo)'], engol: ['🫧 Engolfado', 'Dentro do cubo: restrito, 1d8 de ácido por turno. Fôlego em turnos'], sufoca: ['😮‍💨 Sufocando', 'Sem fôlego: 1d6 por turno além do ácido'], sono: ['💤 Sono', 'Dormindo: perde a rodada'], teia: ['🕸 Preso', 'Preso na teia: perde a rodada'], pedra: ['🪨 Enrijecido', 'Carne endurecida: perde a rodada'], par: ['⚡ Paralisado', 'Paralisado: perde a rodada'] };
-const chipsEf = v => (v.preso ? '<span class="chip mal" title="Preso na teia: perde as rodadas até se soltar">🕸 Preso</span>' : '') + (v.dorme > 0 ? (v.dc === 'par' ? '<span class="chip mal" title="Paralisado: perde as rodadas">⚡ Paralisado ' + v.dorme + '</span>' : '<span class="chip mal" title="Sono: perde as rodadas">💤 Sono ' + v.dorme + '</span>') : '') + (v.eng ? '<span class="chip mal" title="Engolfado: preso no cubo, sofre ácido e sufoca">🫧 Engolfado</span>' : '') + (v.suf ? '<span class="chip mal" title="Sem fôlego: 1d6 de dano por turno, além do ácido">😮‍💨 Sufocando</span>' : '') + (v.doente || v.doe ? '<span class="chip mal" title="Doença: o próximo descanso recupera só 1 PV; o antídoto cura">🤢 Doente</span>' : '') + (v.ferr ? '<span class="chip mal" title="Arma enferrujada: -1 de dano até ser consertada numa forja">🦠 Ferrugem</span>' : '') + (v.fome > 0 ? '<span class="chip mal" title="Sem ração: perde vida a cada refeição">🍖 Faminto</span>' : '') + (v.ven ? '<span class="chip mal" title="Envenenado: perde vida até ser curado (antídoto ou Curandeiro)">☠ Veneno</span>' : '') + (v.ests || []).map(e => '<span class="chip mal" title="' + ESTADO_PC[e.k][1] + '">' + ESTADO_PC[e.k][0] + (e.n ? ' ' + e.n : '') + '</span>').join('') + (v.esc > 0 ? '<span class="chip esc" title="Shield of Spring: +4 CA">✦ Escudo ' + v.esc + '</span>' : '') + (v.ben > 0 ? '<span class="chip ben" title="Bênção: +1 em ataques e salvaguardas">☀ Bênção ' + v.ben + '</span>' : '') + (v.cego > 0 ? '<span class="chip mal" title="Cego: -2 em ataques">◐ Cego ' + v.cego + '</span>' : '') + (v.conf > 0 ? '<span class="chip mal" title="Confuso">✺ Confuso ' + v.conf + '</span>' : '') + (v.def > 0 ? '<span class="chip">⛨ Defendendo</span>' : '');
+const chipsEf = v => (v.dest ? '<span class="chip" title="Destino humano pronto: repete uma rolagem que falhou (testes, salvaguardas, ataques e defesa). Volta ao descansar ou ao sofrer dano.">✦ Destino</span>' : '') + (v.preso ? '<span class="chip mal" title="Preso na teia: perde as rodadas até se soltar">🕸 Preso</span>' : '') + (v.dorme > 0 ? (v.dc === 'par' ? '<span class="chip mal" title="Paralisado: perde as rodadas">⚡ Paralisado ' + v.dorme + '</span>' : '<span class="chip mal" title="Sono: perde as rodadas">💤 Sono ' + v.dorme + '</span>') : '') + (v.eng ? '<span class="chip mal" title="Engolfado: preso no cubo, sofre ácido e sufoca">🫧 Engolfado</span>' : '') + (v.suf ? '<span class="chip mal" title="Sem fôlego: 1d6 de dano por turno, além do ácido">😮‍💨 Sufocando</span>' : '') + (v.doente || v.doe ? '<span class="chip mal" title="Doença: o próximo descanso recupera só 1 PV; o antídoto cura">🤢 Doente</span>' : '') + (v.ferr ? '<span class="chip mal" title="Arma enferrujada: -1 de dano até ser consertada numa forja">🦠 Ferrugem</span>' : '') + (v.fome > 0 ? '<span class="chip mal" title="Sem ração: perde vida a cada refeição">🍖 Faminto</span>' : '') + (v.ven ? '<span class="chip mal" title="Envenenado: perde vida até ser curado (antídoto ou Curandeiro)">☠ Veneno</span>' : '') + (v.ests || []).map(e => '<span class="chip mal" title="' + ESTADO_PC[e.k][1] + '">' + ESTADO_PC[e.k][0] + (e.n ? ' ' + e.n : '') + '</span>').join('') + (v.esc > 0 ? '<span class="chip esc" title="Shield of Spring: +4 CA">✦ Escudo ' + v.esc + '</span>' : '') + (v.ben > 0 ? '<span class="chip ben" title="Bênção: +1 em ataques e salvaguardas">☀ Bênção ' + v.ben + '</span>' : '') + (v.cego > 0 ? '<span class="chip mal" title="Cego: -2 em ataques">◐ Cego ' + v.cego + '</span>' : '') + (v.conf > 0 ? '<span class="chip mal" title="Confuso">✺ Confuso ' + v.conf + '</span>' : '') + (v.def > 0 ? '<span class="chip">⛨ Defendendo</span>' : '');
 function barraHP(hpv) {
   const pc = S.pc, p = Math.max(0, hpv === undefined ? pc.hp : hpv) / pc.maxhp;
   return '<div class="barra ' + (p < .3 ? 'baixa' : p < .6 ? 'media' : '') + '"><i style="width:' + Math.round(p * 100) + '%"></i></div>';
@@ -887,13 +890,13 @@ function seletorTema() {
 }
 function topo() {
   const pc = S.pc, V = hudVis(), vp = hudPc(V);
-  return '<header class="top"><div class="marca">Mountain Realm' + botaoFS() + seletorTema() + '<small>RPG de mesa · OSR · v' + VERSAO + '</small></div>' +
+  return '<header class="top' + (UIM.topo ? ' ab' : '') + '"><div class="marca">Mountain Realm' + botaoFS() + '<button class="topmais" type="button" data-topo="1" aria-expanded="' + UIM.topo + '" title="Mostrar ou ocultar o resto do status">' + (UIM.topo ? '▴ menos' : '▾ mais') + '</button>' + seletorTema() + '<small>RPG de mesa · OSR · v' + VERSAO + '</small></div>' +
     '<div class="stat hp">PV<b>' + Math.max(0, vp.hp) + ' / ' + pc.maxhp + '</b>' + (vp.veneno ? '<span class="luz-ind luz-nenhuma" title="Envenenado">☠ veneno</span>' : '') + luzSelo() + chipsEf(vp) + barraHP(vp.hp) + '</div>' +
     '<div class="stat">CA<b>' + caPc(vp) + (vp.esc > 0 ? ' <small>✦</small>' : '') + '</b></div>' + (pc.maxSlots ? '<div class="stat">Magia<b>' + vp.slots + '/' + pc.maxSlots + '</b>' + pipsMag(vp) + '</div>' : '') +
-    '<div class="stat">Nível<b>' + pc.nivel + '</b></div>' +
-    '<div class="stat">XP<b>' + pc.xp + (pc.nivel < NIVEL_MAX ? '/' + XP_NIVEL[pc.nivel + 1] : '') + '</b></div>' +
-    '<div class="stat">Ouro<b class="ouro">' + pc.po + ' po</b></div>' +
-    '<div class="stat">Rações<b>' + pc.racoes + '</b></div>' +
+    '<div class="stat sec">Nível<b>' + pc.nivel + '</b></div>' +
+    '<div class="stat sec">XP<b>' + pc.xp + (pc.nivel < NIVEL_MAX ? '/' + XP_NIVEL[pc.nivel + 1] : '') + '</b></div>' +
+    '<div class="stat sec">Ouro<b class="ouro">' + pc.po + ' po</b></div>' +
+    '<div class="stat sec">Rações<b>' + pc.racoes + '</b></div>' +
     '<div class="stat">Tochas<b class="tocha">' + pc.tochas + (pc.oleo ? ' · óleo ' + pc.oleo : '') + '</b></div>' +
     '<div class="stat">Luz<b class="luz-' + luzClasse() + '">' + luzTxt() + '</b><em class="amb">' + ambiente().txt + '</em></div></header>';
 }
@@ -914,13 +917,15 @@ function render() {
   atualizarAmbiente();
 }
 
+/* cabeçalho de seção recolhível (aparece só em telas pequenas) */
+const secHd = (k, t) => '<button class="sechd' + (UIM[k] ? '' : ' fechada') + '" type="button" data-sec="' + k + '" aria-expanded="' + UIM[k] + '">' + t + '<i>' + (UIM[k] ? '▾' : '▸') + '</i></button>';
 function vJogo() {
   const t = cur(), tr = trilhas();
   let h = '<div class="local"><span class="faixa">' + esc(t.nome) + '</span><span>' + (S.reg === 'deepcalls' ? 'sala ' + numeroSala(S.loc) : 'faixa ' + String(S.loc + 1).padStart(2, '0') + '/' + String(tr.length).padStart(2, '0')) + ' · ' + esc(reg().nome) + (S.reg === 'deepcalls' ? ' · nível ' + S.dc.prof : '') + '</span><span class="tempo">dia ' + S.tempo.dia + ' · turno ' + S.tempo.turno + '</span></div>';
   h += '<div class="palco">';
   if (C) {
     const V = hudVis(), vp = hudPc(V);
-    h += '<div class="combate"><div><h4>Inimigos</h4>' + C.foes.map((f, i) => {
+    h += secHd('combate', '⚔ Combate · rodada ' + C.rodada + ' · ' + vivos().length + ' inimigo(s)') + '<div class="combate' + (UIM.combate ? '' : ' fechado') + '"><div><h4>Inimigos</h4>' + C.foes.map((f, i) => {
       const fv = hudFoe(V, f, i), p = Math.max(0, fv.hp) / f.max;
       if (f.oculta && !fv.morto) return '<div class="crit oculta"><span>??? <span class="chip" title="Escondida nas sombras do teto: não pode ser alvejada até ser iluminada ou atacar">👁 Oculta</span></span><span class="num">CA ? · ?/?</span><div class="barra"><i style="width:0%"></i></div></div>';
       return '<div class="crit ' + (fv.morto || fv.fugiu || f.amigo ? 'morto' : '') + '"><span>' + esc(f.nome) + (f.alt === 'teto' && !fv.morto ? ' <span class="chip" title="No teto: golpes corpo a corpo não alcançam">🕷 No teto</span>' : '') + (f.caida > 0 && !fv.morto ? ' <span class="chip mal" title="Caída: ataques contra ela +2">🔻 Caída</span>' : '') + (f.arco ? ' <small title="empunha um arco">🏹</small>' : '') + (fv.dorme > 0 ? '<span class="chip mal" title="Dormindo ou atordoado: perde as rodadas">💤 Sono ' + fv.dorme + '</span>' : '') + '</span><span class="num">CA ' + f.ac + ' · ' + Math.max(0, fv.hp) + '/' + f.max + '</span><div class="barra"><i style="width:' + Math.round(p * 100) + '%;background:var(--rust)"></i></div></div>';
@@ -931,10 +936,10 @@ function vJogo() {
     h += '<div class="aviso">Companheiros: ' + S.pc.comp.map(c => esc(c.nome) + ' (CA ' + (c.ac || 10) + ' · ' + c.hp + '/' + c.max + ')' + (tochaAl(c) ? ' ◆ ' + (tipoAl(c) === 'lamp' ? 'lamparina ' : 'tocha ') + tochaAl(c) : '') + (c.fome > 0 ? ' faminto' : '')).join(', ') + '</div>';
   }
   const agora = performance.now(), pend = logPend(); clearTimeout(AMB.logTm); if (pend.length) AMB.logTm = setTimeout(render, Math.max(30, Math.min(...pend.map(l => l.t)) - agora + 10));
-  h += '<div class="log" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
+  h += secHd('log', '📜 Narrativa') + '<div class="log' + (UIM.log ? '' : ' fechado') + '" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
   if (S.fim && !pend.length) h += fimHTML();
   if (C && C.relogio && C.relogio.ini && !pend.length) { const el = (Date.now() - C.relogio.ini) / 1000; h += '<div class="relogio"><span>Dardo Dourado conjurado: aja antes que acabe o tempo</span><div class="rb"><i style="animation-duration:' + (C.relogio.ms / 1000) + 's;animation-delay:-' + el.toFixed(2) + 's"></i></div></div>'; }
-  h += '<div class="opcoes">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
+  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
   return h;
 }
 const regioesCruzadas = () => Math.max(1, Object.keys(S.visit || {}).filter(k => k.startsWith('r:')).length);
@@ -1137,7 +1142,7 @@ function vDiario() {
   return h + '</div>';
 }
 /* ---------- Regras: guia de TTRPG com índice ---------- */
-const VERSAO = '1.0.0';
+const VERSAO = '1.0.1';
 /* ajudantes de montagem: parágrafos curtos, listas e tabelas */
 const rP = t => '<p>' + t + '</p>';
 const rH = t => '<h4>' + t + '</h4>';
@@ -1145,7 +1150,8 @@ const rUL = a => '<ul class="rl">' + a.map(x => '<li>' + x + '</li>').join('') +
 const rGap = () => '<div class="gap" aria-hidden="true"></div>';
 const rT = (cab, linhas, nota) => '<div class="tabwrap"><table class="tab"><thead><tr>' + cab.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' +
   linhas.map(l => '<tr>' + l.map((c, i) => i === 0 ? '<th scope="row">' + c + '</th>' : '<td>' + c + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' + (nota ? '<p class="nota">' + nota + '</p>' : '');
-const rFrases = s => { const a = String(s).split(/(?<=[.!?])\s+/).filter(Boolean); return a.length > 1 ? '<ul class="rl rl-t">' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : esc(s); };
+const REGRAS_OMITIR = ['Pequeno e esperto.', 'Aço e coragem.', 'Passo leve e olho atento.', 'Livros e sussurros.', 'Armadura só se tiver Força para ela.', 'Fé em deuses sem nome.'];
+const rFrases = s => { const a = String(s).split(/(?<=[.!?])\s+/).filter(x => x && !REGRAS_OMITIR.includes(x)); return a.length > 1 ? '<ul class="rl rl-t">' + a.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : esc(a[0] || ''); };
 const rMods = m => { const k = Object.keys(m || {}); return k.length ? k.map(x => x + ' ' + (m[x] > 0 ? '+' : '−') + Math.abs(m[x])).join(', ') : 'nenhum'; };
 
 const REGRAS_CAPS = [
@@ -1174,7 +1180,7 @@ const REGRAS_CAPS = [
     rUL(['Atributos: <b>3d6 em ordem</b> (FOR, DES, CON, INT, SAB, CAR), com até 3 rolagens extras.', 'Escolha uma <b>ancestralidade</b> (ajusta atributos e dá traços) e uma <b>classe</b> (dado de vida e habilidades).', 'A morte é permanente; o progresso é salvo no navegador.']) +
     rGap() +
     rH('Ancestralidade') +
-    rT(['Ancestralidade', 'Atributos', 'Traços'], Object.values(ANCESTRALIDADES).map(a => [esc(a.nome), rMods(a.mods), rFrases(a.desc)])) +
+    rT(['Ancestralidade', 'Atributos', 'Traços'], Object.values(ANCESTRALIDADES).map(a => [esc(a.nome), rMods(a.mods), a.regra ? '<ul class="rl rl-t"><li>' + a.regra + '</li></ul>' : rFrases(a.desc)])) +
     rGap() +
     rH('Classes') +
     rT(['Classe', 'Dado de vida', 'Habilidades'], Object.values(CLASSES).map(c => [esc(c.nome), 'd' + c.hd, rFrases(c.desc)])) +
@@ -1217,7 +1223,7 @@ const REGRAS_CAPS = [
     rH('Ações') +
     rT(['Ação', 'O que faz'], [['Atacar', 'd20 + bônus contra a CA do alvo.'], ['Defender-se', '+2 de CA até o fim da próxima fase dos inimigos; pode virar aparar, bloquear ou esquivar com contra-ataque.'], ['Magias, itens e habilidades', 'cura, luz, feitiços, poções e habilidades de classe.'], ['Parlamentar', 'só com criaturas que entendem palavras; pode virar pedágio.'], ['Fugir', 'DES CD 10 + inimigos vivos; veja Fuga.'], ['Luz', 'acender, largar ou pegar luz do chão (veja Exploração).']]) +
     rH('Defender-se em detalhe') +
-    rUL(['Se o golpe cair dentro da margem do bônus, ele só erra por causa da defesa: você <b>apara</b> na lâmina ou <b>bloqueia</b> no escudo e contra-ataca (FOR), ou <b>esquiva</b> e crava uma punhalada (DES, +1d6). Vale o atributo maior.', 'Sem arma corpo a corpo nem escudo, só dá para esquivar.', 'Se a CA não bastar, uma <b>salvaguarda de esquiva</b> (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.', '<b>Crítico natural</b> sempre acerta, ignora a CA e não pode ser esquivado.', 'O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).', '<b>Ataque furtivo</b> (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.']) +
+    rUL(['Se o golpe cair dentro da margem do bônus, ele só erra por causa da defesa: você <b>apara</b> na lâmina ou <b>bloqueia</b> no escudo e contra-ataca (FOR), ou <b>esquiva</b> e crava uma punhalada (DES, +1d6). Vale o atributo maior.', 'Sem arma corpo a corpo nem escudo, só dá para esquivar.', 'Se a CA não bastar, uma <b>salvaguarda de esquiva</b> (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.', '<b>Crítico natural</b> sempre acerta, ignora a CA e não pode ser esquivado.', '<b>Destino humano</b> também vale aqui: se um golpe fosse acertar você (menos crítico), o inimigo repete o d20 e vale o menor; se ele acertar mesmo assim, esse dano não devolve o Destino.', 'O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).', '<b>Ataque furtivo</b> (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.']) +
     rH('Morte') +
     rP('Com 0 PV, role <span class="code">d20 + CON</span> contra CD 11 (+2 por cicatriz).') +
     rT(['Resultado', 'Efeito'], [['Passou', 'fica com 1 PV, ganha uma cicatriz e perde 1 PV máximo'], ['Falhou', 'morre, sem retorno']]) +
@@ -1301,6 +1307,8 @@ const REGRAS_CAPS = [
     rH('Teclado') +
     rP('O jogo todo funciona sem mouse.') +
     rT(['Tecla', 'Ação'], [['↑ ↓ ← →', 'movem o foco para o vizinho mais próximo; nas abas, ← → trocam de aba e ↑ na primeira linha volta às abas'], ['Enter', 'confirma (num único caminho, como "Continuar", segue direto)'], ['1 a 9', 'escolhem a opção de mesmo número'], ['A S I M D R', 'abas: Aventura, Ficha, Mochila, Mapa, Diário, Regras'], ['T', 'troca o tema'], ['Espaço, Enter ou clique', 'no tema Ambiente, pulam a espera das animações']]) +
+    rH('No celular') +
+    rUL(['O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em <b>mais</b> para ver nível, XP, ouro, rações e o seletor de tema.', 'Na aba Aventura, <b>Combate</b>, <b>Narrativa</b> e <b>Comandos</b> são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.', 'Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.', 'O botão de tela cheia fica ao lado do título.']) +
     rH('Temas') +
     rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, verde e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
     rH('Tema Ambiente') +
@@ -1363,7 +1371,7 @@ document.addEventListener('click', e => { if (S && e.target && e.target.closest 
 document.addEventListener('keydown', e => { if (!S || e.ctrlKey || e.metaKey || e.altKey || !logPendente()) return; const tg = e.target, tag = tg && tg.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; if (/^[1-9]$/.test(e.key) || e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); logPular(); } }, true);
 document.addEventListener('click', e => {
   if (e.target.closest('[data-fs]')) return alternarFS();
-  const t = e.target.closest('[data-aba],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
+  const t = e.target.closest('[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
   if (!t) return;
   if (CRIA) {
     if (t.dataset.anc) { CRIA.anc = t.dataset.anc; renderCriacao(); }
@@ -1371,6 +1379,8 @@ document.addEventListener('click', e => {
     return;
   }
   if (!S) return;
+  if (t.dataset.sec) { const k = t.dataset.sec; UIM[k] = !UIM[k]; if (!UIM.log && !UIM.cmd && !UIM.combate) UIM.cmd = true; uimSalvar(); return render(); }
+  if (t.dataset.topo) { UIM.topo = !UIM.topo; uimSalvar(); return render(); }
   if (t.dataset.aba) { ABA = t.dataset.aba; AVISO = ''; return render(); }
   if (t.dataset.op !== undefined) { const o = OPTS[+t.dataset.op]; if (o) { try { o.f(); } catch (err) { console.error(err); say('Algo deu errado: ' + esc(err.message), 'bad'); render(); } if (S && S.pc && !C) gravar(); } return; }
   if (t.dataset.eq) { AVISO = equipar(t.dataset.eq); say(AVISO); return render(); }

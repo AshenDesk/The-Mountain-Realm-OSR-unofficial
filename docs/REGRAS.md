@@ -1,6 +1,6 @@
 # Regras do Mountain Realm RPG
 
-> Versão 1.0.0 · gerado de `src/ui.js` por `tools/regras_md.js`. É o mesmo guia da aba **Regras** dentro do jogo.
+> Versão 1.0.1 · gerado de `src/ui.js` por `tools/regras_md.js`. É o mesmo guia da aba **Regras** dentro do jogo.
 
 ## Índice
 
@@ -87,11 +87,11 @@ Falar com desconhecidos rola `2d6 + Carisma`.
 
 | Ancestralidade | Atributos | Traços |
 | --- | --- | --- |
-| Humano | nenhum | Teimoso. Destino: repete uma rolagem de d20 que falhou e fica com o valor mais alto. Volta a cada descanso e sempre que você sofre dano. |
+| Humano | nenhum | **Destino** (uma só habilidade): repete uma rolagem de d20 que falhou e fica com o resultado mais favorável. Vale em **testes e salvaguardas** (inclusive o teste de morte), em **ataques** (corpo a corpo, furtivos, disparos e arremessos) e na **defesa**: se um golpe inimigo fosse acertar você, o inimigo repete o d20 e vale o menor. Volta a cada descanso e sempre que você sofre dano. |
 | Elfo do Gelo | DES +1, CON −1 | Imune ao frio dos Ermos e ao sono. Cura do Gelo (passiva): recupera 1d6 PV sozinho uma vez por dia, mesmo sem descansar. Enxerga bem nas sombras (+1 em percepção): a penumbra não o atrapalha, mas no escuro total sofre como os outros. Pode assinar a Aliança de Tribal Alliance. |
 | Anão do Norte | CON +1, CAR −1 | Visão de pedra: as tochas duram 50% a mais. +2 contra veneno. Pode assinar a Aliança de Tribal Alliance. |
 | Povo-Sapo | SAB +1, FOR −1 | Resiste a veneno e esporos (+4). Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Se sente em casa em pântanos e águas. Pode assinar a Aliança de Tribal Alliance. |
-| Goblin-kin | DES +1, FOR −1 | Pequeno e esperto. +2 para achar e desarmar armadilhas. Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Goblins hostis pensam duas vezes. |
+| Goblin-kin | DES +1, FOR −1 | +2 para achar e desarmar armadilhas. Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Goblins hostis pensam duas vezes. |
 
 <br>
 
@@ -99,10 +99,10 @@ Falar com desconhecidos rola `2d6 + Carisma`.
 
 | Classe | Dado de vida | Habilidades |
 | --- | --- | --- |
-| Portador de Lâmina | d8 | Aço e coragem. Segundo Fôlego (cura 1d8+nível) volta a cada abate e a cada descanso. |
-| Andarilho | d6 | Passo leve e olho atento. Ataque furtivo (+1d6 por 2 níveis, arredonda para cima) e +2 em armadilhas, furtividade e arrombamento. Começa com duas gazuas. |
-| Mago Solitário | d4 | Livros e sussurros. Conjura magias com espaços (2 no começo; cada magia nova aprendida libera mais 1). Armadura só se tiver Força para ela. |
-| Sacerdote das Cinzas | d6 | Fé em deuses sem nome. Magias divinas (1 espaço no começo; cada magia nova aprendida libera mais 1) e Expulsar Mortos uma vez por descanso. |
+| Portador de Lâmina | d8 | Segundo Fôlego (cura 1d8+nível) volta a cada abate e a cada descanso. |
+| Andarilho | d6 | Ataque furtivo (+1d6 por 2 níveis, arredonda para cima) e +2 em armadilhas, furtividade e arrombamento. Começa com duas gazuas. |
+| Mago Solitário | d4 | Conjura magias com espaços (2 no começo; cada magia nova aprendida libera mais 1). |
+| Sacerdote das Cinzas | d6 | Magias divinas (1 espaço no começo; cada magia nova aprendida libera mais 1) e Expulsar Mortos uma vez por descanso. |
 
 <br>
 
@@ -235,6 +235,7 @@ Ao fim do combate, com luz no grupo ou no lugar (ou tocha ainda acesa no chão),
 - Sem arma corpo a corpo nem escudo, só dá para esquivar.
 - Se a CA não bastar, uma **salvaguarda de esquiva** (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.
 - **Crítico natural** sempre acerta, ignora a CA e não pode ser esquivado.
+- **Destino humano** também vale aqui: se um golpe fosse acertar você (menos crítico), o inimigo repete o d20 e vale o menor; se ele acertar mesmo assim, esse dano não devolve o Destino.
 - O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).
 - **Ataque furtivo** (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.
 
@@ -499,6 +500,13 @@ O jogo todo funciona sem mouse.
 | T | troca o tema |
 | Espaço, Enter ou clique | no tema Ambiente, pulam a espera das animações |
 
+#### No celular
+
+- O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em **mais** para ver nível, XP, ouro, rações e o seletor de tema.
+- Na aba Aventura, **Combate**, **Narrativa** e **Comandos** são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.
+- Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.
+- O botão de tela cheia fica ao lado do título.
+
 #### Temas
 
 | Tema | Estilo |
@@ -527,7 +535,7 @@ O jogo todo funciona sem mouse.
 
 #### Versão
 
-Mountain Realm RPG **v1.0.0**: uma quest (a travessia de Mountain Realm), em português do Brasil.
+Mountain Realm RPG **v1.0.1**: uma quest (a travessia de Mountain Realm), em português do Brasil.
 
 - Código sob licença **MIT**.
 - Publicado por **AshenDesk**; código do jogo por **Bandeirinha**.

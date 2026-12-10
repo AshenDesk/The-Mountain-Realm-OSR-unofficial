@@ -382,6 +382,26 @@ function textoMag(m) {
 }
 
 /* ---------- testes e salvaguardas ---------- */
+/* Destino humano: uma habilidade só. Repete uma rolagem de d20 que falhou e fica com o valor mais favorável.
+   Vale em testes, salvaguardas, ataques (inclusive furtivos e arremessos) e na defesa (golpe que acertaria você).
+   Volta a cada descanso e sempre que você sofre dano. */
+const destinoLivre = () => { const pc = S.pc; return !!pc && pc.anc === 'humano' && pc.usado && !pc.usado.destino; };
+const destinoUsar = () => { if (!destinoLivre()) return false; S.pc.usado.destino = true; return true; };
+/* ataque que erra: repete o d20 e fica com o maior (b = bônus total, ac = CA do alvo) */
+function destinoAtaque(r, b, ac, auto) {
+  if (auto || r === 20 || (r > 1 && r + b >= ac) || !destinoUsar()) return r;
+  const r2 = d(20), nr = Math.max(r, r2);
+  dado('✦ <b>Destino humano</b>: o ataque falhou, repete o d20 (' + r + ' e ' + r2 + ' → ' + nr + ')');
+  return nr;
+}
+/* golpe inimigo que acertaria você: o inimigo repete o d20 e vale o menor */
+function destinoDefesa(r, t, ac, atk, bonus) {
+  if (r === 20 || !(r > 1 && t >= ac) || !destinoUsar()) return r;
+  const r2 = d(20), nr = Math.min(r, r2);
+  if (nr === 20 || (nr > 1 && nr + (t - r) >= ac)) S.pc.usado.semVolta = true;   // o golpe acertou mesmo assim: esse dano não devolve o Destino
+  dado('✦ <b>Destino humano</b>: o golpe ia acertar, o inimigo repete o d20 (' + r + ' e ' + r2 + ' → vale ' + nr + ')');
+  return nr;
+}
 function teste(atr, dc, extra = 0, label = '', tag = '', opt = {}) {
   const pc = S.pc;
   let b = mod(pc.atr[atr]) + extra;
@@ -400,8 +420,8 @@ function teste(atr, dc, extra = 0, label = '', tag = '', opt = {}) {
   if (pen) dado('<small>' + pen + ' em ' + (tag === 'armadilha' ? 'desarmar' : 'percepção') + '.</small>');
   if ((tag === 'percepcao' || tag === 'armadilha') && escuro()) { const r2 = d(20); dado('No escuro, perceber e desarmar têm desvantagem: d20[' + r + ',' + r2 + '→' + Math.min(r, r2) + ']'); r = Math.min(r, r2); }
   if (['furtivo', 'gazua', 'forcar', 'exame'].includes(tag) && escuro() && !opt.semEscuro) { const r2 = d(20); dado('No escuro, ' + (tag === 'furtivo' ? 'furtividade e fuga' : 'fechaduras, portas e baús') + ' têm desvantagem: d20[' + r + ',' + r2 + '→' + Math.min(r, r2) + ']'); r = Math.min(r, r2); }
-  if (r + b < dc && pc.anc === 'humano' && !pc.usado.destino && !opt.semDestino) {
-    pc.usado.destino = true; usouDestino = true;
+  if (r + b < dc && !opt.semDestino && destinoUsar()) {
+    usouDestino = true;
     const r2 = d(20); dado('Destino humano: repete a rolagem e fica com o maior (' + r + ' e ' + r2 + ' → ' + Math.max(r, r2) + ')'); r = Math.max(r, r2);
   }
   const total = r + b, ok = total >= dc;
@@ -498,7 +518,7 @@ function sofrer(n, causa) {
   const pc = S.pc;
   if (S.fim) return;
   n = Math.max(0, n);
-  if (n) { fx('dano'); if (pc.anc === 'humano' && pc.usado && pc.usado.destino) { pc.usado.destino = false; say('<small>O sofrimento acende a teimosia humana: o <b>Destino</b> está disponível de novo.</small>', 'good'); } }
+  if (n) { fx('dano'); if (pc.usado && pc.usado.semVolta) { delete pc.usado.semVolta; } else if (pc.anc === 'humano' && pc.usado && pc.usado.destino) { pc.usado.destino = false; say('<small>O sofrimento acende a teimosia humana: o <b>Destino</b> está disponível de novo.</small>', 'good'); } }
   pc.hp -= n;
   if (n) say('Você sofre <b>' + n + '</b> de dano' + (causa ? ' (' + esc(causa) + ')' : '') + '.', 'bad');
   if (pc.hp <= 0) aoZerar(causa);
@@ -506,7 +526,9 @@ function sofrer(n, causa) {
 function aoZerar(causa) {
   const pc = S.pc;
   const dc = 11 + pc.cicatrizes * 2;
-  const r = d(20) + mod(pc.atr.CON);
+  let r0 = d(20), tot0 = r0 + mod(pc.atr.CON);
+  if (tot0 < dc && destinoUsar()) { const r2 = d(20); dado('✦ <b>Destino humano</b>: repete o teste de morte (' + r0 + ' e ' + r2 + ' → ' + Math.max(r0, r2) + ')'); r0 = Math.max(r0, r2); }
+  const r = r0 + mod(pc.atr.CON);
   dado('<b>À beira da morte</b> d20+CON = ' + r + ' vs CD ' + dc + ' → ' + (r >= dc ? '<span class="ok">resiste</span>' : '<span class="no">cai</span>'));
   if (r >= dc) {
     pc.hp = 1; pc.cicatrizes++; pc.maxhp = Math.max(1, pc.maxhp - 1);
@@ -699,7 +721,10 @@ function queimarLuz() {
 function testeDesv(atrs, dc, label, desv = true) {
   const pc = S.pc;
   const atr = atrs.reduce((a, b) => (mod(pc.atr[b]) > mod(pc.atr[a]) ? b : a));
-  const b = mod(pc.atr[atr]), r1 = d(20), r2 = desv ? d(20) : r1, r = Math.min(r1, r2), total = r + b, ok = total >= dc;
+  const b = mod(pc.atr[atr]), r1 = d(20), r2 = desv ? d(20) : r1;
+  let r = Math.min(r1, r2);
+  if (r + b < dc && destinoUsar()) { const n1 = d(20), n2 = desv ? d(20) : n1, nr = Math.min(n1, n2); dado('✦ <b>Destino humano</b>: repete a rolagem (' + r + ' e ' + nr + ' → ' + Math.max(r, nr) + ')'); r = Math.max(r, nr); }
+  const total = r + b, ok = total >= dc;
   dado('<b>' + esc(label) + '</b> (' + atr + (desv ? ', desvantagem' : '') + ') d20[' + (desv ? r1 + ',' + r2 + '→' + r : r) + ']' + sgn(b) + ' = ' + total + ' vs CD ' + dc + ' → ' + (ok ? '<span class="ok">sucesso</span>' : '<span class="no">falha</span>'));
   return { ok, nat: r };
 }

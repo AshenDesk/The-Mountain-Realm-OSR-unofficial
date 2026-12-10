@@ -6,18 +6,18 @@
 
 **Um RPG solo de inspiração OSR, num único arquivo HTML. Cada disco é uma região, cada faixa é um lugar.**
 
-[![Jogar agora](https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-no%20navegador-d9a441?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/)
+[![Jogar agora](https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-no%20navegador-d9a441?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/)
 [![Regras](https://img.shields.io/badge/%F0%9F%93%96%20REGRAS-guia%20completo-6fb3d9?style=for-the-badge&labelColor=0b0f1d)](docs/REGRAS.md)
 [![Console](https://img.shields.io/badge/%F0%9F%9B%A0%20CONSOLE-builds%20de%20teste-a78bfa?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html)
 
-`v1.0.0` · uma única quest · português do Brasil · licença do código **MIT**<br>
+`v1.0.1` · uma única quest · português do Brasil · licença do código **MIT**<br>
 🇧🇷 Português · 🇬🇧 [English (em breve)](docs/README.en.md)
 
 <img src="assets/divisor.svg" alt="" width="100%">
 
 </div>
 
-> **Jogar:** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/>
+> **Jogar:** <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/>
 > Publisher: **AshenDesk** · Código do jogo: **Bandeirinha** · Licença do código: **MIT**
 
 RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspirado na série de discos *Mountain Realm*. Cada disco é uma região, cada faixa é um lugar. Você cria um personagem, atravessa oito regiões, desce ao **Chamado Profundo** (uma mega masmorra gerada ao acaso) e leva a **Coroa do Príncipe** de volta ao Reino Caído.
@@ -36,7 +36,7 @@ RPG de mesa **solo** para jogar no navegador, em um único arquivo HTML, inspira
 <img src="assets/divisor.svg" alt="" width="100%">
 
 ## Como jogar
-1. Abra <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/> em qualquer navegador moderno.
+1. Abra <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/> em qualquer navegador moderno.
 2. Crie um personagem (ancestralidade, classe e atributos) e escolha um tema visual.
 3. Explore, acenda a luz certa na hora certa e cuide dos aliados.
 
@@ -56,6 +56,7 @@ d20 + modificador contra uma CD, ataques contra a CA, luz que se gasta em tempo 
 | **Combate** | iniciativa, moral, estados (veneno, doença, teia, engolfamento...), fuga e negociação |
 | **Temas** | 7 temas visuais, incluindo o dinâmico **Ambiente** (céu, clima e luz em tempo real) |
 | **Acessibilidade** | jogável só com teclado; respeita "reduzir movimento" do sistema |
+| **Celular** | layout adaptado a telas pequenas (testado em 360×640 e 320×480): cabeçalho compacto, seções Combate, Narrativa e Comandos recolhíveis, modo paisagem em duas colunas |
 
 ## Regras
 Versão em texto do guia da aba **Regras** do jogo. Cada capítulo abre e fecha; o arquivo completo está em [`docs/REGRAS.md`](docs/REGRAS.md).
@@ -138,11 +139,11 @@ Falar com desconhecidos rola `2d6 + Carisma`.
 
 | Ancestralidade | Atributos | Traços |
 | --- | --- | --- |
-| Humano | nenhum | Teimoso. Destino: repete uma rolagem de d20 que falhou e fica com o valor mais alto. Volta a cada descanso e sempre que você sofre dano. |
+| Humano | nenhum | **Destino** (uma só habilidade): repete uma rolagem de d20 que falhou e fica com o resultado mais favorável. Vale em **testes e salvaguardas** (inclusive o teste de morte), em **ataques** (corpo a corpo, furtivos, disparos e arremessos) e na **defesa**: se um golpe inimigo fosse acertar você, o inimigo repete o d20 e vale o menor. Volta a cada descanso e sempre que você sofre dano. |
 | Elfo do Gelo | DES +1, CON −1 | Imune ao frio dos Ermos e ao sono. Cura do Gelo (passiva): recupera 1d6 PV sozinho uma vez por dia, mesmo sem descansar. Enxerga bem nas sombras (+1 em percepção): a penumbra não o atrapalha, mas no escuro total sofre como os outros. Pode assinar a Aliança de Tribal Alliance. |
 | Anão do Norte | CON +1, CAR −1 | Visão de pedra: as tochas duram 50% a mais. +2 contra veneno. Pode assinar a Aliança de Tribal Alliance. |
 | Povo-Sapo | SAB +1, FOR −1 | Resiste a veneno e esporos (+4). Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Se sente em casa em pântanos e águas. Pode assinar a Aliança de Tribal Alliance. |
-| Goblin-kin | DES +1, FOR −1 | Pequeno e esperto. +2 para achar e desarmar armadilhas. Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Goblins hostis pensam duas vezes. |
+| Goblin-kin | DES +1, FOR −1 | +2 para achar e desarmar armadilhas. Enxerga bem nas sombras: a penumbra não o atrapalha, mas no escuro total sofre como os outros. Goblins hostis pensam duas vezes. |
 
 <br>
 
@@ -150,10 +151,10 @@ Falar com desconhecidos rola `2d6 + Carisma`.
 
 | Classe | Dado de vida | Habilidades |
 | --- | --- | --- |
-| Portador de Lâmina | d8 | Aço e coragem. Segundo Fôlego (cura 1d8+nível) volta a cada abate e a cada descanso. |
-| Andarilho | d6 | Passo leve e olho atento. Ataque furtivo (+1d6 por 2 níveis, arredonda para cima) e +2 em armadilhas, furtividade e arrombamento. Começa com duas gazuas. |
-| Mago Solitário | d4 | Livros e sussurros. Conjura magias com espaços (2 no começo; cada magia nova aprendida libera mais 1). Armadura só se tiver Força para ela. |
-| Sacerdote das Cinzas | d6 | Fé em deuses sem nome. Magias divinas (1 espaço no começo; cada magia nova aprendida libera mais 1) e Expulsar Mortos uma vez por descanso. |
+| Portador de Lâmina | d8 | Segundo Fôlego (cura 1d8+nível) volta a cada abate e a cada descanso. |
+| Andarilho | d6 | Ataque furtivo (+1d6 por 2 níveis, arredonda para cima) e +2 em armadilhas, furtividade e arrombamento. Começa com duas gazuas. |
+| Mago Solitário | d4 | Conjura magias com espaços (2 no começo; cada magia nova aprendida libera mais 1). |
+| Sacerdote das Cinzas | d6 | Magias divinas (1 espaço no começo; cada magia nova aprendida libera mais 1) e Expulsar Mortos uma vez por descanso. |
 
 <br>
 
@@ -288,6 +289,7 @@ Ao fim do combate, com luz no grupo ou no lugar (ou tocha ainda acesa no chão),
 - Sem arma corpo a corpo nem escudo, só dá para esquivar.
 - Se a CA não bastar, uma **salvaguarda de esquiva** (CD 11 a 18, conforme a folga) pode evitar o dano; usa sempre DES.
 - **Crítico natural** sempre acerta, ignora a CA e não pode ser esquivado.
+- **Destino humano** também vale aqui: se um golpe fosse acertar você (menos crítico), o inimigo repete o d20 e vale o menor; se ele acertar mesmo assim, esse dano não devolve o Destino.
 - O contra-ataque acerta sozinho e é sempre crítico (dano dos dados dobrado).
 - **Ataque furtivo** (Andarilho): uma vez por combate; também vale contra alvo dormindo e na rodada de surpresa.
 
@@ -557,6 +559,13 @@ O jogo todo funciona sem mouse.
 | T | troca o tema |
 | Espaço, Enter ou clique | no tema Ambiente, pulam a espera das animações |
 
+#### No celular
+
+- O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em **mais** para ver nível, XP, ouro, rações e o seletor de tema.
+- Na aba Aventura, **Combate**, **Narrativa** e **Comandos** são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.
+- Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.
+- O botão de tela cheia fica ao lado do título.
+
 #### Temas
 
 | Tema | Estilo |
@@ -586,7 +595,7 @@ O jogo todo funciona sem mouse.
 
 #### Versão
 
-Mountain Realm RPG **v1.0.0**: uma quest (a travessia de Mountain Realm), em português do Brasil.
+Mountain Realm RPG **v1.0.1**: uma quest (a travessia de Mountain Realm), em português do Brasil.
 
 - Código sob licença **MIT**.
 - Publicado por **AshenDesk**; código do jogo por **Bandeirinha**.
@@ -605,7 +614,7 @@ As regras citam Dungeons & Dragons e Shadowdark RPG apenas como inspiração. De
 
 ## Console do Mountain Realm
 O arquivo [`console.html`](console.html) (o guia "Console do Mountain Realm") é uma **página-guia de ferramentas** para testar e explorar o jogo. Ela traz uma biblioteca (`MR`) que você cola no console do navegador, um **montador de comandos** e a lista de todos os atalhos.
-Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/console.html>
+Abra pela web: <https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial-/console.html>
 
 > ⚠️ **Aviso de spoilers:** o guia cita chefes, finais e mecânicas do Chamado Profundo. Quem quer jogar às cegas deve evitá-lo.
 

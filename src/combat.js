@@ -348,7 +348,7 @@ const cdEscape = a => { const W = teiaDe(a); return 12 - (W && W.max ? W.max - W
 const laminaEmMao = () => { const w = armaDe('main'); return !!(w && !w.dist && !['impacto', 'cajado'].includes(ARMA_CLS[S.pc.eq.arma])); };
 /* cortar: ataque contra CA 10 e o dano da arma tira PV da teia (5 PV); ela só cede quando os PV acabam */
 function cortarTeia(a, nomeAl) {
-  const pc = S.pc, W = teiaDe(a), b = bonusAtk(false, 'main'), r = d(20), t = r + b, hit = r === 20 || (r > 1 && t >= 10);
+  const pc = S.pc, W = teiaDe(a), b = bonusAtk(false, 'main'), r = destinoAtaque(d(20), b, 10, false), t = r + b, hit = r === 20 || (r > 1 && t >= 10);
   dado('Cortar a teia d20[' + r + ']' + sgn(b) + ' = ' + t + ' vs CA 10 → ' + (hit ? '<span class="ok">corta</span>' : '<span class="no">erra</span>'));
   if (!hit) { say('A lâmina escorrega nos fios.', 'bad'); return; }
   const dm = danoArma([], false, 'main').total; W.pv -= dm;
@@ -520,9 +520,11 @@ function atacarFoe(f, forcaAuto, mao, ex) {
   const b = bonusAtk(dist, mao) + (ex && ex.des && !dist ? mod(pc.atr.DES) - mod(pc.atr.FOR) : 0) + (C.surp === 'pc' && C.rodada === 1 ? 2 : 0) + (f.dorme > 0 ? 4 : 0) + (f.caida > 0 ? 2 : 0) + (typeof estudado === 'function' && estudado(f.id) ? 1 : 0);
   const auto = !!(ex && ex.contra);   // contra-ataque depois de aparar, bloquear ou esquivar: acerta sempre e é crítico automático (sem rolagem)
   const cego_ = !auto && (escuro() || !!C.engol || !!C.teiaPc);
-  const r1 = auto ? 0 : d(20), r2 = cego_ ? d(20) : r1, r = Math.min(r1, r2), t = r + b;
+  const r1 = auto ? 0 : d(20), r2 = cego_ ? d(20) : r1;
+  let r = Math.min(r1, r2);
   if (cego_) say('<small>' + (C.engol ? 'Restrito dentro do cubo' : C.teiaPc ? 'Preso na teia' : 'No escuro, você ataca às cegas') + ' (desvantagem): d20[' + r1 + ',' + r2 + '].</small>', 'bad');
-  const crit = auto || r === 20, falha = !auto && r === 1;
+  r = destinoAtaque(r, b, f.ac, auto);
+  const t = r + b, crit = auto || r === 20, falha = !auto && r === 1;
   let hit = auto || forcaAuto || crit || (!falha && t >= f.ac);
   C.pcErros = hit ? 0 : (C.pcErros || 0) + 1;   // sequência de erros: o Curandeiro abençoa quem erra muito
   if (hit && dist && !auto && f.id === 'deus_caido' && faseDeus(f) >= 2 && d(6) <= (f.conj ? 4 : 3)) { hit = false; say('<small>A luz do disparo é <b>engolida pela singularidade</b> do Fragmento: a flecha se curva e some.</small>', 'bad'); }
@@ -559,7 +561,7 @@ function arremessarLanca(alvo, furtivo) {
   const pc = S.pc, eqOld = pc.eq.arma, duasOld = pc.eq.duasMaos;
   if (eqOld !== 'lanca') { pc.eq.arma = 'lanca'; pc.eq.duasMaos = false; }   // saca a lança da mochila só para o arremesso
   const b = bonusAtk(false, 'main') + (furtivo ? 4 : 0) + (alvo.dorme > 0 ? 4 : 0);
-  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = Math.min(r1, r2), t = r + b, crit = r === 20;
+  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = destinoAtaque(Math.min(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say(furtivo ? 'Você ergue a lança e a arremessa de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.' : 'Você <b>arremessa a lança</b> em <b>' + esc(alvo.nome) + '</b>.');
   dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + ' d20[' + (cego ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
@@ -593,7 +595,7 @@ function disparoAbertura() {
   if (!alvo) return null;
   if (C.o && C.o.abertura === 'lanca') return arremessarLanca(alvo, true);
   const b = bonusAtk(true, 'main') + 4;
-  const r = escuro() ? Math.min(d(20), d(20)) : d(20), t = r + b, crit = r === 20;
+  const r = destinoAtaque(escuro() ? Math.min(d(20), d(20)) : d(20), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say('Você mira de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.');
   dado('Disparo furtivo d20[' + r + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
@@ -821,6 +823,7 @@ function turnoInimigos(cont) {
       }
       let r = d(20); if (f.vant || presaAl) { const r2 = d(20); dado(esc(f.nome) + ' ataca com vantagem' + (presaAl && !f.vant ? ' (presa na teia)' : '') + ': d20[' + r + ',' + r2 + ']'); r = Math.max(r, r2); }
       if (coup) { r = 20; say('<small><b>Golpe de misericórdia:</b> preso e paralisado, você não se defende. Acerto automático, crítico.</small>', 'bad'); }
+      if (al.pc && !coup) r = destinoDefesa(r, r + f.atk + bEsc, alvoAC);
       const t = r + f.atk + bEsc;
       const hit = r === 20 || (r > 1 && t >= alvoAC);
       const defende = al.pc && pc.b.defender > 0;
@@ -836,7 +839,7 @@ function turnoInimigos(cont) {
         continue;
       }
       if (hit && defende && r !== 20) {   // se a defesa não bastou: salvaguarda de esquiva, sempre com o modificador de DES. Crítico natural ignora a CA e também a esquiva
-        const cd = Math.min(18, 10 + Math.max(1, t - alvoAC)), s = teste('DES', cd, 0, 'Salvaguarda de esquivar do golpe', 'salva', { semDestino: true });   // o Destino humano fica guardado para outras rolagens
+        const cd = Math.min(18, 10 + Math.max(1, t - alvoAC)), s = teste('DES', cd, 0, 'Salvaguarda de esquivar do golpe', 'salva');
         if (s.ok) { say('Sua defesa não bastou, mas você <b>se joga de lado</b> e o golpe passa de raspão.', 'good'); fx('clash', { leve: true, baixo: true, xr: .5, faisca: RFX() < .3 }); continue; }
       }
       if (!hit) { fxErroInimigo(f, al, defende && al.pc ? true : (!al.pc && RFX() < .35)); continue; }   // golpe no ar; a defesa que funcionou às vezes solta faíscas
