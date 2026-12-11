@@ -670,13 +670,32 @@ function cenaHaven(t) {
   if (pc.b.ferrugem) { const cp = t.loja === 'anoes' ? 5 : 10; o.splice(o.length - 1, 0, B('Consertar a arma enferrujada <small>' + cp + ' po · ' + (t.loja === 'anoes' ? 'os anões' : 'um ferreiro local') + ' devolvem o gume</small>', () => { if (pc.po >= cp) { pc.po -= cp; pc.b.ferrugem = 0; say('A ferrugem sai a golpes de lima e óleo. <b>A lâmina volta ao gume.</b>', 'good'); } else say('Você não tem ' + cp + ' po.', 'bad'); cenaHaven(t); })); }
   opts(o);
 }
+/* Quantidade de compra/venda: ao escolher o item, a tela pergunta quantas unidades (botões −/+, ↑↓ no teclado ou número digitado). */
+let QTD = null;
+const contaTudo = id => id === 'racao' ? S.pc.racoes : id === 'tocha' ? S.pc.tochas : id === 'oleo' ? (S.pc.oleo || 0) : contaItem(id);
+const qtdClamp = n => { n = Math.floor(+n); if (!(n >= 1)) n = 1; return Math.min(n, QTD ? QTD.max : 1); };
+function qtdSet(n) { if (!QTD) return; QTD.val = qtdClamp(n); QTD.tot = QTD.val * QTD.preco; }
+function qtdOk() { if (!QTD) return; const q = QTD, n = q.val; QTD = null; q.conf(n); }
+function qtdCancela() { if (!QTD) return; const q = QTD; QTD = null; q.voltar(); }
+function pedirQtd(q) {
+  QTD = Object.assign({ val: 1, tot: q.preco }, q);
+  opts([B('Confirmar', qtdOk, 'atk'), B('Cancelar', qtdCancela)]);
+}
 function loja(ids, voltar) {
   const pc = S.pc, o = [];
+  QTD = null;
   for (const id of ids) {
-    const it = ITENS[id];
-    o.push(B('Comprar <b>' + it.nome + '</b> <small>' + it.val + ' po' + (statsItem(it) ? ' · ' + statsItem(it) : '') + (it.desc ? ' · ' + it.desc : '') + (['armadura', 'escudo'].includes(it.tipo) ? ' · ' + requisitoTxt(id) : '') + '</small>', () => {
-      if (pc.po < it.val) say('Moedas insuficientes.', 'bad'); else { pc.po -= it.val; darItem(id); }
+    const it = ITENS[id], max = Math.min(99, Math.floor(pc.po / Math.max(1, it.val)));
+    const compra = n => {
+      const tot = it.val * n;
+      if (pc.po < tot) say('Moedas insuficientes: ' + n + '× ' + it.nome + ' custa ' + tot + ' po.', 'bad');
+      else { pc.po -= tot; for (let i = 0; i < n; i++) darItem(id, i > 0); if (n > 1) say('Comprado: <b>' + n + '× ' + esc(it.nome) + '</b> por ' + tot + ' po.', 'good'); }
       loja(ids, voltar);
+    };
+    o.push(B('Comprar <b>' + it.nome + '</b> <small>' + it.val + ' po' + (statsItem(it) ? ' · ' + statsItem(it) : '') + (it.desc ? ' · ' + it.desc : '') + (['armadura', 'escudo'].includes(it.tipo) ? ' · ' + requisitoTxt(id) : '') + '</small>', () => {
+      if (max < 1) { say('Moedas insuficientes: ' + it.nome + ' custa ' + it.val + ' po.', 'bad'); return loja(ids, voltar); }
+      if (max === 1) return compra(1);
+      pedirQtd({ verbo: 'Comprar', nome: it.nome, preco: it.val, max, tem: contaTudo(id), conf: compra, voltar: () => loja(ids, voltar) });
     }));
   }
   o.push(B('Vender itens', () => vender(ids, voltar)));
@@ -684,13 +703,19 @@ function loja(ids, voltar) {
   opts(o);
 }
 function vender(ids, voltar) {
-  const pc = S.pc, o = [], vistos = {};
-  for (const id of pc.inv) {
-    const it = ITENS[id];
-    if (!it.val || ['chave', 'quest', 'tesouro'].includes(it.tipo) || vistos[id]) continue;
-    vistos[id] = true;
-    const p = Math.max(1, Math.floor(it.val / 2));
-    o.push(B('Vender <b>' + it.nome + '</b> <small>' + p + ' po</small>', () => { tirarItem(id); pc.po += p; say('Vendido: ' + it.nome + ' por ' + p + ' po.'); vender(ids, voltar); }));
+  const pc = S.pc, o = [];
+  QTD = null;
+  const lista = [...new Set([...pc.inv, ...(pc.racoes > 0 ? ['racao'] : []), ...(pc.tochas > 0 ? ['tocha'] : []), ...(pc.oleo > 0 ? ['oleo'] : [])])].filter(id => { const it = ITENS[id]; return it && it.val && !['chave', 'quest', 'tesouro'].includes(it.tipo); });
+  for (const id of lista) {
+    const it = ITENS[id], tem = contaTudo(id), p = Math.max(1, Math.floor(it.val / 2));
+    const venda = n => {
+      for (let i = 0; i < n; i++) { if (id === 'racao') pc.racoes--; else if (id === 'tocha') pc.tochas--; else if (id === 'oleo') pc.oleo--; else tirarItem(id); }
+      pc.po += p * n; say('Vendido: ' + (n > 1 ? n + '× ' : '') + it.nome + ' por ' + p * n + ' po.'); vender(ids, voltar);
+    };
+    o.push(B('Vender <b>' + it.nome + '</b> <small>' + p + ' po' + (tem > 1 ? ' cada · você tem ' + tem : '') + '</small>', () => {
+      if (tem === 1) return venda(1);
+      pedirQtd({ verbo: 'Vender', nome: it.nome, preco: p, max: Math.min(99, tem), tem, conf: venda, voltar: () => vender(ids, voltar) });
+    }));
   }
   o.push(B('Voltar', () => loja(ids, voltar)));
   opts(o);

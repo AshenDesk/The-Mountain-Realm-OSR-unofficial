@@ -905,6 +905,28 @@ function abas() {
   return '<nav class="abas" role="tablist">' + l.map(([k, n]) => '<button class="aba" role="tab" aria-selected="' + (ABA === k) + '" data-aba="' + k + '">' + n + '</button>').join('') + '</nav>';
 }
 
+/* Pergunta de quantidade (loja): −, campo numérico, +, máximo e o total em moedas. ↑/↓ mudam 1 (Shift: 5); Enter confirma; Esc cancela. */
+function qtdHTML() {
+  if (typeof QTD === 'undefined' || !QTD) return '';
+  return '<div class="qtdbox" role="group" aria-label="Quantidade"><div class="qt">' + esc(QTD.verbo) + ' <b>' + esc(QTD.nome) + '</b> <small>' + QTD.preco + ' po cada' + (QTD.verbo === 'Comprar' ? ' · você tem ' + QTD.tem : ' · você tem ' + QTD.tem) + '</small></div>'
+    + '<div class="qc"><input id="qtdin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" value="' + QTD.val + '" aria-label="Quantidade (1 a ' + QTD.max + ')"><button class="mini" data-qd="-1" aria-label="Diminuir">−</button><button class="mini" data-qd="1" aria-label="Aumentar">+</button><button class="mini" data-qd="max">máx. ' + QTD.max + '</button>'
+    + '<span class="qtot">Total: <b id="qtdtot">' + QTD.tot + '</b> po</span></div></div>';
+}
+function qtdAtualiza() { const i = document.getElementById('qtdin'), t = document.getElementById('qtdtot'); if (i && QTD) i.value = QTD.val; if (t && QTD) t.textContent = QTD.tot; }
+function qtdFoco() { if (typeof QTD === 'undefined' || !QTD) return; const i = document.getElementById('qtdin'); if (i && (!QTD.focado || !document.activeElement || document.activeElement === document.body)) { QTD.focado = true; const f = () => { const j = document.getElementById('qtdin'); if (j && QTD) { j.focus(); j.select(); } }; f(); setTimeout(f, 60); } }
+document.addEventListener('keydown', e => {
+  const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return;
+  const k = e.key;
+  if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(QTD.val + (k === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 5 : 1)); qtdAtualiza(); tg.select(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(tg.value); qtdAtualiza(); KBD = true; const nav = navegaveis(), alvo = vizinho(tg, nav, k); if (alvo) focar(alvo); }
+  else if (k === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(tg.value); qtdOk(); if (S && S.pc && !C) gravar(); }
+  else if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); qtdCancela(); }
+  else e.stopImmediatePropagation();
+}, true);
+/* roda do mouse sobre o campo: para cima aumenta, para baixo diminui */
+document.addEventListener('wheel', e => { const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return; e.preventDefault(); if (e.deltaY) { qtdSet(QTD.val + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 5 : 1)); qtdAtualiza(); } }, { passive: false, capture: true });
+document.addEventListener('input', e => { const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return; const t = document.getElementById('qtdtot'); const lim = tg.value.replace(/\D/g, ''); if (lim !== tg.value) tg.value = lim; const n = +lim; if (lim !== '' && n >= 1) { qtdSet(n); if (t) t.textContent = QTD.tot; } });
+document.addEventListener('change', e => { const tg = e.target; if (tg && tg.id === 'qtdin' && QTD) { qtdSet(tg.value); qtdAtualiza(); } });
 function render() {
   const app = $app();
   if (!S || !S.pc) return;
@@ -915,6 +937,7 @@ function render() {
   if (log) log.scrollTop = log.scrollHeight;
   else { const r = app.querySelector('.rolavel'); if (r && ABA !== 'jogo') r.scrollTop = 0; }
   atualizarAmbiente();
+  qtdFoco();
 }
 
 /* cabeçalho de seção recolhível (aparece só em telas pequenas) */
@@ -939,7 +962,8 @@ function vJogo() {
   h += secHd('log', '📜 Narrativa') + '<div class="log' + (UIM.log ? '' : ' fechado') + '" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
   if (S.fim && !pend.length) h += fimHTML();
   if (C && C.relogio && C.relogio.ini && !pend.length) { const el = (Date.now() - C.relogio.ini) / 1000; h += '<div class="relogio"><span>Dardo Dourado conjurado: aja antes que acabe o tempo</span><div class="rb"><i style="animation-duration:' + (C.relogio.ms / 1000) + 's;animation-delay:-' + el.toFixed(2) + 's"></i></div></div>'; }
-  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
+  if (typeof QTD !== 'undefined' && QTD && !UIM.cmd) UIM.cmd = true;
+  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + qtdHTML() + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
   return h;
 }
 const regioesCruzadas = () => Math.max(1, Object.keys(S.visit || {}).filter(k => k.startsWith('r:')).length);
@@ -1142,7 +1166,7 @@ function vDiario() {
   return h + '</div>';
 }
 /* ---------- Regras: guia de TTRPG com índice ---------- */
-const VERSAO = '1.0.1';
+const VERSAO = '1.0.2';
 /* ajudantes de montagem: parágrafos curtos, listas e tabelas */
 const rP = t => '<p>' + t + '</p>';
 const rH = t => '<h4>' + t + '</h4>';
@@ -1191,7 +1215,7 @@ const REGRAS_CAPS = [
     rP('Destreza também dá ataque por patamar: <b>+1</b> com DES 10 e <b>+2</b> com DES 15.') +
     rH('Tesouro e XP') +
     rP('<b>Tesouro é XP; moedas são poder de compra.</b> Gemas, relíquias e tesouros de covis contam como tesouro.') +
-    rT(['Num refúgio você pode…', 'Resultado'], [['Gastar o tesouro', 'vira XP e some'], ['Vender o tesouro', 'metade do valor em moedas, sem XP']]) +
+    rT(['Num refúgio você pode…', 'Resultado'], [['Gastar o tesouro', 'vira XP e some'], ['Vender o tesouro', 'metade do valor em moedas, sem XP'], ['Comprar e vender itens', 'ao escolher o item, o jogo pergunta a quantidade: botões −/+, setas ↑↓ do teclado (Shift: 5) ou número digitado; Enter confirma e Esc cancela. Venda por metade do preço']]) +
     rUL(['Moedas só caem de humanoides e mortos com pertences, em pouca quantidade.', 'Bestas e constructos não carregam nada; encontros aleatórios não rendem moedas.', 'O XP de um combate é dividido entre você e os aliados sobreviventes.'])],
 
   ['exploracao', 'Exploração, tempo e luz', () =>
@@ -1260,7 +1284,7 @@ const REGRAS_CAPS = [
     rT(['Estilo', 'Regras'], [['Arma + escudo', 'o escudo dá CA; pode bloquear.'], ['Duas armas', 'dois golpes por turno: principal −1 no ataque, secundária −2 (−1 com DES 14, 0 com DES 17), sem FOR no dano da secundária. Duas adagas exigem duas adagas.'], ['Duas mãos', 'compensa até 2 pontos de FOR; sem penalidade, dá +1 de dano (corte e peso) ou +1 de ataque (ágeis e focos). Guarda o escudo.'], ['Força excepcional', 'FOR igual ao requisito + 2 permite empunhar arma pesada com uma mão: −2 no ataque, −1 no dano. Arcos nunca.'], ['Desajeitado', 'sem DES 11 nem FOR 13: −2 na principal e −4 na secundária.']]) +
     rUL(['Armas pesadas, arcos e machados grandes ocupam as duas mãos; escudo não conta enquanto empunhadas.', 'Cada arma exige um atributo mínimo (FOR para lâminas e machados, DES para arcos).', 'Com luz na mão, armas pesadas só se a FOR permitir uma mão.']) +
     rH('Arcos e lanças') +
-    rUL(['<b>Arcos:</b> disparo furtivo antes da luta (+4 para acertar, +1d6 de dano; o Andarilho soma o furtivo). Se o alvo cair, os outros começam surpresos.', '<b>Lanças:</b> +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois.'])],
+    rUL(['<b>Arcos:</b> disparo furtivo antes da luta (+4 para acertar, +1d6 de dano; o Andarilho soma o furtivo). Se o alvo cair, os outros começam surpresos.', '<b>Lanças:</b> +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois. O arremesso furtivo tem <b>vantagem</b> (2d20, vale o maior) e todo arremesso soma <b>FOR ou DES</b> (o maior) na iniciativa do próximo turno.'])],
 
   ['magia', 'Magia', () =>
     rH('Espaços de magia') +
@@ -1310,7 +1334,7 @@ const REGRAS_CAPS = [
     rH('No celular') +
     rUL(['O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em <b>mais</b> para ver nível, XP, ouro, rações e o seletor de tema.', 'Na aba Aventura, <b>Combate</b>, <b>Narrativa</b> e <b>Comandos</b> são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.', 'Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.', 'O botão de tela cheia fica ao lado do título.']) +
     rH('Temas') +
-    rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, verde e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
+    rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, azul-esverdeado (#00877c) e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
     rH('Tema Ambiente') +
     rUL(['O céu muda com a hora; penumbra, nublado e chuva escurecem a tela; a região dá a sua cor.', 'Chuva, neve, nevasca, vento, névoa, tempestade, luar, estrelas e auroras seguem o clima.', 'Cada fonte de luz tem seu jeito: tocha, lamparina, Luz Fria, luar, gelo e cristal. Tochas jogadas ou largadas no chão ganham chama própria.', 'Golpes, flechas e magias têm animação, tocam em ordem de iniciativa e o log espera cada impacto.', 'O ⚡ ao lado do seletor liga ou desliga clarões; sem escolha, vale "reduzir movimento" do sistema.'])],
 
@@ -1371,7 +1395,7 @@ document.addEventListener('click', e => { if (S && e.target && e.target.closest 
 document.addEventListener('keydown', e => { if (!S || e.ctrlKey || e.metaKey || e.altKey || !logPendente()) return; const tg = e.target, tag = tg && tg.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; if (/^[1-9]$/.test(e.key) || e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); logPular(); } }, true);
 document.addEventListener('click', e => {
   if (e.target.closest('[data-fs]')) return alternarFS();
-  const t = e.target.closest('[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
+  const t = e.target.closest('[data-qd],[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
   if (!t) return;
   if (CRIA) {
     if (t.dataset.anc) { CRIA.anc = t.dataset.anc; renderCriacao(); }
@@ -1382,6 +1406,7 @@ document.addEventListener('click', e => {
   if (t.dataset.sec) { const k = t.dataset.sec; UIM[k] = !UIM[k]; if (!UIM.log && !UIM.cmd && !UIM.combate) UIM.cmd = true; uimSalvar(); return render(); }
   if (t.dataset.topo) { UIM.topo = !UIM.topo; uimSalvar(); return render(); }
   if (t.dataset.aba) { ABA = t.dataset.aba; AVISO = ''; return render(); }
+  if (t.dataset.qd !== undefined && QTD) { qtdSet(t.dataset.qd === 'max' ? QTD.max : QTD.val + +t.dataset.qd); qtdAtualiza(); return; }
   if (t.dataset.op !== undefined) { const o = OPTS[+t.dataset.op]; if (o) { try { o.f(); } catch (err) { console.error(err); say('Algo deu errado: ' + esc(err.message), 'bad'); render(); } if (S && S.pc && !C) gravar(); } return; }
   if (t.dataset.eq) { AVISO = equipar(t.dataset.eq); say(AVISO); return render(); }
   if (t.dataset.eq2h) { AVISO = equipar(t.dataset.eq2h, false, 'duas'); say(AVISO); return render(); }

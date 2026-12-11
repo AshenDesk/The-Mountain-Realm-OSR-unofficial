@@ -1,7 +1,7 @@
 # Créditos
 
 ## Projeto
-- **Jogo:** Mountain Realm RPG, versão 1.0.1 (uma única quest, português do Brasil)
+- **Jogo:** Mountain Realm RPG, versão 1.0.2 (uma única quest, português do Brasil)
 - **Publisher:** AshenDesk
 - **Autor do código do jogo:** Bandeirinha
 - **Licença do código:** MIT (veja [LICENSE](LICENSE))

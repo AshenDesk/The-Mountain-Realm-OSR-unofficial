@@ -291,7 +291,7 @@ ITENS.arco_curto.duas = true; ITENS.arco_elfico.duas = true;
 /* Armas leves cabem na mão secundária; lança dá segurança pelo alcance. */
 for (const k of ['adaga', 'espada_curta', 'machado', 'maca', 'cajado', 'pa', 'adaga_sombra']) ITENS[k].leve = true;
 ITENS.lanca.caBonus = 1; ITENS.lanca.alcance = true;
-ITENS.lanca.desc = 'Haste longa: mantém o inimigo à distância. Dá +1 de CA enquanto empunhada e +2 na iniciativa. Pode ser arremessada em combate ou furtivamente antes da luta; recupere ao abater o alvo ou depois da luta (1 em 6 se perde).';
+ITENS.lanca.desc = 'Haste longa: mantém o inimigo à distância. Dá +1 de CA enquanto empunhada e +2 na iniciativa. Pode ser arremessada em combate ou furtivamente antes da luta (arremesso furtivo: vantagem no ataque; qualquer arremesso soma FOR ou DES, o maior, na iniciativa do próximo turno); recupere ao abater o alvo ou depois da luta (1 em 6 se perde).';
 
 
 /* ===== Rustborn: criaturas e itens novos ===== */

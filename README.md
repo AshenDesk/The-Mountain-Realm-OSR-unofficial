@@ -10,7 +10,7 @@
 [![Regras](https://img.shields.io/badge/%F0%9F%93%96%20REGRAS-guia%20completo-6fb3d9?style=for-the-badge&labelColor=0b0f1d)](docs/REGRAS.md)
 [![Console](https://img.shields.io/badge/%F0%9F%9B%A0%20CONSOLE-builds%20de%20teste-a78bfa?style=for-the-badge&labelColor=0b0f1d)](https://ashendesk.github.io/The-Mountain-Realm-OSR-unofficial/console.html)
 
-`v1.0.1` · uma única quest · português do Brasil · licença do código **MIT**<br>
+`v1.0.2` · uma única quest · português do Brasil · licença do código **MIT**<br>
 🇧🇷 Português · 🇬🇧 [English (em breve)](docs/README.en.md)
 
 <img src="assets/divisor.svg" alt="" width="100%">
@@ -177,6 +177,7 @@ Destreza também dá ataque por patamar: **+1** com DES 10 e **+2** com DES 15.
 | --- | --- |
 | Gastar o tesouro | vira XP e some |
 | Vender o tesouro | metade do valor em moedas, sem XP |
+| Comprar e vender itens | ao escolher o item, o jogo pergunta a quantidade: botões −/+, setas ↑↓ do teclado (Shift: 5) ou número digitado; Enter confirma e Esc cancela. Venda por metade do preço |
 
 - Moedas só caem de humanoides e mortos com pertences, em pouca quantidade.
 - Bestas e constructos não carregam nada; encontros aleatórios não rendem moedas.
@@ -391,7 +392,7 @@ Você tem uma **mão principal** e uma **secundária**. A secundária recebe um 
 #### Arcos e lanças
 
 - **Arcos:** disparo furtivo antes da luta (+4 para acertar, +1d6 de dano; o Andarilho soma o furtivo). Se o alvo cair, os outros começam surpresos.
-- **Lanças:** +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois.
+- **Lanças:** +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois. O arremesso furtivo tem **vantagem** (2d20, vale o maior) e todo arremesso soma **FOR ou DES** (o maior) na iniciativa do próximo turno.
 
 </details>
 
@@ -575,7 +576,7 @@ O jogo todo funciona sem mouse.
 | Shadowdark Negative | branco no preto, alto contraste |
 | Depths | branco no preto, sem áreas invertidas |
 | Swamp Kingdom | grafite sobre papel envelhecido |
-| Goblin War | preto, verde e vermelho foscos e envelhecidos |
+| Goblin War | preto, azul-esverdeado (#00877c) e vermelho foscos e envelhecidos |
 | Ambiente | dinâmico e animado em tempo real (veja abaixo) |
 
 > Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.
@@ -595,7 +596,7 @@ O jogo todo funciona sem mouse.
 
 #### Versão
 
-Mountain Realm RPG **v1.0.1**: uma quest (a travessia de Mountain Realm), em português do Brasil.
+Mountain Realm RPG **v1.0.2**: uma quest (a travessia de Mountain Realm), em português do Brasil.
 
 - Código sob licença **MIT**.
 - Publicado por **AshenDesk**; código do jogo por **Bandeirinha**.

@@ -408,7 +408,7 @@ function aberturaLoop() {
   C.surp = 'pc';
   const o2 = [B('Partir para cima <small>começa o combate, com a surpresa</small>', () => proximaRodada())];
   if (!lanca) o2.unshift(B('Disparar de novo <small>tiro furtivo no próximo alvo</small>', aberturaLoop, 'atk'));
-  else if (S.pc.inv.includes('lanca')) o2.unshift(B('Arremessar outra lança <small>furtivo no próximo alvo</small>', aberturaLoop, 'atk'));
+  else if (S.pc.inv.includes('lanca')) o2.unshift(B('Arremessar outra lança <small>furtivo, com vantagem, no próximo alvo</small>', aberturaLoop, 'atk'));
   opts(o2);
 }
 function proximaRodada() {
@@ -427,12 +427,13 @@ function proximaRodada() {
   }
   /* 'defender' não zera aqui: vale até o fim da próxima fase dos inimigos (turnoInimigos), quer eles ajam antes ou depois de você. */
   const wIni = ITENS[S.pc.eq.arma];
-  let i1 = d(6) + (wIni && wIni.alcance ? 2 : 0), i2 = d(6);
+  const iniL = C.iniLanca || 0; C.iniLanca = 0;
+  let i1 = d(6) + (wIni && wIni.alcance ? 2 : 0) + iniL, i2 = d(6);
   if (C.surp === 'pc' && C.rodada === 1) { i1 = 7; i2 = 0; }
   if (C.surp === 'foe' && C.rodada === 1) { i1 = 0; i2 = 7; }
   C.ordemPC = i1 >= i2;
   if (C.surp && C.rodada === 1) say(C.surp === 'pc' ? '<i>' + sg('Você pega os inimigos de surpresa.', 'Você pega o inimigo de surpresa.') + '</i>' : '<i>' + sg('Os inimigos surpreendem você.', 'O inimigo surpreende você.') + '</i>', C.surp === 'pc' ? 'good' : 'bad');
-  else dado('Iniciativa: você d6[' + i1 + ']' + (wIni && wIni.alcance ? ' (lança +2)' : '') + ' vs inimigos d6[' + i2 + ']' + (C.ordemPC ? ' → você age primeiro' : ' → eles agem primeiro'));
+  else dado('Iniciativa: você d6[' + i1 + ']' + (wIni && wIni.alcance ? ' (lança +2)' : '') + (iniL ? ' (arremesso +' + iniL + ')' : '') + ' vs inimigos d6[' + i2 + ']' + (C.ordemPC ? ' → você age primeiro' : ' → eles agem primeiro'));
   if (!C.ordemPC) return turnoInimigos(() => { if (S.fim) return fimJogo(); menuCombate(); });
   menuCombate();
 }
@@ -560,15 +561,17 @@ function ataqueCompleto(f) {
 function arremessarLanca(alvo, furtivo) {
   const pc = S.pc, eqOld = pc.eq.arma, duasOld = pc.eq.duasMaos;
   if (eqOld !== 'lanca') { pc.eq.arma = 'lanca'; pc.eq.duasMaos = false; }   // saca a lança da mochila só para o arremesso
-  const b = bonusAtk(false, 'main') + (furtivo ? 4 : 0) + (alvo.dorme > 0 ? 4 : 0);
-  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = destinoAtaque(Math.min(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
+  const b = bonusAtk(false, 'main') + (alvo.dorme > 0 ? 4 : 0);
+  /* furtivo = vantagem (2d20, vale o maior); no escuro ou preso na teia = desvantagem; as duas se anulam */
+  const cego = escuro() || !!C.teiaPc, vant = !!furtivo, duplo = cego !== vant, r1 = d(20), r2 = duplo ? d(20) : r1, r = destinoAtaque(cego ? Math.min(r1, r2) : Math.max(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say(furtivo ? 'Você ergue a lança e a arremessa de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.' : 'Você <b>arremessa a lança</b> em <b>' + esc(alvo.nome) + '</b>.');
-  dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + ' d20[' + (cego ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
+  dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + (duplo ? (cego ? ' (desvantagem)' : ' (vantagem)') : '') + ' d20[' + (duplo ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
   fxFlecha(alvo, hit, crit, furtivo, { tam: 1.7 });
   let dm = hit ? danoArma(alvo.tags, false, 'main') : null, tot = 0;
   if (hit) { tot = dm.total; if (crit) tot += dm.rolls.reduce((a, x) => a + x, 0); if (furtivo) { tot += rolar('1d6').total; dado('Dano furtivo do arremesso: +1d6'); }
     if (pc.cls === 'andarilho' && !C.furtivoUsado && furtivo) { const fr = rolar(Math.ceil(pc.nivel / 2) + 'd6'); tot += fr.total; C.furtivoUsado = true; dado('Furtivo do Andarilho +' + fr.total); } }
+  C.iniLanca = Math.max(0, mod(pc.atr.FOR), mod(pc.atr.DES)); if (C.iniLanca) say('<small>O arremesso lhe dá impulso: <b>+' + C.iniLanca + ' na iniciativa</b> do próximo turno.</small>', 'dim');
   tirarItem('lanca'); if (eqOld !== 'lanca') { pc.eq.arma = eqOld; pc.eq.duasMaos = duasOld; } C.lancas = C.lancas || []; const reg_ = { alvo, acertou: hit, fim: false }; C.lancas.push(reg_);
   say(pc.eq.arma ? '<small>A lança deixa a sua mão' + (pc.inv.includes('lanca') ? ' (' + pc.inv.filter(i => i === 'lanca').length + ' restantes)' : '') + '.</small>' : '<small>A lança deixa a sua mão: você fica <b>sem arma</b> até recuperá-la.</small>', 'dim');
   if (!hit) { say('A lança passa de raspão e crava no chão, atrás do alvo.' + (furtivo ? ' ' + sg('Os inimigos percebem você.', 'O inimigo percebe você.') : ''), 'bad'); if (furtivo) C.surp = null; return 'errou'; }

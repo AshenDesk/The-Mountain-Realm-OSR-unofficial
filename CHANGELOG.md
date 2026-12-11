@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 — 2026-12-10
+- **Lanças:** o arremesso furtivo agora tem **vantagem** (2d20, vale o maior; no escuro ou preso na teia a desvantagem a anula), no lugar do +4. Todo arremesso soma **FOR ou DES (o maior modificador)** na iniciativa do próximo turno.
+- **Loja:** ao escolher o item, o jogo **pergunta a quantidade** (1 a 99): botões −/+, setas ↑↓ do teclado (Shift: 5) ou número digitado, com o total em moedas; Enter confirma e Esc cancela; a venda respeita o que você tem e agora aceita rações, tochas e óleo.
+- **Goblin War:** o verde virou um azul-esverdeado opaco (#00877c).
+
 ## 1.0.1 — 2026-12-08
 - **Destino humano reformulado:** é uma habilidade só (nas Regras, as três linhas viraram uma). Repete uma rolagem de d20 que falhou e fica com o resultado mais favorável, e agora vale em **testes e salvaguardas** (inclusive o teste de morte), em **ataques** (corpo a corpo, furtivos, disparos de arco, arremesso de lança e cortes de teia) e na **defesa**: se um golpe inimigo fosse acertar você, o inimigo repete o d20 e vale o menor. A salvaguarda de esquivar também usa o Destino.
 - Se o golpe acerta mesmo após o Destino, esse dano não devolve o Destino (ele volta a cada descanso e ao sofrer dano nos demais casos).

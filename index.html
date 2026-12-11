@@ -87,25 +87,25 @@
   --sangue: #7d2a22; --ouro: #74540f; --magia: #2e5a5c; --tocha: #86461f; --lamp: #6e5d12; --forja: #92431c; --atk: #7d2a22;
   color-scheme: light;
 }
-/* Goblin War: preto, verde e vermelho foscos e envelhecidos, como a capa de "Goblin War" (Dungeon Synth Mix). */
+/* Goblin War: preto, azul-esverdeado (#00877c) e vermelho foscos e envelhecidos, como a capa de "Goblin War" (Dungeon Synth Mix). */
 :root[data-tema="goblin"] {
-  --bg: #0c0e09; --panel: #12150d; --panel2: #191d11; --line: #55663a; --fg: #c4c79a; --dim: #8c9468;
-  --frost: #8fa355; --frost-d: #5f7038; --rust: #b0552e; --moss: #7f9a4a; --blood: #a8352a; --gold: #b39a48;
-  --lore: #b4b88c; --hov: #3a1812; --sel: #1f2a14; --btn-fg: #0c0e09; --press: #3a2218;
-  --sangue: #c0463a; --ouro: #b39a48; --magia: #7fae8a; --tocha: #c26a36; --lamp: #c0a64e; --forja: #b0552e; --atk: #b53a2e;
+  --bg: #090d0d; --panel: #0e1413; --panel2: #131b19; --line: #2c5a55; --fg: #c6ccb4; --dim: #849a92;
+  --frost: #00877c; --frost-d: #0a5a53; --rust: #b0552e; --moss: #3f9c8f; --blood: #a8352a; --gold: #b39a48;
+  --lore: #b2c0b0; --hov: #3a1812; --sel: #12302c; --btn-fg: #090d0d; --press: #3a2218;
+  --sangue: #c0463a; --ouro: #b39a48; --magia: #7fb3ad; --tocha: #c26a36; --lamp: #c0a64e; --forja: #b0552e; --atk: #b53a2e;
   color-scheme: dark;
 }
 :root[data-tema="goblin"] body {
-  background-color: #0c0e09;
+  background-color: #090d0d;
   background-image:
-    radial-gradient(ellipse at 12% 6%, rgba(70, 92, 38, .22), transparent 55%),
+    radial-gradient(ellipse at 12% 6%, rgba(0, 110, 100, .2), transparent 55%),
     radial-gradient(ellipse at 92% 105%, rgba(128, 38, 28, .26), transparent 60%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .34  0 0 0 0 .18  0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .32  0 0 0 0 .3  0 0 0 .14 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   background-attachment: fixed;
 }
 :root[data-tema="goblin"] .top { border-bottom: 3px solid #7c2a20; }
-:root[data-tema="goblin"] .aba[aria-selected="true"], :root[data-tema="goblin"] .op:hover, :root[data-tema="goblin"] .op:focus-visible, :root[data-tema="goblin"] .op.kcur, :root[data-tema="goblin"] .card[aria-pressed="true"] { background: #7c2a20; color: #e2d6b2; --dim: #d2c39e; --frost: #e2d6b2; --fg: #e2d6b2; --sangue: #f0a090; --ouro: #e6cf84; --magia: #a8d8b0; --moss: #b9d283; --tocha: #f0b27a; --hov: #7c2a20; }
-:root[data-tema="goblin"] :focus-visible, :root[data-tema="goblin"] .kcur { outline: 3px solid #8fa355; outline-offset: 2px; }
+:root[data-tema="goblin"] .aba[aria-selected="true"], :root[data-tema="goblin"] .op:hover, :root[data-tema="goblin"] .op:focus-visible, :root[data-tema="goblin"] .op.kcur, :root[data-tema="goblin"] .card[aria-pressed="true"] { background: #7c2a20; color: #e2d6b2; --dim: #d2c39e; --frost: #e2d6b2; --fg: #e2d6b2; --sangue: #f0a090; --ouro: #e6cf84; --magia: #a8dcd4; --moss: #8fd4c8; --tocha: #f0b27a; --hov: #7c2a20; }
+:root[data-tema="goblin"] :focus-visible, :root[data-tema="goblin"] .kcur { outline: 3px solid #2aa89a; outline-offset: 2px; }
 /* Swamp Kingdom: grafite sobre papel envelhecido, como as capas de Tales Under the Oak. */
 :root[data-tema="swamp"] body {
   background-color: #e4d9bb;
@@ -235,6 +235,13 @@ a { color: var(--frost); }
 .log .ok { color: var(--moss); }
 .log .no { color: var(--sangue); }
 .log small { color: var(--dim); }
+.qtdbox { grid-column: 1 / -1; border: 1px solid var(--frost); background: var(--panel2); padding: 8px 10px; display: grid; gap: 6px; }
+.qtdbox .qt small { color: var(--dim); }
+.qtdbox .qc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.qtdbox .mini { min-width: 38px; min-height: 36px; font-size: 18px; }
+.qtdbox input#qtdin { width: 3.6em; flex: 0 0 auto; min-height: 36px; text-align: center; font: inherit; font-size: 18px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); padding: 2px 6px; }
+.qtdbox input:focus { outline: 2px solid var(--frost); }
+.qtdbox .qtot { margin-left: auto; }
 .opcoes { display: grid; gap: 5px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); max-height: 42%; overflow-y: auto; align-content: start; }
 .op { text-align: left; background: var(--panel2); border: 1px solid var(--line); padding: 7px 10px 7px 34px; position: relative; min-width: 0; overflow-wrap: anywhere; }
 .op:hover, .op:focus-visible, .op.kcur { border-color: var(--frost-d); background: var(--hov); }   /* o cursor do teclado (e o que fica após confirmar) usa o mesmo destaque do mouse */
@@ -941,7 +948,7 @@ ITENS.arco_curto.duas = true; ITENS.arco_elfico.duas = true;
 /* Armas leves cabem na mão secundária; lança dá segurança pelo alcance. */
 for (const k of ['adaga', 'espada_curta', 'machado', 'maca', 'cajado', 'pa', 'adaga_sombra']) ITENS[k].leve = true;
 ITENS.lanca.caBonus = 1; ITENS.lanca.alcance = true;
-ITENS.lanca.desc = 'Haste longa: mantém o inimigo à distância. Dá +1 de CA enquanto empunhada e +2 na iniciativa. Pode ser arremessada em combate ou furtivamente antes da luta; recupere ao abater o alvo ou depois da luta (1 em 6 se perde).';
+ITENS.lanca.desc = 'Haste longa: mantém o inimigo à distância. Dá +1 de CA enquanto empunhada e +2 na iniciativa. Pode ser arremessada em combate ou furtivamente antes da luta (arremesso furtivo: vantagem no ataque; qualquer arremesso soma FOR ou DES, o maior, na iniciativa do próximo turno); recupere ao abater o alvo ou depois da luta (1 em 6 se perde).';
 
 
 /* ===== Rustborn: criaturas e itens novos ===== */
@@ -2553,7 +2560,7 @@ function aberturaLoop() {
   C.surp = 'pc';
   const o2 = [B('Partir para cima <small>começa o combate, com a surpresa</small>', () => proximaRodada())];
   if (!lanca) o2.unshift(B('Disparar de novo <small>tiro furtivo no próximo alvo</small>', aberturaLoop, 'atk'));
-  else if (S.pc.inv.includes('lanca')) o2.unshift(B('Arremessar outra lança <small>furtivo no próximo alvo</small>', aberturaLoop, 'atk'));
+  else if (S.pc.inv.includes('lanca')) o2.unshift(B('Arremessar outra lança <small>furtivo, com vantagem, no próximo alvo</small>', aberturaLoop, 'atk'));
   opts(o2);
 }
 function proximaRodada() {
@@ -2572,12 +2579,13 @@ function proximaRodada() {
   }
   /* 'defender' não zera aqui: vale até o fim da próxima fase dos inimigos (turnoInimigos), quer eles ajam antes ou depois de você. */
   const wIni = ITENS[S.pc.eq.arma];
-  let i1 = d(6) + (wIni && wIni.alcance ? 2 : 0), i2 = d(6);
+  const iniL = C.iniLanca || 0; C.iniLanca = 0;
+  let i1 = d(6) + (wIni && wIni.alcance ? 2 : 0) + iniL, i2 = d(6);
   if (C.surp === 'pc' && C.rodada === 1) { i1 = 7; i2 = 0; }
   if (C.surp === 'foe' && C.rodada === 1) { i1 = 0; i2 = 7; }
   C.ordemPC = i1 >= i2;
   if (C.surp && C.rodada === 1) say(C.surp === 'pc' ? '<i>' + sg('Você pega os inimigos de surpresa.', 'Você pega o inimigo de surpresa.') + '</i>' : '<i>' + sg('Os inimigos surpreendem você.', 'O inimigo surpreende você.') + '</i>', C.surp === 'pc' ? 'good' : 'bad');
-  else dado('Iniciativa: você d6[' + i1 + ']' + (wIni && wIni.alcance ? ' (lança +2)' : '') + ' vs inimigos d6[' + i2 + ']' + (C.ordemPC ? ' → você age primeiro' : ' → eles agem primeiro'));
+  else dado('Iniciativa: você d6[' + i1 + ']' + (wIni && wIni.alcance ? ' (lança +2)' : '') + (iniL ? ' (arremesso +' + iniL + ')' : '') + ' vs inimigos d6[' + i2 + ']' + (C.ordemPC ? ' → você age primeiro' : ' → eles agem primeiro'));
   if (!C.ordemPC) return turnoInimigos(() => { if (S.fim) return fimJogo(); menuCombate(); });
   menuCombate();
 }
@@ -2705,15 +2713,17 @@ function ataqueCompleto(f) {
 function arremessarLanca(alvo, furtivo) {
   const pc = S.pc, eqOld = pc.eq.arma, duasOld = pc.eq.duasMaos;
   if (eqOld !== 'lanca') { pc.eq.arma = 'lanca'; pc.eq.duasMaos = false; }   // saca a lança da mochila só para o arremesso
-  const b = bonusAtk(false, 'main') + (furtivo ? 4 : 0) + (alvo.dorme > 0 ? 4 : 0);
-  const cego = escuro() || !!C.teiaPc, r1 = d(20), r2 = cego ? d(20) : r1, r = destinoAtaque(Math.min(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
+  const b = bonusAtk(false, 'main') + (alvo.dorme > 0 ? 4 : 0);
+  /* furtivo = vantagem (2d20, vale o maior); no escuro ou preso na teia = desvantagem; as duas se anulam */
+  const cego = escuro() || !!C.teiaPc, vant = !!furtivo, duplo = cego !== vant, r1 = d(20), r2 = duplo ? d(20) : r1, r = destinoAtaque(cego ? Math.min(r1, r2) : Math.max(r1, r2), b, alvo.ac, false), t = r + b, crit = r === 20;
   const hit = crit || (r > 1 && t >= alvo.ac);
   say(furtivo ? 'Você ergue a lança e a arremessa de longe em <b>' + esc(alvo.nome) + '</b>, sem ser visto.' : 'Você <b>arremessa a lança</b> em <b>' + esc(alvo.nome) + '</b>.');
-  dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + ' d20[' + (cego ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
+  dado((furtivo ? 'Arremesso furtivo' : 'Arremesso') + (duplo ? (cego ? ' (desvantagem)' : ' (vantagem)') : '') + ' d20[' + (duplo ? r1 + ',' + r2 : r) + ']' + sgn(b) + ' = ' + t + ' vs CA ' + alvo.ac + ' → ' + (hit ? '<span class="ok">acerta' + (crit ? ' (crítico!)' : '') + '</span>' : '<span class="no">erra</span>'));
   fxFlecha(alvo, hit, crit, furtivo, { tam: 1.7 });
   let dm = hit ? danoArma(alvo.tags, false, 'main') : null, tot = 0;
   if (hit) { tot = dm.total; if (crit) tot += dm.rolls.reduce((a, x) => a + x, 0); if (furtivo) { tot += rolar('1d6').total; dado('Dano furtivo do arremesso: +1d6'); }
     if (pc.cls === 'andarilho' && !C.furtivoUsado && furtivo) { const fr = rolar(Math.ceil(pc.nivel / 2) + 'd6'); tot += fr.total; C.furtivoUsado = true; dado('Furtivo do Andarilho +' + fr.total); } }
+  C.iniLanca = Math.max(0, mod(pc.atr.FOR), mod(pc.atr.DES)); if (C.iniLanca) say('<small>O arremesso lhe dá impulso: <b>+' + C.iniLanca + ' na iniciativa</b> do próximo turno.</small>', 'dim');
   tirarItem('lanca'); if (eqOld !== 'lanca') { pc.eq.arma = eqOld; pc.eq.duasMaos = duasOld; } C.lancas = C.lancas || []; const reg_ = { alvo, acertou: hit, fim: false }; C.lancas.push(reg_);
   say(pc.eq.arma ? '<small>A lança deixa a sua mão' + (pc.inv.includes('lanca') ? ' (' + pc.inv.filter(i => i === 'lanca').length + ' restantes)' : '') + '.</small>' : '<small>A lança deixa a sua mão: você fica <b>sem arma</b> até recuperá-la.</small>', 'dim');
   if (!hit) { say('A lança passa de raspão e crava no chão, atrás do alvo.' + (furtivo ? ' ' + sg('Os inimigos percebem você.', 'O inimigo percebe você.') : ''), 'bad'); if (furtivo) C.surp = null; return 'errou'; }
@@ -4108,13 +4118,32 @@ function cenaHaven(t) {
   if (pc.b.ferrugem) { const cp = t.loja === 'anoes' ? 5 : 10; o.splice(o.length - 1, 0, B('Consertar a arma enferrujada <small>' + cp + ' po · ' + (t.loja === 'anoes' ? 'os anões' : 'um ferreiro local') + ' devolvem o gume</small>', () => { if (pc.po >= cp) { pc.po -= cp; pc.b.ferrugem = 0; say('A ferrugem sai a golpes de lima e óleo. <b>A lâmina volta ao gume.</b>', 'good'); } else say('Você não tem ' + cp + ' po.', 'bad'); cenaHaven(t); })); }
   opts(o);
 }
+/* Quantidade de compra/venda: ao escolher o item, a tela pergunta quantas unidades (botões −/+, ↑↓ no teclado ou número digitado). */
+let QTD = null;
+const contaTudo = id => id === 'racao' ? S.pc.racoes : id === 'tocha' ? S.pc.tochas : id === 'oleo' ? (S.pc.oleo || 0) : contaItem(id);
+const qtdClamp = n => { n = Math.floor(+n); if (!(n >= 1)) n = 1; return Math.min(n, QTD ? QTD.max : 1); };
+function qtdSet(n) { if (!QTD) return; QTD.val = qtdClamp(n); QTD.tot = QTD.val * QTD.preco; }
+function qtdOk() { if (!QTD) return; const q = QTD, n = q.val; QTD = null; q.conf(n); }
+function qtdCancela() { if (!QTD) return; const q = QTD; QTD = null; q.voltar(); }
+function pedirQtd(q) {
+  QTD = Object.assign({ val: 1, tot: q.preco }, q);
+  opts([B('Confirmar', qtdOk, 'atk'), B('Cancelar', qtdCancela)]);
+}
 function loja(ids, voltar) {
   const pc = S.pc, o = [];
+  QTD = null;
   for (const id of ids) {
-    const it = ITENS[id];
-    o.push(B('Comprar <b>' + it.nome + '</b> <small>' + it.val + ' po' + (statsItem(it) ? ' · ' + statsItem(it) : '') + (it.desc ? ' · ' + it.desc : '') + (['armadura', 'escudo'].includes(it.tipo) ? ' · ' + requisitoTxt(id) : '') + '</small>', () => {
-      if (pc.po < it.val) say('Moedas insuficientes.', 'bad'); else { pc.po -= it.val; darItem(id); }
+    const it = ITENS[id], max = Math.min(99, Math.floor(pc.po / Math.max(1, it.val)));
+    const compra = n => {
+      const tot = it.val * n;
+      if (pc.po < tot) say('Moedas insuficientes: ' + n + '× ' + it.nome + ' custa ' + tot + ' po.', 'bad');
+      else { pc.po -= tot; for (let i = 0; i < n; i++) darItem(id, i > 0); if (n > 1) say('Comprado: <b>' + n + '× ' + esc(it.nome) + '</b> por ' + tot + ' po.', 'good'); }
       loja(ids, voltar);
+    };
+    o.push(B('Comprar <b>' + it.nome + '</b> <small>' + it.val + ' po' + (statsItem(it) ? ' · ' + statsItem(it) : '') + (it.desc ? ' · ' + it.desc : '') + (['armadura', 'escudo'].includes(it.tipo) ? ' · ' + requisitoTxt(id) : '') + '</small>', () => {
+      if (max < 1) { say('Moedas insuficientes: ' + it.nome + ' custa ' + it.val + ' po.', 'bad'); return loja(ids, voltar); }
+      if (max === 1) return compra(1);
+      pedirQtd({ verbo: 'Comprar', nome: it.nome, preco: it.val, max, tem: contaTudo(id), conf: compra, voltar: () => loja(ids, voltar) });
     }));
   }
   o.push(B('Vender itens', () => vender(ids, voltar)));
@@ -4122,13 +4151,19 @@ function loja(ids, voltar) {
   opts(o);
 }
 function vender(ids, voltar) {
-  const pc = S.pc, o = [], vistos = {};
-  for (const id of pc.inv) {
-    const it = ITENS[id];
-    if (!it.val || ['chave', 'quest', 'tesouro'].includes(it.tipo) || vistos[id]) continue;
-    vistos[id] = true;
-    const p = Math.max(1, Math.floor(it.val / 2));
-    o.push(B('Vender <b>' + it.nome + '</b> <small>' + p + ' po</small>', () => { tirarItem(id); pc.po += p; say('Vendido: ' + it.nome + ' por ' + p + ' po.'); vender(ids, voltar); }));
+  const pc = S.pc, o = [];
+  QTD = null;
+  const lista = [...new Set([...pc.inv, ...(pc.racoes > 0 ? ['racao'] : []), ...(pc.tochas > 0 ? ['tocha'] : []), ...(pc.oleo > 0 ? ['oleo'] : [])])].filter(id => { const it = ITENS[id]; return it && it.val && !['chave', 'quest', 'tesouro'].includes(it.tipo); });
+  for (const id of lista) {
+    const it = ITENS[id], tem = contaTudo(id), p = Math.max(1, Math.floor(it.val / 2));
+    const venda = n => {
+      for (let i = 0; i < n; i++) { if (id === 'racao') pc.racoes--; else if (id === 'tocha') pc.tochas--; else if (id === 'oleo') pc.oleo--; else tirarItem(id); }
+      pc.po += p * n; say('Vendido: ' + (n > 1 ? n + '× ' : '') + it.nome + ' por ' + p * n + ' po.'); vender(ids, voltar);
+    };
+    o.push(B('Vender <b>' + it.nome + '</b> <small>' + p + ' po' + (tem > 1 ? ' cada · você tem ' + tem : '') + '</small>', () => {
+      if (tem === 1) return venda(1);
+      pedirQtd({ verbo: 'Vender', nome: it.nome, preco: p, max: Math.min(99, tem), tem, conf: venda, voltar: () => vender(ids, voltar) });
+    }));
   }
   o.push(B('Voltar', () => loja(ids, voltar)));
   opts(o);
@@ -6028,6 +6063,28 @@ function abas() {
   return '<nav class="abas" role="tablist">' + l.map(([k, n]) => '<button class="aba" role="tab" aria-selected="' + (ABA === k) + '" data-aba="' + k + '">' + n + '</button>').join('') + '</nav>';
 }
 
+/* Pergunta de quantidade (loja): −, campo numérico, +, máximo e o total em moedas. ↑/↓ mudam 1 (Shift: 5); Enter confirma; Esc cancela. */
+function qtdHTML() {
+  if (typeof QTD === 'undefined' || !QTD) return '';
+  return '<div class="qtdbox" role="group" aria-label="Quantidade"><div class="qt">' + esc(QTD.verbo) + ' <b>' + esc(QTD.nome) + '</b> <small>' + QTD.preco + ' po cada' + (QTD.verbo === 'Comprar' ? ' · você tem ' + QTD.tem : ' · você tem ' + QTD.tem) + '</small></div>'
+    + '<div class="qc"><input id="qtdin" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="2" value="' + QTD.val + '" aria-label="Quantidade (1 a ' + QTD.max + ')"><button class="mini" data-qd="-1" aria-label="Diminuir">−</button><button class="mini" data-qd="1" aria-label="Aumentar">+</button><button class="mini" data-qd="max">máx. ' + QTD.max + '</button>'
+    + '<span class="qtot">Total: <b id="qtdtot">' + QTD.tot + '</b> po</span></div></div>';
+}
+function qtdAtualiza() { const i = document.getElementById('qtdin'), t = document.getElementById('qtdtot'); if (i && QTD) i.value = QTD.val; if (t && QTD) t.textContent = QTD.tot; }
+function qtdFoco() { if (typeof QTD === 'undefined' || !QTD) return; const i = document.getElementById('qtdin'); if (i && (!QTD.focado || !document.activeElement || document.activeElement === document.body)) { QTD.focado = true; const f = () => { const j = document.getElementById('qtdin'); if (j && QTD) { j.focus(); j.select(); } }; f(); setTimeout(f, 60); } }
+document.addEventListener('keydown', e => {
+  const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return;
+  const k = e.key;
+  if (k === 'ArrowUp' || k === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(QTD.val + (k === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 5 : 1)); qtdAtualiza(); tg.select(); }
+  else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(tg.value); qtdAtualiza(); KBD = true; const nav = navegaveis(), alvo = vizinho(tg, nav, k); if (alvo) focar(alvo); }
+  else if (k === 'Enter') { e.preventDefault(); e.stopImmediatePropagation(); qtdSet(tg.value); qtdOk(); if (S && S.pc && !C) gravar(); }
+  else if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); qtdCancela(); }
+  else e.stopImmediatePropagation();
+}, true);
+/* roda do mouse sobre o campo: para cima aumenta, para baixo diminui */
+document.addEventListener('wheel', e => { const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return; e.preventDefault(); if (e.deltaY) { qtdSet(QTD.val + (e.deltaY < 0 ? 1 : -1) * (e.shiftKey ? 5 : 1)); qtdAtualiza(); } }, { passive: false, capture: true });
+document.addEventListener('input', e => { const tg = e.target; if (!tg || tg.id !== 'qtdin' || !QTD) return; const t = document.getElementById('qtdtot'); const lim = tg.value.replace(/\D/g, ''); if (lim !== tg.value) tg.value = lim; const n = +lim; if (lim !== '' && n >= 1) { qtdSet(n); if (t) t.textContent = QTD.tot; } });
+document.addEventListener('change', e => { const tg = e.target; if (tg && tg.id === 'qtdin' && QTD) { qtdSet(tg.value); qtdAtualiza(); } });
 function render() {
   const app = $app();
   if (!S || !S.pc) return;
@@ -6038,6 +6095,7 @@ function render() {
   if (log) log.scrollTop = log.scrollHeight;
   else { const r = app.querySelector('.rolavel'); if (r && ABA !== 'jogo') r.scrollTop = 0; }
   atualizarAmbiente();
+  qtdFoco();
 }
 
 /* cabeçalho de seção recolhível (aparece só em telas pequenas) */
@@ -6062,7 +6120,8 @@ function vJogo() {
   h += secHd('log', '📜 Narrativa') + '<div class="log' + (UIM.log ? '' : ' fechado') + '" aria-live="polite">' + S.log.filter(l => !(l.t && l.t > agora && l.t < agora + 20000)).map(l => '<p class="' + l.k + '">' + l.h + '</p>').join('') + '</div>';
   if (S.fim && !pend.length) h += fimHTML();
   if (C && C.relogio && C.relogio.ini && !pend.length) { const el = (Date.now() - C.relogio.ini) / 1000; h += '<div class="relogio"><span>Dardo Dourado conjurado: aja antes que acabe o tempo</span><div class="rb"><i style="animation-duration:' + (C.relogio.ms / 1000) + 's;animation-delay:-' + el.toFixed(2) + 's"></i></div></div>'; }
-  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
+  if (typeof QTD !== 'undefined' && QTD && !UIM.cmd) UIM.cmd = true;
+  h += secHd('cmd', '⌨ Comandos · ' + OPTS.length) + '<div class="opcoes' + (UIM.cmd ? '' : ' fechado') + '">' + qtdHTML() + OPTS.map((o, i) => '<button class="op ' + (pend.length ? 'espera ' : '') + (o.cls || '') + '" data-op="' + i + '"><span class="n">' + (i + 1 <= 9 ? i + 1 : '·') + '</span>' + o.t + '</button>').join('') + '</div></div>';
   return h;
 }
 const regioesCruzadas = () => Math.max(1, Object.keys(S.visit || {}).filter(k => k.startsWith('r:')).length);
@@ -6265,7 +6324,7 @@ function vDiario() {
   return h + '</div>';
 }
 /* ---------- Regras: guia de TTRPG com índice ---------- */
-const VERSAO = '1.0.1';
+const VERSAO = '1.0.2';
 /* ajudantes de montagem: parágrafos curtos, listas e tabelas */
 const rP = t => '<p>' + t + '</p>';
 const rH = t => '<h4>' + t + '</h4>';
@@ -6314,7 +6373,7 @@ const REGRAS_CAPS = [
     rP('Destreza também dá ataque por patamar: <b>+1</b> com DES 10 e <b>+2</b> com DES 15.') +
     rH('Tesouro e XP') +
     rP('<b>Tesouro é XP; moedas são poder de compra.</b> Gemas, relíquias e tesouros de covis contam como tesouro.') +
-    rT(['Num refúgio você pode…', 'Resultado'], [['Gastar o tesouro', 'vira XP e some'], ['Vender o tesouro', 'metade do valor em moedas, sem XP']]) +
+    rT(['Num refúgio você pode…', 'Resultado'], [['Gastar o tesouro', 'vira XP e some'], ['Vender o tesouro', 'metade do valor em moedas, sem XP'], ['Comprar e vender itens', 'ao escolher o item, o jogo pergunta a quantidade: botões −/+, setas ↑↓ do teclado (Shift: 5) ou número digitado; Enter confirma e Esc cancela. Venda por metade do preço']]) +
     rUL(['Moedas só caem de humanoides e mortos com pertences, em pouca quantidade.', 'Bestas e constructos não carregam nada; encontros aleatórios não rendem moedas.', 'O XP de um combate é dividido entre você e os aliados sobreviventes.'])],
 
   ['exploracao', 'Exploração, tempo e luz', () =>
@@ -6383,7 +6442,7 @@ const REGRAS_CAPS = [
     rT(['Estilo', 'Regras'], [['Arma + escudo', 'o escudo dá CA; pode bloquear.'], ['Duas armas', 'dois golpes por turno: principal −1 no ataque, secundária −2 (−1 com DES 14, 0 com DES 17), sem FOR no dano da secundária. Duas adagas exigem duas adagas.'], ['Duas mãos', 'compensa até 2 pontos de FOR; sem penalidade, dá +1 de dano (corte e peso) ou +1 de ataque (ágeis e focos). Guarda o escudo.'], ['Força excepcional', 'FOR igual ao requisito + 2 permite empunhar arma pesada com uma mão: −2 no ataque, −1 no dano. Arcos nunca.'], ['Desajeitado', 'sem DES 11 nem FOR 13: −2 na principal e −4 na secundária.']]) +
     rUL(['Armas pesadas, arcos e machados grandes ocupam as duas mãos; escudo não conta enquanto empunhadas.', 'Cada arma exige um atributo mínimo (FOR para lâminas e machados, DES para arcos).', 'Com luz na mão, armas pesadas só se a FOR permitir uma mão.']) +
     rH('Arcos e lanças') +
-    rUL(['<b>Arcos:</b> disparo furtivo antes da luta (+4 para acertar, +1d6 de dano; o Andarilho soma o furtivo). Se o alvo cair, os outros começam surpresos.', '<b>Lanças:</b> +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois.'])],
+    rUL(['<b>Arcos:</b> disparo furtivo antes da luta (+4 para acertar, +1d6 de dano; o Andarilho soma o furtivo). Se o alvo cair, os outros começam surpresos.', '<b>Lanças:</b> +1 de CA enquanto empunhadas e +2 na iniciativa; podem ser arremessadas e recolhidas depois. O arremesso furtivo tem <b>vantagem</b> (2d20, vale o maior) e todo arremesso soma <b>FOR ou DES</b> (o maior) na iniciativa do próximo turno.'])],
 
   ['magia', 'Magia', () =>
     rH('Espaços de magia') +
@@ -6433,7 +6492,7 @@ const REGRAS_CAPS = [
     rH('No celular') +
     rUL(['O cabeçalho mostra só o essencial (PV, CA, tochas e luz); toque em <b>mais</b> para ver nível, XP, ouro, rações e o seletor de tema.', 'Na aba Aventura, <b>Combate</b>, <b>Narrativa</b> e <b>Comandos</b> são seções que se recolhem com um toque no título. O jogo lembra a sua escolha.', 'Em telas muito baixas a Narrativa já começa recolhida. Com o celular deitado, o texto fica à esquerda e os comandos à direita.', 'O botão de tela cheia fica ao lado do título.']) +
     rH('Temas') +
-    rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, verde e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
+    rT(['Tema', 'Estilo'], [['Mountain Realm', 'padrão'], ['Shadowdark Positive', 'preto no branco, alto contraste'], ['Shadowdark Negative', 'branco no preto, alto contraste'], ['Depths', 'branco no preto, sem áreas invertidas'], ['Swamp Kingdom', 'grafite sobre papel envelhecido'], ['Goblin War', 'preto, azul-esverdeado (#00877c) e vermelho foscos e envelhecidos'], ['Ambiente', 'dinâmico e animado em tempo real (veja abaixo)']], 'Acentos: vermelho sangue (dano, perigos), ouro velho (moedas e tesouro), magia fria (feitiços e Luz Fria) e laranja (tochas, lamparinas e forjas). A escolha fica salva no navegador.') +
     rH('Tema Ambiente') +
     rUL(['O céu muda com a hora; penumbra, nublado e chuva escurecem a tela; a região dá a sua cor.', 'Chuva, neve, nevasca, vento, névoa, tempestade, luar, estrelas e auroras seguem o clima.', 'Cada fonte de luz tem seu jeito: tocha, lamparina, Luz Fria, luar, gelo e cristal. Tochas jogadas ou largadas no chão ganham chama própria.', 'Golpes, flechas e magias têm animação, tocam em ordem de iniciativa e o log espera cada impacto.', 'O ⚡ ao lado do seletor liga ou desliga clarões; sem escolha, vale "reduzir movimento" do sistema.'])],
 
@@ -6494,7 +6553,7 @@ document.addEventListener('click', e => { if (S && e.target && e.target.closest 
 document.addEventListener('keydown', e => { if (!S || e.ctrlKey || e.metaKey || e.altKey || !logPendente()) return; const tg = e.target, tag = tg && tg.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; if (/^[1-9]$/.test(e.key) || e.key === 'Enter' || e.key === ' ') { e.stopImmediatePropagation(); e.preventDefault(); logPular(); } }, true);
 document.addEventListener('click', e => {
   if (e.target.closest('[data-fs]')) return alternarFS();
-  const t = e.target.closest('[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
+  const t = e.target.closest('[data-qd],[data-aba],[data-sec],[data-topo],[data-op],[data-anc],[data-cls],[data-eq],[data-eq2],[data-eq2h],[data-uneq],[data-duas],[data-usar],[data-solta],[data-ir],[data-cap],[data-novo],[data-acender],[data-apagar]');
   if (!t) return;
   if (CRIA) {
     if (t.dataset.anc) { CRIA.anc = t.dataset.anc; renderCriacao(); }
@@ -6505,6 +6564,7 @@ document.addEventListener('click', e => {
   if (t.dataset.sec) { const k = t.dataset.sec; UIM[k] = !UIM[k]; if (!UIM.log && !UIM.cmd && !UIM.combate) UIM.cmd = true; uimSalvar(); return render(); }
   if (t.dataset.topo) { UIM.topo = !UIM.topo; uimSalvar(); return render(); }
   if (t.dataset.aba) { ABA = t.dataset.aba; AVISO = ''; return render(); }
+  if (t.dataset.qd !== undefined && QTD) { qtdSet(t.dataset.qd === 'max' ? QTD.max : QTD.val + +t.dataset.qd); qtdAtualiza(); return; }
   if (t.dataset.op !== undefined) { const o = OPTS[+t.dataset.op]; if (o) { try { o.f(); } catch (err) { console.error(err); say('Algo deu errado: ' + esc(err.message), 'bad'); render(); } if (S && S.pc && !C) gravar(); } return; }
   if (t.dataset.eq) { AVISO = equipar(t.dataset.eq); say(AVISO); return render(); }
   if (t.dataset.eq2h) { AVISO = equipar(t.dataset.eq2h, false, 'duas'); say(AVISO); return render(); }
